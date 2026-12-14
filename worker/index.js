@@ -1,7 +1,11 @@
-import { readResultLink, resultCube, solvedLabel } from '../src/result-link.js';
+import { readResultLink, solvedLabel } from '../src/result-link.js';
 import { resultMarkup } from '../src/result-markup.js';
+import { previewLines } from '../src/social-share.js';
+import { previewHeight, previewWidth, renderPreviewImage } from './preview-image.js';
 
 const game = 'https://maxhenneberg.github.io/GuessFiesta/';
+const socialTitle = 'GuessFiesta · Monster';
+const invalidLink = 'Dieser Ergebnislink ist ungültig oder unvollständig.';
 
 function gameLink(url) {
   const previews = url.searchParams.getAll('p');
@@ -11,18 +15,34 @@ function gameLink(url) {
   return game;
 }
 
-function previewText({ rows }) {
-  const line = row => row.map(resultCube).join('');
-  const summary = rows.slice(0, 10).map(line);
-  if (rows.length === 11) summary.push(line(rows.at(-1)));
-  else if (rows.length > 11) summary.push('…', line(rows.at(-1)));
-  return [solvedLabel(rows.length), ...summary].join('&#10;');
+function socialMetadata(url, result) {
+  const score = solvedLabel(result.rows.length);
+  const description = [score, ...previewLines(result.rows, 11)].join('&#10;');
+  const alt = [socialTitle, score, ...previewLines(result.rows, 7)].join(' ');
+  const image = new URL('/preview.png', url.origin);
+  image.searchParams.set('r', url.searchParams.get('r'));
+  image.searchParams.set('card', '2');
+  const imageUrl = image.href.replaceAll('&', '&amp;');
+
+  return `<meta property="og:type" content="rich">
+  <meta property="og:site_name" content="GuessFiesta">
+  <meta property="og:title" content="${socialTitle}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="${imageUrl}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="${previewWidth}">
+  <meta property="og:image:height" content="${previewHeight}">
+  <meta property="og:image:alt" content="${alt}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${socialTitle}">
+  <meta name="twitter:description" content="${score}">
+  <meta name="twitter:image" content="${imageUrl}">
+  <meta name="twitter:image:alt" content="${alt}">`;
 }
 
 function documentFor(url, result) {
   const home = gameLink(url);
   const title = result ? 'Geteiltes Monster-Ergebnis' : 'Ungültiger Ergebnislink';
-  const description = result ? previewText(result) : 'Dieser Ergebnislink ist ungültig oder unvollständig.';
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -30,9 +50,7 @@ function documentFor(url, result) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131f">
   <meta name="robots" content="noindex">
-  <meta property="og:type" content="rich">
-  <meta property="og:title" content="GuessFiesta · Monster">
-  <meta property="og:description" content="${description}">
+  ${result ? socialMetadata(url, result) : ''}
   <title>${title} · GuessFiesta</title>
   <link rel="icon" href="${home}favicon.png" type="image/png">
   <link rel="stylesheet" href="${home}styles.css">
@@ -48,7 +66,7 @@ function documentFor(url, result) {
     <section class="play result-panel" aria-labelledby="result-title">
       <p class="category">Monster</p>
       <h1 id="result-title">Geteiltes Ergebnis</h1>
-      ${result ? resultMarkup(result) : '<p id="invalid-result">' + description + '</p>'}
+      ${result ? resultMarkup(result) : '<p id="invalid-result">' + invalidLink + '</p>'}
       <a class="result-action" href="${home}">Selbst spielen <span aria-hidden="true">→</span></a>
     </section>
   </main>
@@ -56,14 +74,37 @@ function documentFor(url, result) {
 </html>`;
 }
 
+async function servePreview(result, head) {
+  if (!result) {
+    return new Response(head ? null : invalidLink, {
+      status: 400,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+  return new Response(head ? null : await renderPreviewImage(result.rows), {
+    headers: {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=86400, no-transform',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
+
 export default {
   fetch(request) {
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
+    const head = request.method === 'HEAD';
+    if (request.method !== 'GET' && !head) {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
     const url = new URL(request.url);
+    if (url.pathname === '/robots.txt') {
+      return new Response(head ? null : 'User-agent: *\nDisallow:\n', {
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      });
+    }
     const result = readResultLink(url);
-    return new Response(request.method === 'HEAD' ? null : documentFor(url, result), {
+    if (url.pathname === '/preview.png') return servePreview(result, head);
+    return new Response(head ? null : documentFor(url, result), {
       status: result ? 200 : 400,
       headers: {
         'Content-Type': 'text/html; charset=utf-8',

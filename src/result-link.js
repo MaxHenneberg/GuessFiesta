@@ -20,6 +20,7 @@ export function createResultLink(base, date, rows, endpoint) {
     return row.reduce((bits, hint, field) => bits | (hint === 'match' ? 1 << (3 - field) : 0), 0).toString(16);
   }).join('');
   link.searchParams.set('r', 'v1.' + date + '.' + pattern);
+  if (endpoint) link.searchParams.set('card', '2');
   return link.href;
 }
 

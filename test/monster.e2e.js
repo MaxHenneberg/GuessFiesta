@@ -184,4 +184,45 @@ test('sharing offers a selected manual link when clipboard access fails', async 
   await expect(fallback).toBeFocused();
   await expect(fallback).toHaveValue(/\?[^#]*r=v1\.2026-04-06\.f/);
   expect(await fallback.evaluate(node => [node.selectionStart, node.selectionEnd])).toEqual([0, (await fallback.inputValue()).length]);
+
+  await page.getByRole('button', { name: 'Für Discord kopieren' }).click();
+  const discord = page.getByRole('textbox', { name: 'Discord-Nachricht' });
+  await expect(discord).toBeFocused();
+  await expect(discord).toHaveValue(/Gelöst in 1 Versuch\.\n\n🟩🟩🟩🟩\n\nhttps?:\/\//);
+  expect(await discord.evaluate(node => [node.selectionStart, node.selectionEnd])).toEqual([0, (await discord.inputValue()).length]);
+});
+
+test('Discord copies a ready message and Twitter opens the same result in its composer', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async value => { window.copiedShare = value; } },
+  }));
+  await page.reload();
+  await exactGuess(page, 'Magmaton');
+  await exactGuess(page, 'Schnecke');
+  await page.reload();
+
+  const share = page.getByRole('group', { name: 'Ergebnis teilen' });
+  await share.getByRole('button', { name: 'Für Discord kopieren' }).click();
+  await expect(page.getByText('Discord-Nachricht kopiert. Füge sie in Discord ein.')).toBeVisible();
+  const discord = await page.evaluate(() => window.copiedShare);
+  const link = discord.split('\n').at(-1);
+  expect(discord).toContain('GuessFiesta · Monster · 06.04.2026\nGelöst in 2 Versuchen.\n\n🟩🟥🟥🟥\n🟩🟩🟩🟩');
+  expect(discord).not.toMatch(/Schnecke|Magmaton/);
+  expect(new URL(link).searchParams.get('r')).toBe('v1.2026-04-06.8f');
+
+  await page.context().route(/^https:\/\/x\.com\/intent\/tweet\?/, route =>
+    route.fulfill({ contentType: 'text/html', body: '<title>Twitter/X test composer</title>' }));
+  const [composer] = await Promise.all([
+    page.waitForEvent('popup'),
+    share.getByRole('link', { name: 'Auf Twitter/X teilen' }).click(),
+  ]);
+  await composer.waitForURL('https://x.com/intent/tweet?**');
+  const intent = new URL(composer.url());
+  expect(intent.searchParams.get('url')).toBe(link);
+  expect(intent.searchParams.get('text')).toBe(discord.split('\n\n').slice(0, -1).join('\n\n'));
+  await composer.close();
+
+  await share.getByRole('button', { name: 'Ergebnislink kopieren' }).click();
+  expect(await page.evaluate(() => window.copiedShare)).toBe(link);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

@@ -284,7 +284,7 @@ p, h1, h2 { margin: 0; }
 
 .option-name { font-weight: 640; }
 .variant-field { margin-top: 12px; }
-.variant-field select, .share-fallback input {
+.variant-field select, .share-fallback textarea {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -385,6 +385,12 @@ p, h1, h2 { margin: 0; }
 .win .win-detail { color: var(--muted); margin-top: 5px; font-size: .85rem; }
 
 .share-result { margin-top: 19px; }
+.share-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  max-width: 41rem;
+  gap: 8px;
+}
 .result-action {
   display: inline-flex;
   align-items: center;
@@ -401,10 +407,18 @@ p, h1, h2 { margin: 0; }
 }
 .result-action:hover { background: #e3d6ff; color: #211737; }
 .result-action:active { background: #b79bef; }
+.secondary-action { background: #222b41; border-color: #495572; color: var(--text); }
+.secondary-action:hover { background: #313e5a; color: var(--text); }
+.secondary-action:active { background: #384967; }
 .share-status, .share-fallback { color: var(--muted); font-size: .84rem; }
 .share-status:not(:empty) { margin-top: 8px; }
 .share-fallback { display: block; margin-top: 12px; }
-.share-fallback input { display: block; margin-top: 5px; }
+.share-fallback textarea {
+  display: block;
+  margin-top: 5px;
+  resize: vertical;
+  font: inherit;
+}
 
 .result-shell { max-width: 584px; padding-block-end: 28px; }
 .result-panel h1 {
