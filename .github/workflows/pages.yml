@@ -1,0 +1,130 @@
+name: GuessFiesta
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BUILD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  checks:
+    name: Unit and browser integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BUILD_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:integration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-site
+          path: dist/
+          retention-days: 7
+
+  publish:
+    name: Deploy tested build to GitHub Pages
+    needs: checks
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: guessfiesta-pages
+      queue: max
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+      pull-requests: read
+    environment:
+      name: github-pages
+      url: ${{ steps.published-url.outputs.url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      STATE_BRANCH: pages-artifact-state
+    steps:
+      - name: Confirm the tested commit is still current
+        id: current
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$PR_NUMBER" ]]; then
+            head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')
+          else
+            head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          fi
+          if [[ "$head" == "$BUILD_SHA" ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping superseded build $BUILD_SHA" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.current.outputs.deploy == 'true'
+        with:
+          ref: ${{ env.BUILD_SHA }}
+      - uses: actions/setup-node@v4
+        if: steps.current.outputs.deploy == 'true'
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        if: steps.current.outputs.deploy == 'true'
+        with:
+          name: tested-site
+          path: ${{ runner.temp }}/tested-site
+      - name: Assemble production and preview snapshots
+        if: steps.current.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/pages-state"
+          ref="refs/heads/$STATE_BRANCH"
+          if [[ -n "$(git ls-remote --heads origin "$ref")" ]]; then
+            git fetch --no-tags origin "$ref"
+            git worktree add --detach "$state" FETCH_HEAD
+          else
+            git worktree add --detach "$state" HEAD
+            git -C "$state" switch --orphan "$STATE_BRANCH"
+          fi
+          node scripts/assemble-pages.mjs "$state" "$RUNNER_TEMP/tested-site" "$PR_NUMBER"
+          git -C "$state" add site
+          if ! git -C "$state" diff --cached --quiet; then
+            git -C "$state" -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Publish site from $BUILD_SHA (PR ${PR_NUMBER:-none})"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.current.outputs.deploy == 'true'
+        with:
+          path: ${{ runner.temp }}/pages-state/site
+      - id: deployment
+        if: steps.current.outputs.deploy == 'true'
+        uses: actions/deploy-pages@v4
+      - name: Record published snapshots and URL
+        id: published-url
+        if: steps.current.outputs.deploy == 'true'
+        shell: bash
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          git -C "$RUNNER_TEMP/pages-state" push origin "HEAD:refs/heads/$STATE_BRANCH"
+          url="${SITE_URL%/}/"
+          if [[ -n "$PR_NUMBER" ]]; then
+            url="${url}previews/pr-$PR_NUMBER/"
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          printf '[Open deployed site](%s) at commit %s.\n' "$url" "$BUILD_SHA" >> "$GITHUB_STEP_SUMMARY"

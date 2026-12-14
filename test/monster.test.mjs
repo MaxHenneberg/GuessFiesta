@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import { compareLevels, compareMonster, dailyAnswer, dayKey, parseCsv, parseMonsters, searchKey } from '../src/monster.js';
+
+const monsters = parseMonsters(await readFile(new URL('../data/monster.csv', import.meta.url), 'utf8'));
+
+test('CSV parses line breaks, escaping, separators, and CRLF', () => {
+  assert.deepEqual(parseCsv('A,B\r\n"one,\n two","quote ""here"""\r\n'), [
+    ['A', 'B'], ['one,\n two', 'quote "here"'],
+  ]);
+  assert.throws(() => parseCsv('"open'));
+  assert.throws(() => parseMonsters('Something else'));
+});
+
+test('the Crawler snapshot retains duplicates, multiple levels and source portraits', () => {
+  assert.equal(monsters.length, 738);
+  assert.equal(new Set(monsters.map(monster => monster.id)).size, monsters.length);
+  const variants = monsters.filter(monster => monster.name === 'Skelettbogenschütze');
+  assert.deepEqual(variants.map(variant => variant.levels[0]), [25, 30, 38, 103]);
+  assert.deepEqual(monsters.find(monster => monster.name === 'Oberfolterer').levels, [57, 58, 59]);
+  assert.equal(monsters.find(monster => monster.name === 'Königskrabbe' && monster.levels[0] === 8).image, '');
+  assert.match(monsters.find(monster => monster.name === 'Schleim').image, /^https:\/\/static\.wikia\.nocookie\.net\//);
+  assert.equal(searchKey('SKELETTBOGENSCHÜTZE'), searchKey('Skelettbogenschuetze'));
+});
+
+test('level direction and inclusive ten percent are relative to the target', () => {
+  for (const [guess, expected] of [[89, 'higher'], [90, 'near-higher'], [100, 'match'], [110, 'near-lower'], [111, 'lower']]) {
+    assert.equal(compareLevels([guess], [100]), expected);
+  }
+  assert.equal(compareLevels([102], [113]), 'near-higher');
+  assert.equal(compareLevels([101], [113]), 'higher');
+  assert.equal(compareLevels([57, 58, 59], [59, 60]), 'partial');
+  assert.equal(compareLevels([58, 57], [57, 58]), 'match');
+  assert.equal(compareLevels([59], [57, 61]), 'mixed');
+  assert.equal(compareLevels([55], [57, 58, 59]), 'near-higher');
+  assert.equal(compareLevels([], [99]), 'unknown');
+});
+
+test('text and multi-location hints distinguish exact, overlapping and unavailable data', () => {
+  const slime = monsters.find(monster => monster.name === 'Schleim');
+  const mushroom = monsters.find(monster => monster.name === 'Pilz');
+  assert.deepEqual(compareMonster(slime, mushroom), {
+    rank: 'match', type: 'different', level: 'higher', location: 'partial',
+  });
+  assert.equal(compareMonster(slime, { ...mushroom, locations: [] }).location, 'unknown');
+});
+
+test('the Berlin calendar day determines the same daily monster for all players', () => {
+  assert.equal(dayKey(new Date('2026-04-06T21:59:59Z')), '2026-04-06');
+  assert.equal(dayKey(new Date('2026-04-06T22:00:00Z')), '2026-04-07');
+  assert.equal(dailyAnswer(monsters, '2026-04-06').name, 'Schnecke');
+  assert.notEqual(dailyAnswer(monsters, '2026-04-07').id, dailyAnswer(monsters, '2026-04-06').id);
+});
