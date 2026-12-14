@@ -58,11 +58,15 @@
       <div class="win" id="win" hidden>
         <div class="win-summary" id="win-summary"></div>
         <div class="share-result" id="share-result">
-          <button type="button" class="result-action" id="copy-result">Ergebnislink kopieren</button>
+          <div class="share-actions" role="group" aria-label="Ergebnis teilen">
+            <button type="button" class="result-action" id="copy-discord">Für Discord kopieren</button>
+            <a class="result-action secondary-action" id="share-twitter" target="_blank" rel="noopener noreferrer">Auf Twitter/X teilen</a>
+            <button type="button" class="result-action secondary-action" id="copy-result">Ergebnislink kopieren</button>
+          </div>
           <p class="share-status" id="share-status" role="status"></p>
           <label class="share-fallback" id="share-fallback" hidden>
-            Ergebnislink
-            <input id="share-link" type="text" readonly>
+            <span id="share-fallback-label"></span>
+            <textarea id="share-fallback-text" rows="1" readonly spellcheck="false"></textarea>
           </label>
         </div>
       </div>

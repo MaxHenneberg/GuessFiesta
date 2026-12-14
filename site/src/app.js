@@ -1,6 +1,7 @@
 import { compareMonster, createMonsterCatalog, dailyAnswer, dayKey, parseMonsters, searchKey } from './monster.js';
-import { createResultLink, maxSharedAttempts, solvedLabel } from './result-link.js';
+import { createResultLink, maxSharedAttempts, readResultLink, solvedLabel } from './result-link.js';
 import { shareEndpoint } from './result-config.js';
+import { discordMessage, twitterIntent } from './social-share.js';
 
 const categories = {
   monster: {
@@ -138,23 +139,34 @@ const attemptCount = byId('attempt-count');
 const table = byId('guesses');
 const emptyBoard = byId('empty-board');
 const win = byId('win');
-const copyResult = byId('copy-result');
 const shareStatus = byId('share-status');
 const shareFallback = byId('share-fallback');
-const shareLink = byId('share-link');
+const fallbackLabel = byId('share-fallback-label');
+const fallbackText = byId('share-fallback-text');
+let resultLink;
+let discordText;
 
-copyResult.addEventListener('click', async () => {
+async function copyShare(text, label, confirmation, manualHint, rows) {
   try {
-    await navigator.clipboard.writeText(shareLink.value);
+    await navigator.clipboard.writeText(text);
     shareFallback.hidden = true;
-    shareStatus.textContent = 'Ergebnislink kopiert.';
+    shareStatus.textContent = confirmation;
   } catch {
+    fallbackLabel.textContent = label;
+    fallbackText.value = text;
+    fallbackText.rows = rows;
     shareFallback.hidden = false;
-    shareStatus.textContent = 'Kopiere den markierten Link.';
-    shareLink.focus();
-    shareLink.select();
+    shareStatus.textContent = manualHint;
+    fallbackText.focus();
+    fallbackText.select();
   }
-});
+}
+
+byId('copy-result').addEventListener('click', () =>
+  copyShare(resultLink, 'Ergebnislink', 'Ergebnislink kopiert.', 'Kopiere den markierten Link.', 1));
+byId('copy-discord').addEventListener('click', () =>
+  copyShare(discordText, 'Discord-Nachricht', 'Discord-Nachricht kopiert. Füge sie in Discord ein.',
+    'Kopiere die markierte Nachricht und füge sie in Discord ein.', 6));
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -215,7 +227,10 @@ async function start() {
       });
       byId('share-result').hidden = hints.length > maxSharedAttempts;
       if (hints.length <= maxSharedAttempts) {
-        shareLink.value = createResultLink(new URL('../', import.meta.url), date, hints, shareEndpoint);
+        resultLink = createResultLink(new URL('../', import.meta.url), date, hints, shareEndpoint);
+        const sharedResult = readResultLink(new URL(resultLink));
+        discordText = discordMessage(sharedResult, resultLink);
+        byId('share-twitter').href = twitterIntent(sharedResult, resultLink);
       }
       win.hidden = false;
     }
