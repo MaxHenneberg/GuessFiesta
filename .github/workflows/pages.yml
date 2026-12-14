@@ -17,6 +17,8 @@ jobs:
   checks:
     name: Unit and browser integration tests
     runs-on: ubuntu-latest
+    env:
+      RESULT_SHARE_ENDPOINT: ${{ vars.RESULT_SHARE_ENDPOINT }}
     steps:
       - uses: actions/checkout@v4
         with:
