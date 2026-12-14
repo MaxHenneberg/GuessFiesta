@@ -1,9 +1,10 @@
-import { compareMonster, dailyAnswer, dayKey, parseMonsters, searchKey } from './monster.js';
+import { compareMonster, createMonsterCatalog, dailyAnswer, dayKey, parseMonsters, searchKey } from './monster.js';
 
 const categories = {
   monster: {
     source: new URL('../data/monster.csv', import.meta.url),
     read: parseMonsters,
+    catalog: createMonsterCatalog,
     answer: dailyAnswer,
     compare: compareMonster,
     fields: [
@@ -66,7 +67,9 @@ function portrait(monster) {
 function storedGuesses(key, entriesById) {
   try {
     const guesses = JSON.parse(localStorage.getItem(key) ?? '[]');
-    if (Array.isArray(guesses)) return [...new Set(guesses)].filter(id => entriesById.has(id));
+    if (Array.isArray(guesses)) {
+      return [...new Set(guesses.map(id => entriesById.get(id)?.id).filter(Boolean))];
+    }
   } catch {
     // The game remains playable when browser storage is unavailable.
   }
@@ -146,8 +149,9 @@ function attemptLabel(count) {
 async function start() {
   const response = await fetch(category.source);
   if (!response.ok) throw new Error('Monsterdaten konnten nicht geladen werden.');
-  const monsters = category.read(await response.text());
-  if (!monsters.length) throw new Error('Die Monstertabelle ist leer.');
+  const records = category.read(await response.text());
+  if (!records.length) throw new Error('Die Monstertabelle ist leer.');
+  const { monsters, byId: entriesById } = category.catalog(records);
 
   const labels = new Map();
   for (const monster of monsters) {
@@ -156,8 +160,7 @@ async function start() {
   }
   const searchable = monsters.map(monster => ({ monster, key: searchKey(monster.name) }));
   const collator = new Intl.Collator('de', { numeric: true, sensitivity: 'base' });
-  const entriesById = new Map(monsters.map(monster => [monster.id, monster]));
-  const answer = category.answer(monsters, date);
+  const answer = entriesById.get(category.answer(records, date).id);
   const guesses = storedGuesses(storageKey, entriesById);
   let matching = [];
   let activeIndex = -1;
