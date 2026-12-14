@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { compareLevels, compareMonster, dailyAnswer, dayKey, parseCsv, parseMonsters, searchKey } from '../src/monster.js';
+import { compareLevels, compareMonster, createMonsterCatalog, dailyAnswer, dayKey, parseCsv, parseMonsters, searchKey } from '../src/monster.js';
 
 const monsters = parseMonsters(await readFile(new URL('../data/monster.csv', import.meta.url), 'utf8'));
 
@@ -51,4 +51,17 @@ test('the Berlin calendar day determines the same daily monster for all players'
   assert.equal(dayKey(new Date('2026-04-06T22:00:00Z')), '2026-04-07');
   assert.equal(dailyAnswer(monsters, '2026-04-06').name, 'Schnecke');
   assert.notEqual(dailyAnswer(monsters, '2026-04-07').id, dailyAnswer(monsters, '2026-04-06').id);
+});
+
+test('indistinguishable CSV entries map to one choice while the daily schedule and distinct variants survive', () => {
+  const variants = monsters.filter(monster => monster.name === 'Dunkler Findling');
+  const catalog = createMonsterCatalog(monsters);
+  const choices = catalog.monsters.filter(monster => monster.name === 'Dunkler Findling');
+  assert.deepEqual(choices.map(choice => choice.levels), [[80], [69]]);
+  assert.equal(variants.length, 3);
+  assert.notEqual(variants[1].image, variants[2].image);
+  assert.deepEqual(catalog.byId.get(variants[1].id), catalog.byId.get(variants[2].id));
+  const laterRecord = dailyAnswer(monsters, '2026-01-14');
+  assert.equal(laterRecord.id, variants[2].id);
+  assert.equal(catalog.byId.get(laterRecord.id).id, variants[1].id);
 });

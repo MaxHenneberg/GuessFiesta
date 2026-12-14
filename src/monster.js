@@ -83,6 +83,31 @@ export function parseMonsters(text) {
   });
 }
 
+export function createMonsterCatalog(records) {
+  const identities = new Map();
+  for (const monster of records) {
+    const key = JSON.stringify([
+      monster.name,
+      monster.rank,
+      monster.type,
+      [...monster.levels].sort((a, b) => a - b),
+      [...monster.locations].sort(),
+    ]);
+    if (!identities.has(key)) identities.set(key, []);
+    identities.get(key).push(monster);
+  }
+
+  const monsters = [];
+  const byId = new Map();
+  for (const variants of identities.values()) {
+    const image = variants.find(variant => variant.image)?.image || '';
+    const choice = { ...variants[0], image };
+    monsters.push(choice);
+    for (const variant of variants) byId.set(variant.id, choice);
+  }
+  return { monsters, byId };
+}
+
 export function searchKey(value) {
   return value.toLocaleLowerCase('de')
     .replaceAll('ß', 'ss')

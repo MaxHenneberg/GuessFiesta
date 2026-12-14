@@ -91,3 +91,16 @@ test('a failed data request gives a visible error and disables guessing', async 
   await expect(page.getByText('Das Tagesrätsel ist gerade nicht verfügbar.')).toBeVisible();
   await expect(page.getByRole('combobox')).toBeDisabled();
 });
+
+test('equivalent level 69 source records share one winning choice', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-01-14T12:00:00Z'));
+  await page.reload();
+  const input = page.getByRole('combobox');
+  await input.fill('Dunkler Findling');
+  await expect(page.getByRole('option')).toHaveCount(2);
+  await expect(page.getByRole('option', { name: /Level 80.*Gordon/ })).toBeVisible();
+  await page.getByRole('option', { name: /Level 69.*Kristallschloss/ }).click();
+  await page.getByRole('button', { name: 'Raten' }).click();
+  await expect(page.getByRole('heading', { name: 'Richtig geraten!' })).toBeVisible();
+  await expect(page.getByText('Gelöst in 1 Versuch.')).toBeVisible();
+});
