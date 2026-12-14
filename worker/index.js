@@ -67,7 +67,7 @@ export default {
       status: result ? 200 : 400,
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'no-store',
+        'Cache-Control': 'no-store, no-transform',
         'Content-Security-Policy': "default-src 'none'; style-src https://maxhenneberg.github.io; img-src https://maxhenneberg.github.io; base-uri 'none'; frame-ancestors 'none'",
         'Referrer-Policy': 'no-referrer',
         'X-Content-Type-Options': 'nosniff',

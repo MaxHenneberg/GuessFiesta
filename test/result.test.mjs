@@ -40,6 +40,7 @@ test('the raw Discord response has the actual colored rows and an accessible sta
   const response = worker.fetch(request);
   assert.equal(response.status, 200);
   assert.match(response.headers.get('Content-Type'), /^text\/html/);
+  assert.equal(response.headers.get('Cache-Control'), 'no-store, no-transform');
   const html = await response.text();
   assert.match(html, /property="og:type" content="rich"/);
   assert.ok(html.includes('property="og:description" content="Gelöst in 2 Versuchen.&#10;🟩🟥🟥🟥&#10;🟩🟩🟩🟩"'));
