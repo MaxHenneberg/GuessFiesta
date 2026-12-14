@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
-    "test": "node --test test/monster.test.mjs",
+    "test": "node --test test/*.test.mjs",
     "test:integration": "npm run build && playwright test"
   },
   "devDependencies": {

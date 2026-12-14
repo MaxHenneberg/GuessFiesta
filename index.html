@@ -49,9 +49,23 @@
           </div>
           <button type="submit" id="guess-button" disabled>Raten <span aria-hidden="true">→</span></button>
         </div>
+        <div class="variant-field" id="variant-field" hidden>
+          <label for="monster-variant">Variante</label>
+          <select id="monster-variant" aria-describedby="search-message"></select>
+        </div>
         <p class="search-message" id="search-message">Monstertabelle wird geladen …</p>
       </form>
-      <div class="win" id="win" hidden></div>
+      <div class="win" id="win" hidden>
+        <div class="win-summary" id="win-summary"></div>
+        <div class="share-result" id="share-result">
+          <button type="button" class="result-action" id="copy-result">Ergebnislink kopieren</button>
+          <p class="share-status" id="share-status" role="status"></p>
+          <label class="share-fallback" id="share-fallback" hidden>
+            Ergebnislink
+            <input id="share-link" type="text" readonly>
+          </label>
+        </div>
+      </div>
       <p class="sr-only" id="game-status" role="status" aria-atomic="true"></p>
     </section>
 

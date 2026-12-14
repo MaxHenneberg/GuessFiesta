@@ -25,3 +25,9 @@ Bei mehreren Leveln werden zuerst gemeinsame Werte und anschließend die nächst
     npm run test:integration
 
 Die GitHub-Pages-Veröffentlichung verwendet das getestete Build-Artefakt. Die Produktion liegt im Stammverzeichnis der Projektseite. Vorschauen aus Branches desselben Repositories liegen unter previews/pr-N/. In jedem Verzeichnis identifiziert commit.txt den jeweils veröffentlichten Commit. Der von Actions verwaltete Branch pages-artifact-state hält die veröffentlichten Artefakte vor, damit Vorschauen und Produktion gleichzeitig erreichbar bleiben.
+
+## Geteilte Ergebnisse
+
+Ein Ergebnislink enthält die Formatversion, das Rätseldatum und eine Hexziffer pro Versuch. Jede Hexziffer steht für vier rote oder grüne Felder. Monsternamen, Porträts, Werte und Pfeilrichtungen verlassen das Spiel dabei nicht. Die Ergebnisseite liest den Link direkt und benötigt weder die Monstertabelle noch einen gespeicherten Spielstand.
+
+Der Fetch-Handler unter worker/index.js erzeugt die Discord-Vorschau und die Seite aus demselben Link. Die GitHub-Actions-Repositoryvariable RESULT_SHARE_ENDPOINT verweist auf den öffentlich bereitgestellten Handler. Ohne diese Einstellung erzeugt der Build Links zur Ergebnisseite auf der jeweiligen GitHub-Pages- oder lokalen Instanz. Discord zeigt höchstens zehn frühe Zeilen und die Schlusszeile, die Ergebnisseite zeigt das vollständige Raster.
