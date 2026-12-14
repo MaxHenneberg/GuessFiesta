@@ -1,4 +1,6 @@
 import { compareMonster, createMonsterCatalog, dailyAnswer, dayKey, parseMonsters, searchKey } from './monster.js';
+import { createResultLink, maxSharedAttempts, solvedLabel } from './result-link.js';
+import { shareEndpoint } from './result-config.js';
 
 const categories = {
   monster: {
@@ -127,6 +129,8 @@ const form = byId('guess-form');
 const input = byId('monster-search');
 const button = byId('guess-button');
 const options = byId('monster-options');
+const variantField = byId('variant-field');
+const variantInput = byId('monster-variant');
 const message = byId('search-message');
 const gameStatus = byId('game-status');
 const guessRows = byId('guess-rows');
@@ -134,6 +138,23 @@ const attemptCount = byId('attempt-count');
 const table = byId('guesses');
 const emptyBoard = byId('empty-board');
 const win = byId('win');
+const copyResult = byId('copy-result');
+const shareStatus = byId('share-status');
+const shareFallback = byId('share-fallback');
+const shareLink = byId('share-link');
+
+copyResult.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(shareLink.value);
+    shareFallback.hidden = true;
+    shareStatus.textContent = 'Ergebnislink kopiert.';
+  } catch {
+    shareFallback.hidden = false;
+    shareStatus.textContent = 'Kopiere den markierten Link.';
+    shareLink.focus();
+    shareLink.select();
+  }
+});
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -153,12 +174,13 @@ async function start() {
   if (!records.length) throw new Error('Die Monstertabelle ist leer.');
   const { monsters, byId: entriesById } = category.catalog(records);
 
-  const labels = new Map();
+  const grouped = new Map();
   for (const monster of monsters) {
     const key = searchKey(monster.name);
-    labels.set(key, (labels.get(key) ?? 0) + 1);
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(monster);
   }
-  const searchable = monsters.map(monster => ({ monster, key: searchKey(monster.name) }));
+  const searchable = [...grouped].map(([key, variants]) => ({ key, name: variants[0].name, variants }));
   const collator = new Intl.Collator('de', { numeric: true, sensitivity: 'base' });
   const answer = entriesById.get(category.answer(records, date).id);
   const guesses = storedGuesses(storageKey, entriesById);
@@ -184,9 +206,17 @@ async function start() {
       result.append(
         element('h2', null, 'Richtig geraten!'),
         element('p', 'answer', answer.name),
-        element('p', 'win-detail', 'Gelöst in ' + guesses.length + (guesses.length === 1 ? ' Versuch.' : ' Versuchen.')),
+        element('p', 'win-detail', solvedLabel(guesses.length)),
       );
-      win.replaceChildren(portrait(answer), result);
+      byId('win-summary').replaceChildren(portrait(answer), result);
+      const hints = guesses.map(id => {
+        const comparison = category.compare(entriesById.get(id), answer);
+        return category.fields.map(field => comparison[field.key]);
+      });
+      byId('share-result').hidden = hints.length > maxSharedAttempts;
+      if (hints.length <= maxSharedAttempts) {
+        shareLink.value = createResultLink(new URL('../', import.meta.url), date, hints, shareEndpoint);
+      }
       win.hidden = false;
     }
   }
@@ -201,18 +231,25 @@ async function start() {
   }
 
   function findMatches(query) {
-    return searchable.filter(entry => !guesses.includes(entry.monster.id) && entry.key.includes(query))
+    return searchable.filter(entry => entry.key.includes(query) && availableVariants(entry.variants).length)
       .sort((a, b) => Number(b.key.startsWith(query)) - Number(a.key.startsWith(query)) ||
-        collator.compare(a.monster.name, b.monster.name) ||
-        (a.monster.levels[0] ?? 0) - (b.monster.levels[0] ?? 0))
-      .slice(0, 8)
-      .map(entry => entry.monster);
+        collator.compare(a.name, b.name))
+      .slice(0, 8);
   }
 
-  function optionDetail(monster) {
+  function availableVariants(variants) {
+    return variants.filter(monster => !guesses.includes(monster.id));
+  }
+
+  function variantDetail(monster, index) {
     const level = monster.levels.length ? 'Level ' + monster.levels.join(', ') : '';
-    if (labels.get(searchKey(monster.name)) === 1) return [level, monster.type].filter(Boolean).join(' · ');
-    return [level, monster.locations.join(' · '), monster.rank].filter(Boolean).join(' · ');
+    return [level, monster.locations.join(' · '), monster.rank, monster.type]
+      .filter(Boolean).join(' · ') || 'Variante ' + (index + 1);
+  }
+
+  function closeVariants() {
+    variantField.hidden = true;
+    variantInput.replaceChildren();
   }
 
   function refreshOptions() {
@@ -226,21 +263,18 @@ async function start() {
 
     matching = findMatches(query);
     if (!matching.length) {
-      const guessed = searchable.some(entry => entry.key === query && guesses.includes(entry.monster.id));
+      const guessed = grouped.has(query);
       showMessage(guessed ? 'Dieses Monster hast du bereits geraten.' : 'Kein passendes Monster gefunden.');
       return;
     }
 
-    matching.forEach((monster, index) => {
-      const entry = element('li');
+    matching.forEach((group, index) => {
+      const entry = element('li', 'option-name', group.name);
       entry.id = 'monster-option-' + index;
       entry.setAttribute('role', 'option');
       entry.setAttribute('aria-selected', 'false');
-      entry.append(element('span', 'option-name', monster.name));
-      const detail = optionDetail(monster);
-      if (detail) entry.append(element('span', 'option-detail', detail));
       entry.addEventListener('pointerdown', event => event.preventDefault());
-      entry.addEventListener('click', () => choose(monster));
+      entry.addEventListener('click', () => choose(group.name, availableVariants(group.variants)));
       options.append(entry);
     });
 
@@ -249,14 +283,28 @@ async function start() {
     showMessage('');
   }
 
-  function choose(monster) {
-    selected = monster.id;
-    input.value = monster.name;
+  function choose(name, variants) {
+    input.value = name;
     closeOptions();
-    button.disabled = false;
-    const detail = labels.get(searchKey(monster.name)) > 1 ? optionDetail(monster) : '';
-    showMessage(detail);
-    input.focus();
+    closeVariants();
+    showMessage('');
+
+    if (variants.length === 1) {
+      selected = variants[0].id;
+      button.disabled = false;
+      input.focus();
+      return;
+    }
+
+    const placeholder = new Option('Variante auswählen', '', true, true);
+    placeholder.disabled = true;
+    const ordered = [...variants].sort((a, b) => (a.levels[0] ?? 0) - (b.levels[0] ?? 0));
+    variantInput.append(placeholder, ...ordered.map((monster, index) =>
+      new Option(variantDetail(monster, index), monster.id)));
+    selected = null;
+    button.disabled = true;
+    variantField.hidden = false;
+    variantInput.focus();
   }
 
   function highlight(index) {
@@ -277,7 +325,13 @@ async function start() {
 
   input.addEventListener('input', () => {
     selected = null;
+    closeVariants();
     refreshOptions();
+  });
+
+  variantInput.addEventListener('change', () => {
+    selected = variantInput.value;
+    button.disabled = !selected;
   });
 
   input.addEventListener('blur', closeOptions);
@@ -291,7 +345,7 @@ async function start() {
     }
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (options.hidden && !selected) refreshOptions();
+      if (options.hidden && !selected && variantField.hidden) refreshOptions();
       if (!matching.length) return;
       event.preventDefault();
       const last = matching.length - 1;
@@ -301,7 +355,8 @@ async function start() {
 
     if (event.key === 'Enter' && activeIndex >= 0) {
       event.preventDefault();
-      choose(matching[activeIndex]);
+      const group = matching[activeIndex];
+      choose(group.name, availableVariants(group.variants));
     }
   });
 
@@ -312,8 +367,13 @@ async function start() {
     let monster = entriesById.get(selected);
     if (!monster) {
       const query = searchKey(input.value);
-      const exact = searchable.filter(entry => entry.key === query && !guesses.includes(entry.monster.id));
-      if (exact.length === 1) monster = exact[0].monster;
+      const group = grouped.get(query);
+      const exact = group ? availableVariants(group) : [];
+      if (exact.length === 1) monster = exact[0];
+      else if (exact.length) {
+        choose(group[0].name, exact);
+        return;
+      }
     }
 
     if (!monster || guesses.includes(monster.id)) {
@@ -332,6 +392,7 @@ async function start() {
     selected = null;
     button.disabled = true;
     closeOptions();
+    closeVariants();
     showMessage('');
     showBoard();
 
