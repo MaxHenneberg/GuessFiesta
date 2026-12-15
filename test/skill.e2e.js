@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
       route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"><path fill="gold" d="M0 0H34V34Z"/><circle fill="red" cx="16" cy="16" r="7"/></svg>' }));
 });
 
-test('skill search, images, aliases, variants and daily persistence', async ({ page }) => {
+test('skill search, images, passive exclusion and daily persistence', async ({ page }) => {
   await page.goto('./?kategorie=skill');
   await expect(page.getByRole('heading', { name: 'Der Skill des Tages' })).toBeVisible();
   const search = page.getByPlaceholder('Skillname');
@@ -24,11 +24,11 @@ test('skill search, images, aliases, variants and daily persistence', async ({ p
   await expect(icon).toBeVisible();
   await expect(icon).toHaveAttribute('src', /Dreifachschlag_%2801%29\.png/);
   const last = page.locator('#guess-rows tr').first();
-  await expect(last.locator('.cell-value')).toHaveText(['Krieger', 'Aktiv', '3', '5 s']);
-  await search.fill('Training: Einhandwaffen');
+  await expect(last.locator('.cell-value')).toHaveText(['Krieger', '14', '3', '5 s']);
+  await search.fill('Knochenhobel');
   await search.press('Enter');
-  await expect(last.locator('.guess-name')).toHaveText('Einhand-Meisterschaft');
-  await search.fill('Einhand-Meisterschaft');
+  await expect(last.locator('.guess-name')).toHaveText('Knochenhobel');
+  await search.fill('Knochenhobel');
   await search.press('Enter');
   await expect(page.locator('#search-message')).toHaveText('Diesen Skill hast du bereits geraten.');
   await search.fill('Magiegeschoss');
@@ -38,19 +38,17 @@ test('skill search, images, aliases, variants and daily persistence', async ({ p
   await expect(last.getByRole('img', { name: 'Kein Bild verfügbar' })).toBeVisible();
   await search.fill('Rueckendeckung');
   await search.press('Enter');
-  const variant = page.getByRole('combobox', { name: 'Variante' });
-  await expect(variant).toBeFocused();
-  await expect(variant.locator('option')).toHaveCount(4);
-  await variant.selectOption({ label: 'Joker · Lernlevel 20' });
-  await page.getByRole('button', { name: 'Raten' }).click();
-  await expect(last.locator('.cell-value')).toHaveText(['Joker', 'Passiv', '20', 'Keine']);
+  await expect(page.locator('#search-message')).toHaveText('Kein passender Skill gefunden.');
+  await search.fill('Legels Segen');
+  await search.press('Enter');
+  await expect(last.locator('.cell-value')).toHaveText(['Priester', '11', '135', '180 s']);
   await expect(last.getByRole('img', { name: 'Kein Bild verfügbar' })).toBeVisible();
   await page.getByRole('link', { name: 'Monster', exact: true }).click();
   await expect(page.getByPlaceholder('Monstername')).toBeEnabled();
   await expect(page.locator('#attempt-count')).toHaveText('0 Versuche');
   await page.getByRole('link', { name: 'Skill', exact: true }).click();
   await expect(page.locator('#attempt-count')).toHaveText('4 Versuche');
-  await search.fill('Einfallsreichtum');
+  await search.fill('Befehl des Killers');
   await search.press('Enter');
   await expect(page.locator('#win-summary img')).toBeVisible();
   await page.reload();
@@ -64,27 +62,27 @@ test('skill search, images, aliases, variants and daily persistence', async ({ p
 test('a different skill with equal values does not win and the result page retains the category', async ({ page }) => {
   await page.route('**/src/result-config.js', route =>
     route.fulfill({ contentType: 'text/javascript', body: 'export const shareEndpoint = "";' }));
-  await page.clock.setFixedTime(new Date('2026-12-02T12:00:00Z'));
+  await page.clock.setFixedTime(new Date('2026-05-05T12:00:00Z'));
   await page.goto('./?kategorie=skill');
   const search = page.getByPlaceholder('Skillname');
-  await search.fill('Verstärkte Heilung');
+  await search.fill('Läuterung');
   await search.press('Enter');
   await expect(page.locator('#guess-rows .match')).toHaveCount(4);
   await expect(page.locator('#same-hints')).toBeVisible();
-  await search.fill('Mauer');
+  await search.fill('Säuberung');
   await search.press('Enter');
   await expect(page.locator('#same-hints')).toBeHidden();
-  await expect(page.locator('#win-summary')).toContainText('Mauer');
+  await expect(page.locator('#win-summary')).toContainText('Säuberung');
   const share = new URL(await page.locator('#share-twitter').getAttribute('href'));
   expect(share.searchParams.get('text')).toContain('GuessFiesta · Skill');
   const url = share.searchParams.get('url');
   expect(url).toBe(await page.locator('#share-fallback-link').inputValue());
-  expect(url).toContain('ergebnis/skill.html?r=v1.2026-12-02.ff');
+  expect(url).toContain('ergebnis/skill.html?r=v1.2026-05-05.ff');
   await page.goto(url);
-  await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Art', 'Lernlevel', 'Abklingzeit']);
-  await expect(page.locator('body')).not.toContainText('Mauer');
+  await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Buchstaben', 'Lernlevel', 'Abklingzeit']);
+  await expect(page.locator('body')).not.toContainText('Säuberung');
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
-  await expect(page.locator('#win-summary')).toContainText('Mauer');
+  await expect(page.locator('#win-summary')).toContainText('Säuberung');
 });
 
 test('Discord and X share the same Skill result on the configured service', async ({ page }) => {
@@ -95,7 +93,7 @@ test('Discord and X share the same Skill result on the configured service', asyn
   }));
   await page.goto('./?kategorie=skill');
   const search = page.getByPlaceholder('Skillname');
-  await search.fill('Einfallsreichtum');
+  await search.fill('Befehl des Killers');
   await search.press('Enter');
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   const link = await page.evaluate(() => window.copiedShare);
@@ -107,7 +105,7 @@ test('Discord and X share the same Skill result on the configured service', asyn
 
 test('the actual icon gets sharper only on new guesses and resets on the next Berlin day', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const target = page.waitForRequest(/Einfallsreichtum_.*\.png/);
+  const target = page.waitForRequest(/Befehl_des_Killers_.*\.png/);
   await page.goto('./?kategorie=skill');
   await target;
   const clue = page.locator('#skill-clue canvas');
@@ -116,7 +114,7 @@ test('the actual icon gets sharper only on new guesses and resets on the next Be
   await expect(clue).toHaveAccessibleName('Verpixeltes Skill-Symbol, Stufe 1 von 6');
   await expect(clue).toHaveAttribute('width', '4');
   await expect(clue).toHaveCSS('image-rendering', 'pixelated');
-  await expect(page.locator('.intro')).not.toContainText('Einfallsreichtum');
+  await expect(page.locator('.intro')).not.toContainText('Befehl des Killers');
   let previous = await clue.screenshot();
   for (const [name, size] of [
     ['xyz', 4], ['Schlachtruf', 6], ['Schlachtruf', 6], ['Knochenhobel', 9],
@@ -142,7 +140,7 @@ test('the actual icon gets sharper only on new guesses and resets on the next Be
   await page.reload();
   await expect(clue).toHaveAccessibleName('Verpixeltes Skill-Symbol, Stufe 1 von 6');
   await expect(clue).toHaveAttribute('width', '4');
-  await search.fill('Entdecken');
+  await search.fill('Dipper');
   await search.press('Enter');
   await expect(clue).toHaveAttribute('width', '34');
   await page.reload();
@@ -151,14 +149,14 @@ test('the actual icon gets sharper only on new guesses and resets on the next Be
 });
 
 test('a failed hint image leaves the same skill playable', async ({ page }) => {
-  await page.route(/Einfallsreichtum_.*\.png/, route => route.abort());
+  await page.route(/Befehl_des_Killers_.*\.png/, route => route.abort());
   await page.goto('./?kategorie=skill');
   await expect(page.locator('#description')).toContainText('nicht verfügbar');
   await expect(page.locator('#skill-clue')).toBeHidden();
   const search = page.getByPlaceholder('Skillname');
-  await search.fill('Einfallsreichtum');
+  await search.fill('Befehl des Killers');
   await search.press('Enter');
-  await expect(page.locator('#win-summary')).toContainText('Einfallsreichtum');
+  await expect(page.locator('#win-summary')).toContainText('Befehl des Killers');
 });
 
 test('unavailable skill data does not silently start a monster round', async ({ page }) => {

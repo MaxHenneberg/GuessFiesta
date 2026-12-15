@@ -35,9 +35,9 @@ test('real CSV guesses include both inclusive level boundaries, arrows and win p
   await expect(page.getByText('Dein erster Tipp erscheint hier mit seinen Vergleichshinweisen.')).toBeVisible();
   const examples = [
     ['Magmaton', '↑Leicht höher'],
-    ['Malephar', '↓Leicht niedriger'],
+    ['Rhinofürst', '✓Stimmt'],
     ['Flammenmaulwurf', '↑Höher'],
-    ['Dunkler Affe', '↓Niedriger'],
+    ['Riesiger Kaiman', '✓Stimmt'],
     ['Schatten', '✓Stimmt'],
   ];
 
@@ -134,7 +134,7 @@ test('a saved Kingdom Quest win no longer blocks the regular puzzle or its remai
   await expect(page.locator('#guess-rows tr')).toHaveCount(1);
   await expect(rowWith(page, 'Magmaton')).toBeVisible();
   await expect(page.locator('#win')).toBeHidden();
-  for (const name of ['Powerschleim', 'Supervisor-Feuergolem']) {
+  for (const name of ['Powerschleim', 'Supervisor-Feuergolem', 'Malephar', 'Dunkler Affe']) {
     await page.locator('#monster-search').fill(name);
     await expect(page.locator('#monster-options')).toBeHidden();
     await page.locator('#monster-search').press('Enter');
@@ -143,7 +143,7 @@ test('a saved Kingdom Quest win no longer blocks the regular puzzle or its remai
   await exactGuess(page, 'Wilder Imp');
   await expect(rowWith(page, 'Wilder Imp').getByRole('cell').nth(2)).toContainText('32');
   await expect(rowWith(page, 'Wilder Imp').getByRole('cell').nth(3)).toContainText('Mondscheingrab');
-  await exactGuess(page, 'Geschwächter Verlies-Oger');
+  await exactGuess(page, 'Lavavivi');
   await page.reload();
   await expect(page.getByText('Gelöst in 3 Versuchen.')).toBeVisible();
 });

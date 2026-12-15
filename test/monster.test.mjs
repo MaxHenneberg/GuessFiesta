@@ -26,8 +26,10 @@ test('the Crawler snapshot retains duplicates, multiple levels and source portra
 
 test('only the monster puzzle excludes Kingdom Quest variants from choices and saved IDs', () => {
   const { entries, byId } = createMonsterPuzzle(monsters, '2026-04-06');
-  assert.equal(byId.size, 586);
-  assert.equal(entries.length, 585);
+  assert.equal(byId.size, 447);
+  assert.equal(entries.length, 446);
+  assert.ok(entries.every(entry => entry.levels.every(level => level <= 100)));
+  assert.ok(entries.some(entry => entry.levels.includes(100)));
   const locations = new Set(entries.flatMap(entry => entry.locations));
   for (const quest of [
     'Versteckte Mine', 'Seine Schleimheit', 'Marapiraten', 'Goldene Hügel', 'Millenium Robo',
@@ -47,7 +49,7 @@ test('only excluded daily answers are replaced, using the playable choices', () 
   const { entries, byId, answer } = createMonsterPuzzle(monsters, day);
   assert.equal(byId.has(old.id), false);
   assert.equal(answer, dailyAnswer(entries, day));
-  assert.equal(answer.name, 'Geschwächter Verlies-Oger');
+  assert.equal(answer.name, 'Lavavivi');
   for (const regularDay of ['2026-04-06', '2026-01-14', '2026-12-11']) {
     const puzzle = createMonsterPuzzle(monsters, regularDay);
     assert.equal(puzzle.answer, puzzle.byId.get(dailyAnswer(monsters, regularDay).id));

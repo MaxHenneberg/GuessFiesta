@@ -9,30 +9,27 @@ import { createResultLink } from '../src/result-link.js';
 const csv = await readFile(new URL('../data/skills.csv', import.meta.url), 'utf8');
 const { entries, byId } = createSkillCatalog(csv);
 
-test('all CSV identities remain playable, with icons only for linked sections', () => {
-  assert.equal(entries.length, 210);
-  assert.equal(byId.size, 210);
-  assert.equal(entries.filter(entry => entry.image).length, 197);
+test('only active skills remain playable, with icons only for linked sections', () => {
+  assert.equal(entries.length, 178);
+  assert.equal(byId.size, 178);
+  assert.equal(entries.filter(entry => entry.image).length, 166);
   assert.equal(skillImages.size, 199);
   for (const url of skillImages.values()) {
     assert.equal(new URL(url).origin, 'https://static.wikia.nocookie.net');
   }
   assert.match(byId.get('TripleHit').image, /Dreifachschlag_%2801%29\.png/);
-  assert.equal(byId.get('OHSwdMastery').alias, 'Training: Einhandwaffen');
-  const variants = entries.filter(entry => entry.name === 'Rückendeckung');
-  assert.equal(variants.length, 3);
-  assert.equal(new Set(variants.map(entry => entry.image)).size, 3);
-  assert.equal(byId.get('BackgroundDefenseJ').image, '');
+  assert.ok(entries.every(entry => entry.kind === 'Aktiv'));
+  assert.equal(byId.has('BackgroundDefenseJ'), false);
   assert.deepEqual(byId.get('Deeper').classes, ['Krieger', 'Jäger']);
 });
 
 test('only scheduled skills without icons are replaced and they remain guessable', () => {
   const ordinary = skillCategory.catalog(csv, '2026-12-15');
-  assert.equal(ordinary.answer.name, 'Einfallsreichtum');
-  const replacement = skillCategory.catalog(csv, '2026-12-10');
-  assert.equal(replacement.answer.name, 'Schutz der Natur');
+  assert.equal(ordinary.answer.name, 'Befehl des Killers');
+  const replacement = skillCategory.catalog(csv, '2026-12-12');
+  assert.equal(replacement.answer.name, 'Bindender Hieb');
   assert.ok(replacement.answer.image);
-  assert.equal(replacement.entries.length, 210);
+  assert.equal(replacement.entries.length, 178);
   assert.equal(replacement.byId.get('LegelsBlessing').name, 'Legels Segen');
   assert.equal(replacement.byId.get('LegelsBlessing').image, '');
 });
@@ -55,17 +52,15 @@ test('rank one is resolved inside the requested section only', () => {
   assert.equal(files.get('C'), undefined);
 });
 
-test('skill hints handle shared classes, fractional seconds and absent passive cooldowns', () => {
+test('skill hints handle shared classes, fractional seconds and letter counts', () => {
   const warrior = byId.get('TripleHit');
   assert.deepEqual(compareSkill(byId.get('Deeper'), warrior), {
-    classes: 'partial', kind: 'match', level: 'lower', cooldown: 'lower',
+    classes: 'partial', letters: 'higher', level: 'lower', cooldown: 'lower',
   });
   assert.equal(byId.get('MagicMissile').cooldown, 1.8);
   assert.equal(compareSkill(byId.get('MagicMissile'), warrior).cooldown, 'higher');
-  const passive = byId.get('BackgroundDefenseG');
-  assert.equal(compareSkill(warrior, passive).cooldown, 'different');
-  assert.equal(compareSkill(passive, warrior).cooldown, 'different');
-  assert.equal(compareSkill(passive, byId.get('OHSwdMastery')).cooldown, 'match');
+  assert.equal(byId.get('Judge').letters, 16);
+  assert.equal(byId.get('LightArmor').letters, 12);
 });
 
 test('skill shares stay in their own preview when no external worker is configured', () => {

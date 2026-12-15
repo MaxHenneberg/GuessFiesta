@@ -101,7 +101,7 @@ test('skill cards share a valid PNG, category and return link for previews and p
     assert.match(html, /name="twitter:title" content="GuessFiesta · Skill"/);
     assert.ok(html.includes('class="result-action" href="' + home + '?kategorie=skill"'));
     assert.deepEqual([...html.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match => match[1]),
-      ['Tipp', 'Klasse', 'Art', 'Lernlevel', 'Abklingzeit']);
+      ['Tipp', 'Klasse', 'Buchstaben', 'Lernlevel', 'Abklingzeit']);
     const image = html.match(/property="og:image" content="([^"]+)"/)[1];
     assert.ok(html.includes('name="twitter:image" content="' + image + '"'));
     const pixelAt = await readPreviewPixels(image.replaceAll('&amp;', '&'));
