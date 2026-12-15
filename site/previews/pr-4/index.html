@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131f">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Errate jeden Tag ein Monster aus Fiesta Online.">
+  <title>GuessFiesta – Monster</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
+      <span class="header-label">Das Fiesta-Online-Rätsel</span>
+    </div>
+  </header>
+
+  <main class="shell content">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="category">Monster</p>
+        <h1 id="page-title">Das Monster <br>des Tages</h1>
+        <p>Errate ein Monster aus Fiesta Online. Jeder Versuch liefert Hinweise zu Klasse, Typ, Level und Fundort.</p>
+      </div>
+      <div class="intro-side">
+        <div class="rune" aria-hidden="true"><i></i><b>?</b></div>
+        <div class="date-label">
+          <span>Tagesrätsel</span>
+          <time id="puzzle-date"></time>
+        </div>
+      </div>
+    </section>
+
+    <section class="play" aria-label="Monster raten">
+      <form id="guess-form" autocomplete="off" novalidate>
+        <label for="monster-search">Dein Tipp</label>
+        <div class="form-controls">
+          <div class="search">
+            <span class="magnifier" aria-hidden="true"></span>
+            <input id="monster-search" name="monster" type="text" role="combobox"
+              aria-expanded="false" aria-autocomplete="list" aria-controls="monster-options"
+              aria-describedby="search-message" placeholder="Monstername"
+              spellcheck="false" disabled>
+            <ul id="monster-options" class="suggestions" role="listbox" aria-label="Passende Monster" hidden></ul>
+          </div>
+          <button type="submit" id="guess-button" disabled>Raten <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="variant-field" id="variant-field" hidden>
+          <label for="monster-variant">Variante</label>
+          <select id="monster-variant" aria-describedby="search-message"></select>
+        </div>
+        <p class="search-message" id="search-message">Monstertabelle wird geladen …</p>
+      </form>
+      <div class="win" id="win" hidden>
+        <div class="win-summary" id="win-summary"></div>
+        <div class="share-result" id="share-result">
+          <div class="share-actions" role="group" aria-label="Ergebnis teilen">
+            <button type="button" class="result-action" id="copy-discord">Discord-Link kopieren</button>
+            <a class="result-action secondary-action" id="share-twitter" target="_blank" rel="noopener noreferrer">Auf Twitter/X teilen</a>
+          </div>
+          <p class="share-status" id="share-status" role="status"></p>
+          <label class="share-fallback" id="share-fallback" hidden>
+            Discord-Link
+            <input id="share-fallback-link" type="url" readonly spellcheck="false">
+          </label>
+        </div>
+      </div>
+      <p class="sr-only" id="game-status" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-heading">
+        <h2 id="board-title">Deine Versuche</h2>
+        <span id="attempt-count">0 Versuche</span>
+      </div>
+      <table class="guesses" id="guesses" aria-labelledby="board-title" hidden>
+        <thead><tr id="column-headings"><th scope="col">Monster</th></tr></thead>
+        <tbody id="guess-rows"></tbody>
+      </table>
+      <p class="empty" id="empty-board">Dein erster Tipp erscheint hier mit seinen Vergleichshinweisen.</p>
+    </section>
+
+    <details class="rules">
+      <summary>Wie lese ich die Hinweise?</summary>
+      <p>Beim Level zeigen die Pfeile, ob das gesuchte Monster ein höheres oder niedrigeres Level hat. „Leicht“ bedeutet eine Abweichung von höchstens 10&nbsp;% vom gesuchten Level.</p>
+      <p>Bei mehreren Leveln werden zuerst gemeinsame Werte und danach die nächstliegenden Werte verglichen. Überlappende Level oder Fundorte sind als „Teiltreffer“ gekennzeichnet.</p>
+    </details>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>GuessFiesta</span>
+    <a href="https://fiesta-online.fandom.com/de/wiki/Monster_Index" target="_blank" rel="noopener noreferrer">Monsterdaten und Bilder aus dem Fiesta-Online-Wiki ↗</a>
+  </footer>
+</body>
+</html>
