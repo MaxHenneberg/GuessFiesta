@@ -30,8 +30,8 @@ Die GitHub-Pages-Veröffentlichung verwendet das getestete Build-Artefakt. Die P
 
 Ein Ergebnislink enthält die Formatversion, das Rätseldatum und eine Hexziffer pro Versuch. Jede Hexziffer steht für vier rote oder grüne Felder. Monsternamen, Porträts, Werte und Pfeilrichtungen verlassen das Spiel dabei nicht. Die Ergebnisseite liest den Link direkt und benötigt weder die Monstertabelle noch einen gespeicherten Spielstand.
 
-Nach dem Lösen kopiert **Für Discord kopieren** eine Nachricht mit farbigen Feldern und Ergebnislink. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag. **Ergebnislink kopieren** kopiert nur die Adresse.
+Nach dem Lösen kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
 
-Der Fetch-Handler unter worker/index.js erzeugt die Seite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png liest das Raster aus demselben Ergebnisparameter. Lange Runden werden in der geteilten Nachricht und der Linkkarte kompakt dargestellt. Die Ergebnisseite zeigt das vollständige Raster.
+Der Fetch-Handler unter worker/index.js erzeugt die Ergebnisseite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png zeigt das GuessFiesta-Logo und die roten und grünen Felder aus dem Ergebnislink. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
 Die GitHub-Actions-Repositoryvariable RESULT_SHARE_ENDPOINT verweist auf den öffentlich bereitgestellten Handler. Ohne diese Einstellung erzeugt der Build Links zur Ergebnisseite auf der jeweiligen GitHub-Pages- oder lokalen Instanz.

@@ -1,7 +1,8 @@
-import { previewRows } from '../src/social-share.js';
+import { brandColors, brandHeight, brandRuns, brandWidth } from './preview-brand.js';
 
 export const previewWidth = 1200;
 export const previewHeight = 600;
+const maxVisibleRows = 16;
 
 const palette = {
   backdrop: [16, 19, 31],
@@ -13,9 +14,10 @@ const palette = {
   redRim: [154, 57, 74],
   red: [222, 79, 103],
   redTop: [250, 127, 147],
-  muted: [125, 137, 172],
 };
 const colors = Object.fromEntries(Object.keys(palette).map((name, index) => [name, index]));
+const paletteEntries = Object.values(palette);
+const brandMask = atob(brandRuns);
 const stride = previewWidth + 1; // One PNG filter byte, then one palette index per pixel.
 const crcTable = Uint32Array.from({ length: 256 }, (_, byte) => {
   let crc = byte;
@@ -34,32 +36,51 @@ function drawRect(pixels, x, y, width, height, radius, color) {
   }
 }
 
-function renderRows(rows) {
-  const pattern = previewRows(rows, 7);
-  const pixels = new Uint8Array(stride * previewHeight);
-  drawRect(pixels, 334, 32, 532, 536, 30, colors.frame);
-  drawRect(pixels, 337, 35, 526, 530, 27, colors.surface);
+function drawBrand(pixels, left, top) {
+  let pixel = 0;
+  for (let run = 0; run < brandMask.length; run += 2) {
+    const end = pixel + brandMask.charCodeAt(run);
+    const shade = brandMask.charCodeAt(run + 1);
+    if (!shade) {
+      pixel = end;
+      continue;
+    }
+    const color = paletteEntries.length + shade - 1;
+    for (; pixel < end; pixel++) {
+      const row = top + Math.floor(pixel / brandWidth);
+      const column = left + pixel % brandWidth;
+      pixels[row * stride + 1 + column] = color;
+    }
+  }
+}
 
-  const gap = 10;
-  const tile = Math.min(92, Math.floor((448 - (pattern.length - 1) * gap) / pattern.length));
+function renderRows(rows) {
+  const pattern = rows.length <= maxVisibleRows ? rows :
+    [...rows.slice(0, maxVisibleRows - 1), rows.at(-1)];
+  const pixels = new Uint8Array(stride * previewHeight);
+  drawRect(pixels, 44, 27, 1112, 546, 35, colors.frame);
+  drawRect(pixels, 47, 30, 1106, 540, 32, colors.surface);
+  drawRect(pixels, 586, 66, 2, 468, 0, colors.frame);
+  drawBrand(pixels, 123, Math.floor((previewHeight - brandHeight) / 2));
+
+  const gap = pattern.length > 10 ? 5 : 10;
+  const tile = Math.min(87, Math.floor((494 - (pattern.length - 1) * gap) / pattern.length));
   const size = tile + gap;
-  const left = Math.floor((previewWidth - (4 * tile + 3 * gap)) / 2);
+  const radius = Math.max(2, Math.floor(tile / 7));
+  const rim = Math.max(1, Math.round(tile / 30));
+  const highlightInset = Math.max(4, Math.floor(tile / 10));
+  const left = Math.floor(850 - (4 * tile + 3 * gap) / 2);
   const top = Math.floor((previewHeight - (pattern.length * tile + (pattern.length - 1) * gap)) / 2);
 
   for (const [index, row] of pattern.entries()) {
     const y = top + index * size;
-    if (!row) {
-      for (let dot = -1; dot <= 1; dot++) {
-        drawRect(pixels, 595 + dot * 24, y + Math.floor(tile / 2) - 5, 10, 10, 5, colors.muted);
-      }
-      continue;
-    }
     for (const [column, match] of row.entries()) {
       const x = left + column * size;
       const name = match ? 'green' : 'red';
-      drawRect(pixels, x, y, tile, tile, 12, colors[name + 'Rim']);
-      drawRect(pixels, x + 3, y + 3, tile - 6, tile - 6, 9, colors[name]);
-      drawRect(pixels, x + 9, y + 8, tile - 18, 5, 2, colors[name + 'Top']);
+      drawRect(pixels, x, y, tile, tile, radius, colors[name + 'Rim']);
+      drawRect(pixels, x + rim, y + rim, tile - 2 * rim, tile - 2 * rim, radius - rim, colors[name]);
+      drawRect(pixels, x + highlightInset, y + highlightInset, tile - 2 * highlightInset,
+        Math.max(2, Math.round(tile / 18)), 1, colors[name + 'Top']);
     }
   }
   return pixels;
@@ -90,7 +111,7 @@ export async function renderPreviewImage(rows) {
   return new Blob([
     Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10),
     pngChunk('IHDR', ihdr),
-    pngChunk('PLTE', Uint8Array.from(Object.values(palette).flat())),
+    pngChunk('PLTE', Uint8Array.from([...paletteEntries, ...brandColors].flat())),
     pngChunk('IDAT', idat),
     pngChunk('IEND', new Uint8Array()),
   ], { type: 'image/png' });
