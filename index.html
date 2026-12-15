@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080e27">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Errate jeden Tag ein Monster und ein Gebiet aus Fiesta Online.">
+  <meta name="description" content="Errate jeden Tag ein Monster, ein Gebiet und einen Skill aus Fiesta Online.">
   <title>GuessFiesta – Monster</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
@@ -19,6 +19,7 @@
       <nav class="categories" aria-label="Tagesrätsel">
         <a id="monster" href="./">Monster</a>
         <a id="gebiete" href="?kategorie=gebiete">Gebiete</a>
+        <a id="skill" href="?kategorie=skill">Skill</a>
       </nav>
     </div>
   </header>
@@ -87,6 +88,7 @@
         <h2 id="board-title">Deine Versuche</h2>
         <span id="attempt-count">0 Versuche</span>
       </div>
+      <p id="same-hints" role="status" hidden>Alle vier Hinweise stimmen. Gesucht ist ein anderer Skill mit denselben Werten.</p>
       <table class="guesses" id="guesses" aria-labelledby="board-title" hidden>
         <thead><tr id="column-headings"><th id="entry-heading" scope="col">Monster</th></tr></thead>
         <tbody id="guess-rows"></tbody>
@@ -105,6 +107,11 @@
         <p>Die Pfeile zeigen, ob das typische Monsterlevel im gesuchten Gebiet höher oder niedriger ist. „Leicht“ bedeutet höchstens 10 % Abstand. Wir nehmen pro Monster den mittleren Levelwert und für das Gebiet den gerundeten Median dieser Werte.</p>
         <p>Bei den Monstertypen zählt die ganze Liste. Stimmen nur einige Typen überein, ist das ein Teiltreffer.</p>
         <p>„Gemeinsame Monster“ zeigt, wie viele Monster deines Tipps auch im gesuchten Gebiet vorkommen. Klappe die Zahl auf, um die Namen zu sehen. Gleiche Namen können verschiedene Varianten bezeichnen. Auch bei identischen Monsterlisten ist erst das richtige Gebiet ein Volltreffer.</p>
+      </div>
+      <div id="skill-rules" hidden>
+        <p>Ein Skill kann aktiv oder passiv sein und zu mehreren Klassen gehören. Überschneiden sich die Klassen nur teilweise, siehst du einen Teiltreffer.</p>
+        <p>Lernlevel und Abklingzeit beziehen sich auf den ersten Rang. Pfeile zeigen, ob der gesuchte Wert höher oder niedriger ist. „Leicht“ bedeutet höchstens 10&nbsp;% Abstand. Passive Skills haben keine Abklingzeit.</p>
+        <p>Auch bei vier grünen Feldern zählt nur der richtige Skill. Gibt es mehrere Fähigkeiten mit demselben Namen, wähle die passende Variante aus.</p>
       </div>
     </details>
   </main>

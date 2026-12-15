@@ -1,6 +1,16 @@
 export const maxSharedAttempts = 1000;
 export const shareCardRevision = '4';
 
+export const resultCategories = {
+  monster: { label: 'Monster', columns: ['Klasse', 'Typ', 'Level', 'Fundort'] },
+  gebiete: { label: 'Gebiete', columns: ['Typ', 'Level', 'Arten', 'Monster'] },
+  skill: { label: 'Skill', columns: ['Klasse', 'Art', 'Lernlevel', 'Abklingzeit'] },
+};
+
+export function gameSuffix(category) {
+  return category === 'monster' ? '' : '?kategorie=' + category;
+}
+
 function validDate(date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const parsed = new Date(date + 'T00:00:00Z');
@@ -13,7 +23,9 @@ export function createResultLink(base, date, rows, endpoint, category = 'monster
     throw new Error('Das Ergebnis kann nicht geteilt werden.');
   }
   const home = new URL(base);
-  const page = category === 'gebiete' ? 'gebiete' : 'monster';
+  const page = Object.hasOwn(resultCategories, category) ? category : 'monster';
+  // The shared Worker serves only Monster and Gebiete. Keep Skill on the matching Pages build.
+  if (page === 'skill') endpoint = '';
   const link = endpoint ? new URL(endpoint) : new URL('ergebnis/' + page + '.html', home);
   const preview = home.pathname.match(/\/previews\/pr-([1-9]\d{0,8})\/$/);
   if (endpoint && preview) link.searchParams.set('p', preview[1]);

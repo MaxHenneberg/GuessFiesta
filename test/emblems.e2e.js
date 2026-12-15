@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// Avoid GPU rounding noise when comparing static SVG screenshots byte for byte.
+test.use({ launchOptions: { executablePath: process.env.CHROME_BIN || undefined, args: ['--disable-gpu'] } });
+
 test('the hero loads only the current puzzle emblem on entry, switch and reload', async ({ page }) => {
   const icons = [];
   page.on('request', request => {
@@ -25,10 +28,12 @@ test('the hero loads only the current puzzle emblem on entry, switch and reload'
   await check('gebiete');
   await page.reload();
   await check('gebiete');
+  await page.getByRole('link', { name: 'Skill', exact: true }).click();
+  await check('skill');
 });
 
-test('both emblems stay inside the hero and clear the date, heading and description', async ({ page }) => {
-  for (const category of ['monster', 'gebiete']) {
+test('all emblems stay inside the hero and clear the date, heading and description', async ({ page }) => {
+  for (const category of ['monster', 'gebiete', 'skill']) {
     await page.goto('./?kategorie=' + category);
     await page.locator('#category-emblem').evaluate(image => image.decode());
     for (const width of [320, 390, 580, 581, 768, 919, 920, 1440]) {
@@ -55,7 +60,7 @@ test('both emblems stay inside the hero and clear the date, heading and descript
 
 test('emblems animate in place and stop when reduced motion is enabled, including live changes', async ({ page }) => {
   const icon = page.locator('#category-emblem');
-  for (const category of ['monster', 'gebiete']) {
+  for (const category of ['monster', 'gebiete', 'skill']) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./?kategorie=' + category);
 

@@ -141,9 +141,10 @@ function createGuessRow(category, entry, answer) {
   return row;
 }
 
-const isArea = new URL(location.href).searchParams.get('kategorie') === 'gebiete';
-const categoryKey = isArea ? 'gebiete' : 'monster';
-const category = categories[categoryKey];
+const requested = new URL(location.href).searchParams.get('kategorie');
+const isArea = requested === 'gebiete';
+const isSkill = requested === 'skill';
+const categoryKey = isArea || isSkill ? requested : 'monster';
 const date = dayKey();
 const preview = location.pathname.match(/\/previews\/pr-\d+(?=\/|$)/)?.[0] ?? '';
 const storageKey = 'guessfiesta:v1' + preview + ':' + categoryKey + ':' + date;
@@ -175,8 +176,24 @@ const fallbackLink = byId('share-fallback-link');
 byId(categoryKey).setAttribute('aria-current', 'page');
 byId('static-emblem').srcset = new URL('./' + categoryKey + '-static.svg', import.meta.url).href;
 byId('category-emblem').src = new URL('./' + categoryKey + '.svg', import.meta.url).href;
-byId(isArea ? 'monster-rules' : 'area-rules').remove();
-if (isArea) {
+for (const [key, id] of Object.entries({ monster: 'monster-rules', gebiete: 'area-rules', skill: 'skill-rules' })) {
+  if (key !== categoryKey) byId(id).remove();
+  else byId(id).hidden = false;
+}
+if (isSkill) {
+  document.title = 'GuessFiesta – Skill';
+  byId('category').textContent = 'Skill';
+  byId('page-title').replaceChildren('Der Skill ', element('br'), 'des Tages');
+  byId('description').textContent = 'Errate einen Skill aus Fiesta Online. Vergleiche Klasse, Art, Lernlevel und Abklingzeit.';
+  byId('play').setAttribute('aria-label', 'Skill raten');
+  input.placeholder = 'Skillname';
+  options.setAttribute('aria-label', 'Passende Skills');
+  message.textContent = 'Skills werden geladen …';
+  byId('entry-heading').textContent = 'Skill';
+  const source = document.querySelector('.site-footer a');
+  source.href = 'https://fiesta-online.fandom.com/de/';
+  source.textContent = 'Skillbilder aus dem Fiesta-Online-Wiki ↗';
+} else if (isArea) {
   document.title = 'GuessFiesta – Gebiete';
   byId('category').textContent = 'Gebiete';
   byId('page-title').replaceChildren('Das Gebiet ', element('br'), 'des Tages');
@@ -187,7 +204,6 @@ if (isArea) {
   message.textContent = 'Gebietsdaten werden geladen …';
   byId('entry-heading').textContent = 'Gebiet';
   table.classList.add('areas');
-  byId('area-rules').hidden = false;
 }
 
 byId('show-rules').addEventListener('click', () => {
@@ -222,9 +238,16 @@ function attemptLabel(count) {
 }
 
 async function start() {
-  const response = await fetch(new URL('../data/monster.csv', import.meta.url));
-  if (!response.ok) throw new Error('Monsterdaten konnten nicht geladen werden.');
-  const records = parseMonsters(await response.text());
+  const category = isSkill
+    ? { ...(await import('./skill.js')).skillCategory, icon: entry => portrait(entry, 'Symbol von ', 'skill-icon') }
+    : categories[categoryKey];
+  const duplicate = `${isSkill ? 'Diesen' : 'Dieses'} ${category.noun} hast du bereits geraten.`;
+  const missing = `${isSkill ? 'Kein passender' : 'Kein passendes'} ${category.noun} gefunden.`;
+  const source = isSkill ? '../data/skills.csv' : '../data/monster.csv';
+  const response = await fetch(new URL(source, import.meta.url));
+  if (!response.ok) throw new Error('Daten konnten nicht geladen werden.');
+  const text = await response.text();
+  const records = isSkill ? text : parseMonsters(text);
   const { entries, byId: entriesById, answer = dailyAnswer(entries, date, categoryKey) } = category.catalog(records, date);
   if (!entries.length) throw new Error('Keine Einträge für ' + categoryKey);
 
@@ -235,6 +258,12 @@ async function start() {
     grouped.get(key).push(entry);
   }
   const searchable = [...grouped].map(([key, variants]) => ({ key, name: variants[0].name, variants }));
+  for (const entry of entries) {
+    if (!entry.alias) continue;
+    const key = searchKey(entry.alias);
+    grouped.set(key, [entry]);
+    searchable.push({ key, name: entry.alias, variants: [entry] });
+  }
   const collator = new Intl.Collator('de', { numeric: true, sensitivity: 'base' });
   const guesses = storedGuesses(storageKey, entriesById);
   let matching = [];
@@ -252,7 +281,13 @@ async function start() {
     emptyBoard.hidden = guesses.length > 0;
     attemptCount.textContent = attemptLabel(guesses.length);
 
-    if (guesses.includes(answer.id)) {
+    const solved = guesses.includes(answer.id);
+    if (isSkill) {
+      const last = entriesById.get(guesses.at(-1));
+      byId('same-hints').hidden = solved || !last ||
+        !Object.values(category.compare(last, answer)).every(value => value === 'match');
+    }
+    if (solved) {
       closeOptions();
       form.hidden = true;
       const result = element('div');
@@ -298,6 +333,7 @@ async function start() {
   }
 
   function variantDetail(monster, index) {
+    if (isSkill) return monster.classes.join(' · ') + ' · Lernlevel ' + monster.level;
     const level = monster.levels.length ? 'Level ' + monster.levels.join(', ') : '';
     return [level, monster.locations.join(' · '), monster.rank, monster.type]
       .filter(Boolean).join(' · ') || 'Variante ' + (index + 1);
@@ -321,7 +357,7 @@ async function start() {
     matching = findMatches(query);
     if (!matching.length) {
       const guessed = grouped.has(query);
-      showMessage(guessed ? `Dieses ${category.noun} hast du bereits geraten.` : `Kein passendes ${category.noun} gefunden.`);
+      showMessage(guessed ? duplicate : missing);
       return;
     }
 
@@ -355,7 +391,8 @@ async function start() {
 
     const placeholder = new Option('Variante auswählen', '', true, true);
     placeholder.disabled = true;
-    const ordered = [...variants].sort((a, b) => (a.levels[0] ?? 0) - (b.levels[0] ?? 0));
+    const level = entry => isSkill ? entry.level : (entry.levels[0] ?? 0);
+    const ordered = [...variants].sort((a, b) => level(a) - level(b));
     variantInput.append(placeholder, ...ordered.map((monster, index) =>
       new Option(variantDetail(monster, index), monster.id)));
     selected = null;
@@ -437,8 +474,8 @@ async function start() {
     if (!entry || guesses.includes(entry.id)) {
       input.focus();
       refreshOptions();
-      const error = grouped.has(searchKey(input.value)) ? `Dieses ${category.noun} hast du bereits geraten.` :
-        matching.length ? `Wähle ein ${category.noun} aus den Vorschlägen.` : message.textContent;
+      const error = grouped.has(searchKey(input.value)) ? duplicate :
+        matching.length ? `Wähle ${isSkill ? 'einen' : 'ein'} ${category.noun} aus den Vorschlägen.` : message.textContent;
       showMessage(error, true);
       gameStatus.textContent = error;
       return;
@@ -467,7 +504,7 @@ async function start() {
 
 start().catch(error => {
   console.error(error);
-  const source = isArea ? 'Gebietsdaten' : 'Monsterdaten';
+  const source = isSkill ? 'Skilldaten' : isArea ? 'Gebietsdaten' : 'Monsterdaten';
   showMessage(source + ' konnten nicht geladen werden. Lade die Seite erneut.', true);
   emptyBoard.textContent = 'Das Tagesrätsel ist gerade nicht verfügbar.';
   gameStatus.textContent = message.textContent;

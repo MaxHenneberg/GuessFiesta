@@ -1,4 +1,4 @@
-import { resultCube, solvedLabel } from './result-link.js';
+import { resultCategories, resultCube, solvedLabel } from './result-link.js';
 
 const shareDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeZone: 'UTC' });
 
@@ -12,7 +12,7 @@ function previewLines(rows, visibleAttempts) {
 }
 
 function shareText({ date, rows }, visibleAttempts, category) {
-  const puzzle = category === 'gebiete' ? 'Gebiete' : 'Monster';
+  const puzzle = resultCategories[category].label;
   const title = 'GuessFiesta · ' + puzzle + ' · ' + shareDate.format(new Date(date + 'T12:00:00Z'));
   return [title, solvedLabel(rows.length), '', ...previewLines(rows, visibleAttempts)].join('\n');
 }

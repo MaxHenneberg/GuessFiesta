@@ -1,0 +1,93 @@
+import { expect, test } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'));
+  // Keep the pipeline independent of the CDN. Exercise image decoding and failure.
+  await page.route('https://static.wikia.nocookie.net/**', route =>
+    route.request().url().includes('Magiegeschoss') ? route.abort() :
+      route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"/>' }));
+});
+
+test('skill search, images, aliases, variants and daily persistence', async ({ page }) => {
+  await page.goto('./?kategorie=skill');
+  await expect(page.getByRole('heading', { name: 'Der Skill des Tages' })).toBeVisible();
+  const search = page.getByPlaceholder('Skillname');
+  await search.fill('xyz');
+  await search.press('Enter');
+  await expect(page.locator('#search-message')).toHaveText('Kein passender Skill gefunden.');
+  await search.fill('dreifa');
+  await search.press('ArrowDown');
+  await search.press('Enter');
+  await expect(search).toHaveValue('Dreifachschlag');
+  await search.press('Enter');
+  const icon = page.getByRole('img', { name: 'Symbol von Dreifachschlag' });
+  await expect(icon).toBeVisible();
+  await expect(icon).toHaveAttribute('src', /Dreifachschlag_%2801%29\.png/);
+  const last = page.locator('#guess-rows tr').first();
+  await expect(last.locator('.cell-value')).toHaveText(['Krieger', 'Aktiv', '3', '5 s']);
+  await search.fill('Training: Einhandwaffen');
+  await search.press('Enter');
+  await expect(last.locator('.guess-name')).toHaveText('Einhand-Meisterschaft');
+  await search.fill('Einhand-Meisterschaft');
+  await search.press('Enter');
+  await expect(page.locator('#search-message')).toHaveText('Diesen Skill hast du bereits geraten.');
+  await search.fill('Magiegeschoss');
+  await search.press('Enter');
+  await expect(last.locator('.cell-value').last()).toHaveText('1,8 s');
+  await expect(last.locator('img')).toHaveCount(0);
+  await expect(last.getByRole('img', { name: 'Kein Bild verfügbar' })).toBeVisible();
+  await search.fill('Rueckendeckung');
+  await search.press('Enter');
+  const variant = page.getByRole('combobox', { name: 'Variante' });
+  await expect(variant).toBeFocused();
+  await expect(variant.locator('option')).toHaveCount(4);
+  await variant.selectOption({ label: 'Joker · Lernlevel 20' });
+  await page.getByRole('button', { name: 'Raten' }).click();
+  await expect(last.locator('.cell-value')).toHaveText(['Joker', 'Passiv', '20', 'Keine']);
+  await expect(last.getByRole('img', { name: 'Kein Bild verfügbar' })).toBeVisible();
+  await page.getByRole('link', { name: 'Monster', exact: true }).click();
+  await expect(page.getByPlaceholder('Monstername')).toBeEnabled();
+  await expect(page.locator('#attempt-count')).toHaveText('0 Versuche');
+  await page.getByRole('link', { name: 'Skill', exact: true }).click();
+  await expect(page.locator('#attempt-count')).toHaveText('4 Versuche');
+  await search.fill('Einfallsreichtum');
+  await search.press('Enter');
+  await expect(page.locator('#win-summary img')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Gelöst in 5 Versuchen.')).toBeVisible();
+  await page.clock.setFixedTime(new Date('2026-12-15T23:00:00Z'));
+  await page.reload();
+  await expect(search).toBeEnabled();
+  await expect(page.locator('#attempt-count')).toHaveText('0 Versuche');
+});
+
+test('a different skill with equal values does not win and the result page retains the category', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-10T12:00:00Z'));
+  await page.goto('./?kategorie=skill');
+  const search = page.getByPlaceholder('Skillname');
+  await search.fill('Schlachtruf');
+  await search.press('Enter');
+  await expect(page.locator('#guess-rows .match')).toHaveCount(4);
+  await expect(page.locator('#same-hints')).toBeVisible();
+  await search.fill('Legels Segen');
+  await search.press('Enter');
+  await expect(page.locator('#same-hints')).toBeHidden();
+  await expect(page.locator('#win-summary')).toContainText('Legels Segen');
+  const share = new URL(await page.locator('#share-twitter').getAttribute('href'));
+  expect(share.searchParams.get('text')).toContain('GuessFiesta · Skill');
+  const url = share.searchParams.get('url');
+  expect(url).toBe(await page.locator('#share-fallback-link').inputValue());
+  expect(url).toContain('ergebnis/skill.html?r=v1.2026-12-10.ff');
+  await page.goto(url);
+  await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Art', 'Lernlevel', 'Abklingzeit']);
+  await expect(page.locator('body')).not.toContainText('Legels Segen');
+  await page.getByRole('link', { name: 'Selbst spielen' }).click();
+  await expect(page.locator('#win-summary')).toContainText('Legels Segen');
+});
+
+test('unavailable skill data does not silently start a monster round', async ({ page }) => {
+  await page.route('**/data/skills.csv', route => route.fulfill({ status: 503 }));
+  await page.goto('./?kategorie=skill');
+  await expect(page.locator('#search-message')).toContainText('Skilldaten konnten nicht geladen werden.');
+  await expect(page.getByPlaceholder('Skillname')).toBeDisabled();
+});

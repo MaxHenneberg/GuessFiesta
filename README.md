@@ -1,6 +1,6 @@
 # GuessFiesta
 
-GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Unter **Gebiete** (`?kategorie=gebiete`) errätst du eine Karte. Um Mitternacht Berliner Zeit beginnt für jede Kategorie ein neues Rätsel. Versuche werden lokal im Browser getrennt nach Kategorie, Tag und Vorschau gespeichert.
+GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Unter **Gebiete** (`?kategorie=gebiete`) errätst du eine Karte. Unter **Skill** (`?kategorie=skill`) suchst du eine aktive oder passive Klassenfähigkeit. Um Mitternacht Berliner Zeit beginnt für jede Kategorie ein neues Rätsel. Versuche werden lokal im Browser getrennt nach Kategorie, Tag und Vorschau gespeichert.
 
 ## Monster
 
@@ -13,6 +13,12 @@ Für Tage mit einer ausgeschlossenen Lösung bestimmt derselbe Tagescode ein Ers
 Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte, entfernt Koordinaten und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.
 
 Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Monstertypen und die gemeinsamen Monster. Pro Monster zählt der Median seiner Level, pro Gebiet der gerundete Median dieser Werte. Das ist kein Zugangslevel. Gemeinsame Monster sind dieselben Einträge aus dem Monsterkatalog, nicht nur gleichnamige Varianten. Über die Anzahl lassen sich die Namen aufklappen. Selbst wenn zwei Gebiete dieselben Monster haben, zählt nur das gesuchte Gebiet als Lösung.
+
+## Skill
+
+Die 210 Fähigkeiten aus `data/skills.csv` werden nach Klasse, Art, Lernlevel und Abklingzeit verglichen. Auch identische Hinweise können zu unterschiedlichen Skills gehören. Nur die gesuchte CSV-ID gewinnt. Die Suche berücksichtigt Alternativnamen und unterscheidet gleichnamige Varianten über Klasse und Lernlevel. Passive Skills haben keine Abklingzeit.
+
+Nach einer Aktualisierung von `Crawler/output/skills.csv` die Datei unverändert nach `data/skills.csv` kopieren und `node scripts/skill-images.mjs` ausführen. Das Skript liest aus jedem verlinkten Wiki-Abschnitt den Dateinamen für Rang 1 und prüft das Bild über die MediaWiki-API. Es schreibt ausschließlich Links nach `src/skill-images.js`. Bei den beiden klassenübergreifenden Skills verweisen beide Abschnitte auf dasselbe Bild. Im Spiel werden die Symbole für 197 Skills direkt vom Fandom-CDN geladen. Die 13 Einträge ohne Link und nicht erreichbare Bilder erhalten den üblichen Platzhalter.
 
 ## Lokal starten
 
@@ -46,7 +52,9 @@ Ein Ergebnislink enthält die Formatversion, das Rätseldatum und eine Hexziffer
 
 Nach dem Lösen kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
 
-Beide Kategorien verwenden denselben Ergebnisdienst. Der Parameter `kategorie=gebiete` kennzeichnet Gebietsrätsel. Ohne Kategorie zeigt der Dienst wie bisher ein Monster-Ergebnis. Der optionale Parameter `p` führt beim Klick auf „Selbst spielen“ zurück zur jeweiligen PR-Vorschau.
+Skill-Ergebnisse führen direkt zur statischen Seite `ergebnis/skill.html` der jeweiligen Vorschau oder Produktion. Hier wird keine dynamische Discord-Bildkarte erzeugt.
+
+Monster und Gebiete verwenden denselben Ergebnisdienst. Der Parameter `kategorie=gebiete` kennzeichnet Gebietsrätsel. Ohne Kategorie zeigt der Dienst wie bisher ein Monster-Ergebnis. Der optionale Parameter `p` führt beim Klick auf „Selbst spielen“ zurück zur jeweiligen PR-Vorschau.
 
 Der Fetch-Handler unter worker/index.js erzeugt die Ergebnisseite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png zeigt das GuessFiesta-Logo und die roten und grünen Felder aus dem Ergebnislink. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
