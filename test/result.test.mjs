@@ -90,8 +90,30 @@ test('the Discord area example returns a labeled card with three red rows and a 
   }
 });
 
+test('skill cards share a valid PNG, category and return link for previews and production', async () => {
+  for (const home of [base, 'https://maxhenneberg.github.io/GuessFiesta/']) {
+    const link = createResultLink(home, date, guesses, endpoint, 'skill');
+    assert.equal(new URL(link).searchParams.get('kategorie'), 'skill');
+    const response = worker.fetch(new Request(link));
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /property="og:title" content="GuessFiesta · Skill"/);
+    assert.match(html, /name="twitter:title" content="GuessFiesta · Skill"/);
+    assert.ok(html.includes('class="result-action" href="' + home + '?kategorie=skill"'));
+    assert.deepEqual([...html.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match => match[1]),
+      ['Tipp', 'Klasse', 'Buchstaben', 'Lernlevel', 'Abklingzeit']);
+    const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+    assert.ok(html.includes('name="twitter:image" content="' + image + '"'));
+    const pixelAt = await readPreviewPixels(image.replaceAll('&amp;', '&'));
+    checkBrand(pixelAt);
+    assert.deepEqual(pixelAt(704, 250), [80, 196, 128]);
+    assert.deepEqual(pixelAt(801, 250), [222, 79, 103]);
+    assert.deepEqual(pixelAt(801, 347), [80, 196, 128]);
+  }
+});
+
 test('invalid or ambiguous categories never receive a misleading link card', async () => {
-  for (const value of ['', 'other', 'gebiete&kategorie=monster']) {
+  for (const value of ['', 'other', 'gebiete&kategorie=monster', '__proto__', 'skill&kategorie=skill']) {
     const response = worker.fetch(new Request(endpoint + '?r=v1.2026-12-15.000f&kategorie=' + value));
     assert.equal(response.status, 400);
     assert.doesNotMatch(await response.text(), /og:image|twitter:image/);

@@ -1,18 +1,21 @@
 import { expect, test } from '@playwright/test';
 
-test('only Monster and Gebiete are available and unknown categories open Monster', async ({ page }) => {
+test('all puzzle tabs work and unknown categories open Monster', async ({ page }) => {
   await page.goto('./?kategorie=unbekannt');
   const nav = page.getByRole('navigation', { name: 'Tagesrätsel' });
-  await expect(nav.getByRole('link')).toHaveText(['Monster', 'Gebiete']);
+  await expect(nav.getByRole('link')).toHaveText(['Monster', 'Gebiete', 'Skill']);
   await expect(nav.locator('[aria-current="page"]')).toHaveText('Monster');
   await expect(page.getByPlaceholder('Monstername')).toBeEnabled();
   await nav.getByRole('link', { name: 'Gebiete' }).click();
   await expect(nav.locator('[aria-current="page"]')).toHaveText('Gebiete');
   await expect(page.getByPlaceholder('Gebietsname')).toBeEnabled();
+  await nav.getByRole('link', { name: 'Skill' }).click();
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Skill');
+  await expect(page.getByPlaceholder('Skillname')).toBeEnabled();
 });
 
 test('puzzle windows use desktop space while keeping the main controls in view', async ({ page }) => {
-  for (const category of ['monster', 'gebiete']) {
+  for (const category of ['monster', 'gebiete', 'skill']) {
     await page.goto('./?kategorie=' + category);
     await expect(page.getByRole('combobox', { name: 'Dein Tipp' })).toBeEnabled();
     for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080], [2560, 1440]]) {
@@ -33,7 +36,7 @@ test('puzzle windows use desktop space while keeping the main controls in view',
 });
 
 test('the title bar opens the current puzzle instructions by keyboard', async ({ page }) => {
-  for (const [tab, rules] of [['Monster', '#monster-rules'], ['Gebiete', '#area-rules']]) {
+  for (const [tab, rules] of [['Monster', '#monster-rules'], ['Gebiete', '#area-rules'], ['Skill', '#skill-rules']]) {
     await page.goto('./?kategorie=' + tab.toLowerCase());
     await expect(page.getByRole('link', { name: tab, exact: true })).toHaveAttribute('aria-current', 'page');
     const help = page.getByRole('button', { name: 'Hinweise anzeigen' });

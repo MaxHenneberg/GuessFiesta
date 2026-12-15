@@ -1,4 +1,4 @@
-import { readResultLink, shareCardRevision, solvedLabel } from '../src/result-link.js';
+import { gameSuffix, readResultLink, resultCategories, shareCardRevision, solvedLabel } from '../src/result-link.js';
 import { resultMarkup } from '../src/result-markup.js';
 import { previewHeight, previewWidth, renderPreviewImage } from './preview-image.js';
 
@@ -37,9 +37,8 @@ function socialMetadata(url, result, label) {
 
 function documentFor(url, result, category) {
   const home = gameLink(url);
-  const isArea = category === 'gebiete';
-  const label = isArea ? 'Gebiete' : 'Monster';
-  const play = isArea ? home + '?kategorie=gebiete' : home;
+  const { label } = resultCategories[category];
+  const play = home + gameSuffix(category);
   const title = result ? 'Geteiltes ' + label + '-Ergebnis' : 'Ungültiger Ergebnislink';
   return `<!doctype html>
 <html lang="de">
@@ -103,10 +102,10 @@ export default {
     // Older monster links have no category. Reject ambiguous links rather than mislabeling a card.
     const categories = url.searchParams.getAll('kategorie');
     const category = categories[0] ?? 'monster';
-    const valid = categories.length <= 1 && (category === 'monster' || category === 'gebiete');
+    const valid = categories.length <= 1 && Object.hasOwn(resultCategories, category);
     const result = valid ? readResultLink(url) : null;
     if (url.pathname === '/preview.png') return servePreview(result, head);
-    return new Response(head ? null : documentFor(url, result, category), {
+    return new Response(head ? null : documentFor(url, result, valid ? category : 'monster'), {
       status: result ? 200 : 400,
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
