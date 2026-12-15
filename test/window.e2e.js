@@ -1,5 +1,26 @@
 import { expect, test } from '@playwright/test';
 
+test('puzzle windows use desktop space while keeping the main controls in view', async ({ page }) => {
+  for (const category of ['monster', 'gebiete']) {
+    await page.goto('./?kategorie=' + category);
+    await expect(page.getByRole('combobox', { name: 'Dein Tipp' })).toBeEnabled();
+    for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080], [2560, 1440]]) {
+      await page.setViewportSize({ width, height });
+      const frame = await page.locator('body').boundingBox();
+      const panel = await page.locator('main').boundingBox();
+      expect(panel.width).toBeGreaterThan(width * .9);
+      expect(panel.y + panel.height - frame.y).toBeGreaterThan(height * .75);
+      await expect(page.locator('#guess-button')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('#rules summary')).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+    await page.setViewportSize({ width: 3440, height: 1440 });
+    const window = await page.locator('body').boundingBox();
+    expect(window.width).toBeLessThan(2600);
+    expect(window.x + window.width / 2).toBeCloseTo(1720);
+  }
+});
+
 test('the title bar opens the current puzzle instructions by keyboard', async ({ page }) => {
   for (const [tab, rules] of [['Monster', '#monster-rules'], ['Gebiete', '#area-rules']]) {
     await page.goto('./?kategorie=' + tab.toLowerCase());
