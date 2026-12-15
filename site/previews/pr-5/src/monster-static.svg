@@ -12,34 +12,13 @@
       <stop offset=".68" stop-color="#ffa5e1" stop-opacity=".9"/>
       <stop offset="1" stop-color="#b077ff" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="jelly" cx=".49" cy=".49" r=".57">
-      <stop stop-color="#df91f7"/>
-      <stop offset=".45" stop-color="#b658d0"/>
-      <stop offset=".7" stop-color="#8636a9"/>
-      <stop offset=".87" stop-color="#542077"/>
-      <stop offset="1" stop-color="#ac61dd"/>
-    </radialGradient>
-    <radialGradient id="torso" cx=".49" cy=".58" r=".59">
-      <stop stop-color="#df91f7"/>
-      <stop offset=".58" stop-color="#a541c9"/>
-      <stop offset=".87" stop-color="#662188"/>
-      <stop offset="1" stop-color="#ac61dd"/>
-    </radialGradient>
-    <linearGradient id="surface" x2=".28" y2="1">
-      <stop stop-color="#efaaff"/>
-      <stop offset="1" stop-color="#b75fed" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="rim" x2=".65" y2="1">
-      <stop stop-color="#ffdcfd"/>
-      <stop offset=".55" stop-color="#fff9ff"/>
-      <stop offset="1" stop-color="#d8aaff"/>
-    </linearGradient>
     <path id="star" d="M0-15Q1-2 11 0Q1 2 0 15Q-1 2-11 0Q-1-2 0-15"/>
-    <g id="eye">
-      <ellipse rx="11" ry="13" cy="1.5" fill="#edb4f8"/>
-      <ellipse rx="10.5" ry="12.5" fill="#1c0c2e"/>
-      <circle cx="-3.1" cy="-4" r="3.6" fill="#fff"/>
-      <circle cx="4" cy="5" r="1.7" fill="#caa4ff"/>
+    <g id="silhouette" transform="rotate(-6 163 182)">
+      <path d="M125 165C125 177 109 188 109 204C109 226 133 234 164 234
+        C195 234 218 222 218 201C218 185 202 175 202 162Z"/>
+      <path d="M82 130C82 100 104 83 126 71Q138 64 145 41Q147 34 153 40
+        C177 71 206 70 224 95C248 129 232 162 207 174
+        C176 189 132 185 107 172Q82 159 82 130Z"/>
     </g>
     <path id="question" d="M228 57C230 28 276 28 276 55C276 72 252 70 252 87"/>
   </defs>
@@ -59,51 +38,19 @@
     <use href="#star" transform="translate(208 47) scale(.7)"/>
     <use href="#star" transform="translate(42 163) scale(.6)"/>
   </g>
-  <g fill="url(#jelly)" stroke="url(#rim)" stroke-width="3.5" stroke-linejoin="round">
+  <g fill="#110c20" stroke="#f6dcff" stroke-width="3" stroke-linejoin="round">
     <g class="droplet">
       <path d="M68 145C58 140 32 131 39 116C48 99 68 118 68 145Z"/>
       <circle cx="97" cy="50" r="6"/>
-      <ellipse cx="48" cy="119" rx="3" ry="4" fill="white" stroke="none"/>
     </g>
     <g class="droplet late">
       <path d="M274 130C276 111 282 102 293 105C306 111 293 127 274 130Z"/>
-      <ellipse cx="289" cy="112" rx="3" ry="4" fill="white" stroke="none"/>
       <circle cx="283" cy="175" r="8"/>
     </g>
   </g>
-  <g class="slime">
-    <g transform="rotate(-6 163 182)">
-      <path d="M125 165C125 177 109 188 109 204C109 226 133 234 164 234
-        C195 234 218 222 218 201C218 185 202 175 202 162Z"
-        fill="url(#torso)" stroke="url(#rim)" stroke-width="5"/>
-      <path d="M121 183Q156 212 211 183L196 160L128 164Z" fill="#451960" opacity=".72"/>
-      <path d="M122 198Q116 213 135 218M191 222Q206 218 209 205" stroke="#f7c7ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="145" cy="222" rx="4" ry="2.5" fill="#fff2ff"/>
-      <path d="M82 130C82 100 104 83 126 71Q138 64 145 41Q147 34 153 40
-        C177 71 206 70 224 95C248 129 232 162 207 174
-        C176 189 132 185 107 172Q82 159 82 130Z"
-        fill="url(#jelly)" stroke="url(#rim)" stroke-width="5"/>
-      <path d="M108 170Q154 190 205 171" stroke="#6b248c" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <path d="M91 125C94 89 139 83 150 52C165 78 205 79 218 113C221 124 199 108 163 106Q114 104 91 125Z" fill="url(#surface)" opacity=".8"/>
-      <g class="gloss" fill="#fff3ff">
-        <path d="M102 113C97 108 110 93 126 87C139 83 141 93 127 98C113 103 107 117 102 113Z"/>
-        <use href="#star" transform="translate(152 81) scale(.8)"/>
-        <path d="M187 87Q213 94 222 118Q218 120 210 109Q202 97 187 87Z" opacity=".75"/>
-        <circle cx="98" cy="123" r="3"/>
-      </g>
-      <g transform="translate(4 -11) scale(1 .975)">
-        <g fill="#ff91b5">
-          <ellipse cx="102" cy="165" rx="13" ry="7"/>
-          <ellipse cx="208" cy="165" rx="13" ry="7"/>
-        </g>
-        <path d="M100 163L97 167M107 163L104 167M206 163L203 167M213 163L210 167"
-          stroke="#ffe0e4" stroke-width="2.5" stroke-linecap="round"/>
-        <use href="#eye" x="119" y="146"/>
-        <use href="#eye" x="191" y="146"/>
-        <path d="M136 163C137 175 151 174 155 163C159 174 173 175 174 163"
-          fill="none" stroke="#291239" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-    </g>
+  <g class="slime" fill="#110c20">
+    <use href="#silhouette" stroke="#f6dcff" stroke-width="5" stroke-linejoin="round"/>
+    <use href="#silhouette"/>
   </g>
   <g transform="translate(11 -6) rotate(15 252 72)" fill="none" stroke-linecap="round">
     <use href="#question" stroke="#381e54" stroke-width="23"/>
