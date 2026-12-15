@@ -24,6 +24,14 @@ for (const path of files) {
   await cp(new URL(path, root), new URL(path, dist), { recursive: true });
 }
 
+// Embedded SVGs do not consistently inherit the page's reduced-motion preference.
+for (const category of ['monster', 'gebiete']) {
+  const icon = await readFile(new URL('src/' + category + '.svg', root), 'utf8');
+  const still = icon.replace(/<style id="motion">[\s\S]*?<\/style>/, '');
+  if (still === icon) throw new Error('Missing motion styles for ' + category);
+  await writeFile(new URL('src/' + category + '-static.svg', dist), still);
+}
+
 await mkdir(new URL('ergebnis/', dist), { recursive: true });
 const template = await readFile(new URL('result.template.html', root), 'utf8');
 for (const [category, label, game] of [['monster', 'Monster', '../'], ['gebiete', 'Gebiete', '../?kategorie=gebiete']]) {

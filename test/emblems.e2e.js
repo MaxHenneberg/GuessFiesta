@@ -52,3 +52,32 @@ test('both emblems stay inside the hero and clear the date, heading and descript
     }
   }
 });
+
+test('emblems animate in place and stop when reduced motion is enabled, including live changes', async ({ page }) => {
+  const icon = page.locator('#category-emblem');
+  for (const category of ['monster', 'gebiete']) {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./?kategorie=' + category);
+
+    const checkStill = async () => {
+      await expect(icon).toHaveJSProperty('currentSrc', new URL('src/' + category + '-static.svg', page.url()).href);
+      await icon.evaluate(image => image.decode());
+      const still = await icon.screenshot();
+      // Compare rendered frames. An SVG inside an img may ignore the page's media query.
+      await page.waitForTimeout(420);
+      expect((await icon.screenshot()).equals(still)).toBe(true);
+    };
+
+    await checkStill();
+    const box = await icon.boundingBox();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(icon).toHaveJSProperty('currentSrc', new URL('src/' + category + '.svg', page.url()).href);
+    await icon.evaluate(image => image.decode());
+    const frame = await icon.screenshot();
+    await expect.poll(async () => (await icon.screenshot()).equals(frame)).toBe(false);
+    expect(await icon.boundingBox()).toEqual(box);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await checkStill();
+    expect(await icon.boundingBox()).toEqual(box);
+  }
+});

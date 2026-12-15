@@ -153,6 +153,7 @@ p, h1, h2 { margin: 0; }
   line-height: 1.6;
 }
 
+.intro-side picture { display: contents; }
 .intro-side { display: grid; align-items: end; justify-items: end; }
 #category-emblem {
   position: absolute;
