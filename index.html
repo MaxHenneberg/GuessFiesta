@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131f">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Errate jeden Tag ein Monster aus Fiesta Online.">
+  <meta name="description" content="Errate jeden Tag ein Monster und ein Gebiet aus Fiesta Online.">
   <title>GuessFiesta – Monster</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
@@ -15,16 +15,19 @@
   <header class="site-header">
     <div class="shell header-layout">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
-      <span class="header-label">Das Fiesta-Online-Rätsel</span>
+      <nav class="categories" aria-label="Tagesrätsel">
+        <a id="monster" href="./">Monster</a>
+        <a id="gebiete" href="?kategorie=gebiete">Gebiete</a>
+      </nav>
     </div>
   </header>
 
   <main class="shell content">
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <p class="category">Monster</p>
+        <p class="category" id="category">Monster</p>
         <h1 id="page-title">Das Monster <br>des Tages</h1>
-        <p>Errate ein Monster aus Fiesta Online. Jeder Versuch liefert Hinweise zu Klasse, Typ, Level und Fundort.</p>
+        <p id="description">Errate ein Monster aus Fiesta Online. Jeder Versuch liefert Hinweise zu Klasse, Typ, Level und Fundort.</p>
       </div>
       <div class="intro-side">
         <div class="rune" aria-hidden="true"><i></i><b>?</b></div>
@@ -35,7 +38,7 @@
       </div>
     </section>
 
-    <section class="play" aria-label="Monster raten">
+    <section id="play" class="play" aria-label="Monster raten">
       <form id="guess-form" autocomplete="off" novalidate>
         <label for="monster-search">Dein Tipp</label>
         <div class="form-controls">
@@ -78,7 +81,7 @@
         <span id="attempt-count">0 Versuche</span>
       </div>
       <table class="guesses" id="guesses" aria-labelledby="board-title" hidden>
-        <thead><tr id="column-headings"><th scope="col">Monster</th></tr></thead>
+        <thead><tr id="column-headings"><th id="entry-heading" scope="col">Monster</th></tr></thead>
         <tbody id="guess-rows"></tbody>
       </table>
       <p class="empty" id="empty-board">Dein erster Tipp erscheint hier mit seinen Vergleichshinweisen.</p>
@@ -86,8 +89,16 @@
 
     <details class="rules">
       <summary>Wie lese ich die Hinweise?</summary>
-      <p>Beim Level zeigen die Pfeile, ob das gesuchte Monster ein höheres oder niedrigeres Level hat. „Leicht“ bedeutet eine Abweichung von höchstens 10&nbsp;% vom gesuchten Level.</p>
-      <p>Bei mehreren Leveln werden zuerst gemeinsame Werte und danach die nächstliegenden Werte verglichen. Überlappende Level oder Fundorte sind als „Teiltreffer“ gekennzeichnet.</p>
+      <div id="monster-rules">
+        <p>Beim Level zeigen die Pfeile, ob das gesuchte Monster ein höheres oder niedrigeres Level hat. „Leicht“ bedeutet eine Abweichung von höchstens 10&nbsp;% vom gesuchten Level.</p>
+        <p>Bei mehreren Leveln werden zuerst gemeinsame Werte und danach die nächstliegenden Werte verglichen. Überlappende Level oder Fundorte sind als „Teiltreffer“ gekennzeichnet.</p>
+      </div>
+      <div id="area-rules" hidden>
+        <p>Zur Auswahl stehen Gebiete mit mindestens drei erfassten Monstern. Der Gebietstyp zeigt zum Beispiel, ob du ein Feldgebiet oder eine Instanz suchst.</p>
+        <p>Die Pfeile zeigen, ob das typische Monsterlevel im gesuchten Gebiet höher oder niedriger ist. „Leicht“ bedeutet höchstens 10 % Abstand. Wir nehmen pro Monster den mittleren Levelwert und für das Gebiet den gerundeten Median dieser Werte.</p>
+        <p>Bei den Monstertypen zählt die ganze Liste. Stimmen nur einige Typen überein, ist das ein Teiltreffer.</p>
+        <p>„Gemeinsame Monster“ zeigt, wie viele Monster deines Tipps auch im gesuchten Gebiet vorkommen. Klappe die Zahl auf, um die Namen zu sehen. Gleiche Namen können verschiedene Varianten bezeichnen. Auch bei identischen Monsterlisten ist erst das richtige Gebiet ein Volltreffer.</p>
+      </div>
     </details>
   </main>
 

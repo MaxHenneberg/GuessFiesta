@@ -1,6 +1,12 @@
 # GuessFiesta
 
-GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Um Mitternacht Berliner Zeit beginnt ein neues Rätsel. Versuche werden lokal im Browser gespeichert.
+GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Unter **Gebiete** (`?kategorie=gebiete`) errätst du eine Karte. Um Mitternacht Berliner Zeit beginnt für jede Kategorie ein neues Rätsel. Versuche werden lokal im Browser getrennt nach Kategorie, Tag und Vorschau gespeichert.
+
+## Gebiete
+
+Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte, entfernt Koordinaten und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.
+
+Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Monstertypen und die gemeinsamen Monster. Pro Monster zählt der Median seiner Level, pro Gebiet der gerundete Median dieser Werte. Das ist kein Zugangslevel. Gemeinsame Monster sind dieselben Einträge aus dem Monsterkatalog, nicht nur gleichnamige Varianten. Über die Anzahl lassen sich die Namen aufklappen. Selbst wenn zwei Gebiete dieselben Monster haben, zählt nur das gesuchte Gebiet als Lösung.
 
 ## Lokal starten
 
@@ -31,6 +37,8 @@ Die GitHub-Pages-Veröffentlichung verwendet das getestete Build-Artefakt. Die P
 Ein Ergebnislink enthält die Formatversion, das Rätseldatum und eine Hexziffer pro Versuch. Jede Hexziffer steht für vier rote oder grüne Felder. Monsternamen, Porträts, Werte und Pfeilrichtungen verlassen das Spiel dabei nicht. Die Ergebnisseite liest den Link direkt und benötigt weder die Monstertabelle noch einen gespeicherten Spielstand.
 
 Nach dem Lösen kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
+
+Gebietsergebnisse verwenden die statische Seite `ergebnis/gebiete.html` der jeweiligen Installation. Der externe Worker unterstützt nur Monster und erzeugt daher keine dynamische Bildkarte für Gebiete.
 
 Der Fetch-Handler unter worker/index.js erzeugt die Ergebnisseite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png zeigt das GuessFiesta-Logo und die roten und grünen Felder aus dem Ergebnislink. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
