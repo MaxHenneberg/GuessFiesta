@@ -206,7 +206,7 @@ test('Discord copies only the link and Twitter keeps its prefilled text', async 
   expect(link).toBe(resultUrl.href);
   expect(link).not.toMatch(/\s|🟥|🟩|Schnecke|Magmaton/u);
   expect(resultUrl.searchParams.get('r')).toBe('v1.2026-04-06.8f');
-  if (resultUrl.origin !== new URL(page.url()).origin) expect(resultUrl.searchParams.get('card')).toBe('3');
+  if (resultUrl.origin !== new URL(page.url()).origin) expect(resultUrl.searchParams.get('card')).toBe('4');
 
   await page.context().route(/^https:\/\/x\.com\/intent\/tweet\?/, route =>
     route.fulfill({ contentType: 'text/html', body: '<title>Twitter/X test composer</title>' }));

@@ -22,7 +22,7 @@ test('the result URL carries only a date and red or green comparisons', () => {
   });
 
   const share = createResultLink(base, date, guesses, endpoint);
-  assert.equal(share, endpoint + '?p=2&r=v1.2026-04-06.8f&card=3');
+  assert.equal(share, endpoint + '?p=2&r=v1.2026-04-06.8f&card=4');
   assert.deepEqual(readResultLink(new URL(share)), readResultLink(local));
 });
 
@@ -47,8 +47,8 @@ test('the raw Discord response uses the image for progress and retains an access
   assert.match(html, /property="og:type" content="rich"/);
   assert.match(html, /property="og:title" content="GuessFiesta · Monster"/);
   assert.doesNotMatch(html, /(?:og|twitter):description/);
-  assert.ok(html.includes('property="og:image" content="https://result.example.test/preview.png?r=v1.2026-04-06.8f&amp;card=3"'));
-  assert.ok(html.includes('name="twitter:image" content="https://result.example.test/preview.png?r=v1.2026-04-06.8f&amp;card=3"'));
+  assert.ok(html.includes('property="og:image" content="https://result.example.test/preview.png?r=v1.2026-04-06.8f&amp;card=4"'));
+  assert.ok(html.includes('name="twitter:image" content="https://result.example.test/preview.png?r=v1.2026-04-06.8f&amp;card=4"'));
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
   assert.match(html, /property="og:image:alt" content="GuessFiesta · Monster\. Gelöst in 2 Versuchen\. Grüne Felder zeigen Treffer, rote Felder Abweichungen\."/);
   assert.ok(html.includes('aria-label="Hinweismuster"'));
@@ -56,13 +56,55 @@ test('the raw Discord response uses the image for progress and retains an access
   assert.doesNotMatch(html, /<script|monster\.csv|static\.wikia|↑|↓/);
 });
 
+test('the Discord area example returns a labeled card with three red rows and a green row', async () => {
+  const home = 'https://maxhenneberg.github.io/GuessFiesta/';
+  const link = endpoint + '?p=6&kategorie=gebiete&r=v1.2026-12-15.000f&card=4';
+  const response = worker.fetch(new Request(link, { headers: { 'User-Agent': 'Discordbot/2.0' } }));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /property="og:title" content="GuessFiesta · Gebiete"/);
+  assert.match(html, /name="twitter:title" content="GuessFiesta · Gebiete"/);
+  assert.match(html, /property="og:image:alt" content="GuessFiesta · Gebiete\. Gelöst in 4 Versuchen\./);
+  assert.doesNotMatch(html, /<script|monster\.csv|static\.wikia|GuessFiesta · Monster|og:description/);
+  const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.equal(image, endpoint + 'preview.png?r=v1.2026-12-15.000f&amp;card=4');
+  assert.ok(html.includes('name="twitter:image" content="' + image + '"'));
+  const pixelAt = await readPreviewPixels(image.replaceAll('&amp;', '&'));
+  checkBrand(pixelAt);
+  for (let row = 0; row < 4; row++) {
+    for (let column = 0; column < 4; column++) {
+      assert.deepEqual(pixelAt(704 + 97 * column, 154 + 97 * row), row === 3 ? [80, 196, 128] : [222, 79, 103]);
+    }
+  }
+  for (const [url, baseUrl] of [[link, home + 'previews/pr-6/'], [link.replace('p=6&', ''), home]]) {
+    const page = await worker.fetch(new Request(url)).text();
+    assert.ok(page.includes('name="theme-color" content="#080e27"'));
+    assert.ok(page.includes('href="' + baseUrl + 'styles.css"'));
+    assert.ok(page.includes('href="' + baseUrl + 'favicon.png"'));
+    assert.ok(page.includes('class="brand" href="' + baseUrl + '?kategorie=gebiete"'));
+    assert.ok(page.includes('class="result-action" href="' + baseUrl + '?kategorie=gebiete"'));
+    assert.match(page, /15\. Dezember 2026/);
+    assert.match(page, /<p class="category">Gebiete<\/p>/);
+    assert.deepEqual([...page.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match => match[1]),
+      ['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
+  }
+});
+
+test('invalid or ambiguous categories never receive a misleading link card', async () => {
+  for (const value of ['', 'other', 'gebiete&kategorie=monster']) {
+    const response = worker.fetch(new Request(endpoint + '?r=v1.2026-12-15.000f&kategorie=' + value));
+    assert.equal(response.status, 400);
+    assert.doesNotMatch(await response.text(), /og:image|twitter:image/);
+  }
+});
+
 test('old share links still return the complete result and reference the current card image', async () => {
   const result = 'v1.2026-12-15.88c88888accc8f';
-  for (const suffix of ['', '&card=2']) {
+  for (const suffix of ['', '&card=2', '&card=3']) {
     const response = worker.fetch(new Request(endpoint + '?r=' + result + suffix));
     assert.equal(response.status, 200);
     const html = await response.text();
-    assert.match(html, /preview\.png\?r=v1\.2026-12-15\.88c88888accc8f&amp;card=3/);
+    assert.match(html, /preview\.png\?r=v1\.2026-12-15\.88c88888accc8f&amp;card=4/);
     assert.equal((html.match(/<th scope="row">/g) || []).length, 14);
   }
 });
@@ -119,6 +161,7 @@ async function readPreviewPixels(url) {
   const width = header.readUInt32BE(0);
   assert.equal(width, 1200);
   assert.equal(header.readUInt32BE(4), 600);
+  assert.ok(palette.length <= 256 * 3);
   const pixels = inflateSync(chunks.get('IDAT'));
   return (x, y) => {
     const index = pixels[y * (width + 1) + x + 1] * 3;
@@ -126,15 +169,21 @@ async function readPreviewPixels(url) {
   };
 }
 
-test('the public preview is a real 1200×600 PNG with the GuessFiesta logo and the expected row colors', async () => {
-  const url = endpoint + 'preview.png?r=v1.2026-04-06.8f&card=3';
-  const pixelAt = await readPreviewPixels(url);
-  assert.deepEqual(pixelAt(313, 268), [205, 187, 255]);
+function checkBrand(pixelAt) {
+  assert.deepEqual(pixelAt(297, 200), [204, 50, 29]); // Red bookmark
+  assert.deepEqual(pixelAt(313, 265), [255, 218, 128]); // Scroll
+  assert.deepEqual(pixelAt(380, 250), [34, 51, 110]); // Blue medallion
   const wordmark = [];
   for (let x = 138; x <= 488; x += 4) {
-    for (let y = 322; y <= 370; y += 4) wordmark.push(pixelAt(x, y));
+    for (let y = 394; y <= 438; y += 4) wordmark.push(pixelAt(x, y));
   }
-  assert.ok(wordmark.some(pixel => pixel.join(',') === '243,240,255'));
+  assert.ok(wordmark.filter(pixel => pixel.join(',') === '255,223,87').length > 200);
+}
+
+test('the public preview is a real 1200×600 PNG with the GuessFiesta logo and the expected row colors', async () => {
+  const url = endpoint + 'preview.png?r=v1.2026-04-06.8f&card=4';
+  const pixelAt = await readPreviewPixels(url);
+  checkBrand(pixelAt);
   assert.deepEqual(pixelAt(704, 250), [80, 196, 128]);
   assert.deepEqual(pixelAt(801, 250), [222, 79, 103]);
   assert.deepEqual(pixelAt(801, 347), [80, 196, 128]);
