@@ -1,5 +1,16 @@
 import { expect, test } from '@playwright/test';
 
+test('only Monster and Gebiete are available and unknown categories open Monster', async ({ page }) => {
+  await page.goto('./?kategorie=unbekannt');
+  const nav = page.getByRole('navigation', { name: 'Tagesrätsel' });
+  await expect(nav.getByRole('link')).toHaveText(['Monster', 'Gebiete']);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Monster');
+  await expect(page.getByPlaceholder('Monstername')).toBeEnabled();
+  await nav.getByRole('link', { name: 'Gebiete' }).click();
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Gebiete');
+  await expect(page.getByPlaceholder('Gebietsname')).toBeEnabled();
+});
+
 test('puzzle windows use desktop space while keeping the main controls in view', async ({ page }) => {
   for (const category of ['monster', 'gebiete']) {
     await page.goto('./?kategorie=' + category);
