@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   // Keep the pipeline independent of the CDN. Exercise image decoding and failure.
   await page.route('https://static.wikia.nocookie.net/**', route =>
     route.request().url().includes('Magiegeschoss') ? route.abort() :
-      route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"/>' }));
+      route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"><path fill="gold" d="M0 0H34V34Z"/><circle fill="red" cx="16" cy="16" r="7"/></svg>' }));
 });
 
 test('skill search, images, aliases, variants and daily persistence', async ({ page }) => {
@@ -64,27 +64,27 @@ test('skill search, images, aliases, variants and daily persistence', async ({ p
 test('a different skill with equal values does not win and the result page retains the category', async ({ page }) => {
   await page.route('**/src/result-config.js', route =>
     route.fulfill({ contentType: 'text/javascript', body: 'export const shareEndpoint = "";' }));
-  await page.clock.setFixedTime(new Date('2026-12-10T12:00:00Z'));
+  await page.clock.setFixedTime(new Date('2026-12-02T12:00:00Z'));
   await page.goto('./?kategorie=skill');
   const search = page.getByPlaceholder('Skillname');
-  await search.fill('Schlachtruf');
+  await search.fill('Verstärkte Heilung');
   await search.press('Enter');
   await expect(page.locator('#guess-rows .match')).toHaveCount(4);
   await expect(page.locator('#same-hints')).toBeVisible();
-  await search.fill('Legels Segen');
+  await search.fill('Mauer');
   await search.press('Enter');
   await expect(page.locator('#same-hints')).toBeHidden();
-  await expect(page.locator('#win-summary')).toContainText('Legels Segen');
+  await expect(page.locator('#win-summary')).toContainText('Mauer');
   const share = new URL(await page.locator('#share-twitter').getAttribute('href'));
   expect(share.searchParams.get('text')).toContain('GuessFiesta · Skill');
   const url = share.searchParams.get('url');
   expect(url).toBe(await page.locator('#share-fallback-link').inputValue());
-  expect(url).toContain('ergebnis/skill.html?r=v1.2026-12-10.ff');
+  expect(url).toContain('ergebnis/skill.html?r=v1.2026-12-02.ff');
   await page.goto(url);
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Art', 'Lernlevel', 'Abklingzeit']);
-  await expect(page.locator('body')).not.toContainText('Legels Segen');
+  await expect(page.locator('body')).not.toContainText('Mauer');
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
-  await expect(page.locator('#win-summary')).toContainText('Legels Segen');
+  await expect(page.locator('#win-summary')).toContainText('Mauer');
 });
 
 test('Discord and X share the same Skill result on the configured service', async ({ page }) => {
@@ -103,6 +103,62 @@ test('Discord and X share the same Skill result on the configured service', asyn
   const share = new URL(await page.locator('#share-twitter').getAttribute('href'));
   expect(share.searchParams.get('text')).toContain('GuessFiesta · Skill');
   expect(share.searchParams.get('url')).toBe(link);
+});
+
+test('the actual icon gets sharper only on new guesses and resets on the next Berlin day', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const target = page.waitForRequest(/Einfallsreichtum_.*\.png/);
+  await page.goto('./?kategorie=skill');
+  await target;
+  const clue = page.locator('#skill-clue canvas');
+  const search = page.getByPlaceholder('Skillname');
+  await expect(clue).toBeVisible();
+  await expect(clue).toHaveAccessibleName('Verpixeltes Skill-Symbol, Stufe 1 von 6');
+  await expect(clue).toHaveAttribute('width', '4');
+  await expect(clue).toHaveCSS('image-rendering', 'pixelated');
+  await expect(page.locator('.intro')).not.toContainText('Einfallsreichtum');
+  let previous = await clue.screenshot();
+  for (const [name, size] of [
+    ['xyz', 4], ['Schlachtruf', 6], ['Schlachtruf', 6], ['Knochenhobel', 9],
+    ['Todeshieb', 14], ['Dipper', 21], ['Freigeben', 34], ['Legels Segen', 34],
+  ]) {
+    const changed = Number(await clue.getAttribute('width')) !== size;
+    await search.fill(name);
+    await search.press('Enter');
+    await expect(clue).toHaveAttribute('width', String(size));
+    const current = await clue.screenshot();
+    expect(current.equals(previous)).toBe(!changed);
+    previous = current;
+    if (size === 9) {
+      await page.reload();
+      await expect(clue).toBeVisible();
+      await expect(clue).toHaveAttribute('width', '9');
+      await expect(page.locator('.clue-progress .lit')).toHaveCount(3);
+    }
+  }
+  await expect(clue).toHaveAccessibleName('Skill-Symbol vollständig aufgedeckt');
+  await expect(clue).toHaveCSS('image-rendering', 'auto');
+  await page.clock.setFixedTime(new Date('2026-12-15T23:00:00Z'));
+  await page.reload();
+  await expect(clue).toHaveAccessibleName('Verpixeltes Skill-Symbol, Stufe 1 von 6');
+  await expect(clue).toHaveAttribute('width', '4');
+  await search.fill('Entdecken');
+  await search.press('Enter');
+  await expect(clue).toHaveAttribute('width', '34');
+  await page.reload();
+  await expect(clue).toHaveAccessibleName('Skill-Symbol vollständig aufgedeckt');
+  await expect(clue).toHaveAttribute('width', '34');
+});
+
+test('a failed hint image leaves the same skill playable', async ({ page }) => {
+  await page.route(/Einfallsreichtum_.*\.png/, route => route.abort());
+  await page.goto('./?kategorie=skill');
+  await expect(page.locator('#description')).toContainText('nicht verfügbar');
+  await expect(page.locator('#skill-clue')).toBeHidden();
+  const search = page.getByPlaceholder('Skillname');
+  await search.fill('Einfallsreichtum');
+  await search.press('Enter');
+  await expect(page.locator('#win-summary')).toContainText('Einfallsreichtum');
 });
 
 test('unavailable skill data does not silently start a monster round', async ({ page }) => {

@@ -184,7 +184,7 @@ if (isSkill) {
   document.title = 'GuessFiesta – Skill';
   byId('category').textContent = 'Skill';
   byId('page-title').replaceChildren('Der Skill ', element('br'), 'des Tages');
-  byId('description').textContent = 'Errate einen Skill aus Fiesta Online. Vergleiche Klasse, Art, Lernlevel und Abklingzeit.';
+  byId('description').textContent = 'Errate den Skill aus Fiesta Online. Mit jedem Fehlversuch wird sein Symbol klarer.';
   byId('play').setAttribute('aria-label', 'Skill raten');
   input.placeholder = 'Skillname';
   options.setAttribute('aria-label', 'Passende Skills');
@@ -266,6 +266,7 @@ async function start() {
   }
   const collator = new Intl.Collator('de', { numeric: true, sensitivity: 'base' });
   const guesses = storedGuesses(storageKey, entriesById);
+  const revealClue = category.createClue?.(byId('skill-clue'), answer);
   let matching = [];
   let activeIndex = -1;
   let selected = null;
@@ -283,6 +284,7 @@ async function start() {
 
     const solved = guesses.includes(answer.id);
     if (isSkill) {
+      revealClue(guesses.length, solved);
       const last = entriesById.get(guesses.at(-1));
       byId('same-hints').hidden = solved || !last ||
         !Object.values(category.compare(last, answer)).every(value => value === 'match');

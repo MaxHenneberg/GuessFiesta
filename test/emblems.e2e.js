@@ -3,6 +3,11 @@ import { expect, test } from '@playwright/test';
 // Avoid GPU rounding noise when comparing static SVG screenshots byte for byte.
 test.use({ launchOptions: { executablePath: process.env.CHROME_BIN || undefined, args: ['--disable-gpu'] } });
 
+test.beforeEach(async ({ page }) => {
+  await page.route('https://static.wikia.nocookie.net/**', route =>
+    route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"/>' }));
+});
+
 test('the hero loads only the current puzzle emblem on entry, switch and reload', async ({ page }) => {
   const icons = [];
   page.on('request', request => {

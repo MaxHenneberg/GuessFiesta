@@ -1,4 +1,4 @@
-import { compareLevels, compareSets, parseCsv } from './monster.js';
+import { compareLevels, compareSets, dailyAnswer, parseCsv } from './monster.js';
 import { skillImages } from './skill-images.js';
 
 export function createSkillCatalog(text) {
@@ -46,7 +46,15 @@ const seconds = new Intl.NumberFormat('de-DE');
 
 export const skillCategory = {
   noun: 'Skill',
-  catalog: createSkillCatalog,
+  catalog(text, day) {
+    const { entries, byId } = createSkillCatalog(text);
+    const scheduled = dailyAnswer(entries, day, 'skill');
+    // Keep scheduled answers with icons. All CSV rows remain valid guesses.
+    const answer = scheduled.image ? scheduled : dailyAnswer(entries.filter(entry => entry.image), day, 'skill');
+    if (!answer) throw new Error('Keine Skills mit Bild verfügbar.');
+    return { entries, byId, answer };
+  },
+  createClue,
   compare: compareSkill,
   fields: [
     { key: 'classes', label: 'Klasse', value: entry => entry.classes.join(' · ') },
@@ -56,3 +64,45 @@ export const skillCategory = {
       entry.cooldown === null ? 'Keine' : seconds.format(entry.cooldown) + ' s' },
   ],
 };
+
+function createClue(frame, answer) {
+  const canvas = frame.querySelector('canvas');
+  const progress = frame.querySelector('.clue-progress');
+  const sizes = [4, 6, 9, 14, 21, 34];
+  const icon = new Image();
+  icon.referrerPolicy = 'origin';
+  let step = 0;
+  let loaded = false;
+
+  function draw() {
+    const size = sizes[step];
+    const sharp = step === sizes.length - 1;
+    canvas.width = canvas.height = size;
+    const context = canvas.getContext('2d');
+    context.imageSmoothingQuality = 'high';
+    // Cross-origin images can be drawn directly. No pixel readback or export is needed.
+    context.drawImage(icon, 0, 0, size, size);
+    canvas.classList.toggle('pixelated', !sharp);
+    canvas.setAttribute('aria-label', sharp ? 'Skill-Symbol vollständig aufgedeckt' :
+      'Verpixeltes Skill-Symbol, Stufe ' + (step + 1) + ' von ' + sizes.length);
+    for (const [index, dot] of [...progress.children].entries()) dot.classList.toggle('lit', index <= step);
+    frame.hidden = false;
+  }
+
+  icon.onload = () => {
+    loaded = true;
+    progress.replaceChildren(...sizes.map(() => document.createElement('span')));
+    draw();
+  };
+  icon.onerror = () => {
+    document.getElementById('description').textContent =
+      'Das Skill-Symbol ist gerade nicht verfügbar. Vergleiche Klasse, Art, Lernlevel und Abklingzeit.';
+  };
+  icon.src = answer.image;
+  return (attempts, solved) => {
+    const next = solved ? sizes.length - 1 : Math.min(attempts, sizes.length - 1);
+    if (step === next) return;
+    step = next;
+    if (loaded) draw();
+  };
+}

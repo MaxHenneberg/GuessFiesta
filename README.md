@@ -18,6 +18,8 @@ Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Mon
 
 Die 210 Fähigkeiten aus `data/skills.csv` werden nach Klasse, Art, Lernlevel und Abklingzeit verglichen. Auch identische Hinweise können zu unterschiedlichen Skills gehören. Nur die gesuchte CSV-ID gewinnt. Die Suche berücksichtigt Alternativnamen und unterscheidet gleichnamige Varianten über Klasse und Lernlevel. Passive Skills haben keine Abklingzeit.
 
+Der Bildhinweis zeigt das Wiki-Symbol des gesuchten Skills mit zunächst 4 × 4 Pixeln. Nach jedem neuen Fehlversuch wächst die Auflösung über 6, 9, 14 und 21 auf 34 Pixel pro Seite. Beim Lösen ist sofort das vollständige Bild sichtbar. Beim Neuladen bestimmen die gespeicherten Tipps den Fortschritt. Fällt die reguläre Tageswahl auf einen Skill ohne Bild, wird für diesen Tag deterministisch ein Skill mit Bild ausgewählt. Ein CDN-Ausfall ändert die Lösung nicht.
+
 Nach einer Aktualisierung von `Crawler/output/skills.csv` die Datei unverändert nach `data/skills.csv` kopieren und `node scripts/skill-images.mjs` ausführen. Das Skript liest aus jedem verlinkten Wiki-Abschnitt den Dateinamen für Rang 1 und prüft das Bild über die MediaWiki-API. Es schreibt ausschließlich Links nach `src/skill-images.js`. Bei den beiden klassenübergreifenden Skills verweisen beide Abschnitte auf dasselbe Bild. Im Spiel werden die Symbole für 197 Skills direkt vom Fandom-CDN geladen. Die 13 Einträge ohne Link und nicht erreichbare Bilder erhalten den üblichen Platzhalter.
 
 ## Lokal starten

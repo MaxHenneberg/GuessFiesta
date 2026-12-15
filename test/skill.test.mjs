@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { sectionFiles } from '../scripts/skill-images.mjs';
-import { createSkillCatalog, compareSkill } from '../src/skill.js';
+import { createSkillCatalog, compareSkill, skillCategory } from '../src/skill.js';
 import { skillImages } from '../src/skill-images.js';
 import { createResultLink } from '../src/result-link.js';
 
@@ -24,6 +24,17 @@ test('all CSV identities remain playable, with icons only for linked sections', 
   assert.equal(new Set(variants.map(entry => entry.image)).size, 3);
   assert.equal(byId.get('BackgroundDefenseJ').image, '');
   assert.deepEqual(byId.get('Deeper').classes, ['Krieger', 'Jäger']);
+});
+
+test('only scheduled skills without icons are replaced and they remain guessable', () => {
+  const ordinary = skillCategory.catalog(csv, '2026-12-15');
+  assert.equal(ordinary.answer.name, 'Einfallsreichtum');
+  const replacement = skillCategory.catalog(csv, '2026-12-10');
+  assert.equal(replacement.answer.name, 'Schutz der Natur');
+  assert.ok(replacement.answer.image);
+  assert.equal(replacement.entries.length, 210);
+  assert.equal(replacement.byId.get('LegelsBlessing').name, 'Legels Segen');
+  assert.equal(replacement.byId.get('LegelsBlessing').image, '');
 });
 
 test('missing or stale CSV inputs fail the build', () => {
