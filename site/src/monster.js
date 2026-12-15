@@ -128,12 +128,12 @@ export function dayKey(date = new Date()) {
   return dateFormatter.format(date);
 }
 
-export function dailyAnswer(monsters, day) {
+export function dailyAnswer(entries, day, category = 'monster') {
   let hash = 2166136261;
-  for (const character of 'monster:' + day) {
+  for (const character of category + ':' + day) {
     hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
   }
-  return monsters[(hash >>> 0) % monsters.length];
+  return entries[(hash >>> 0) % entries.length];
 }
 
 function compareText(guess, target) {
@@ -141,7 +141,7 @@ function compareText(guess, target) {
   return guess === target ? 'match' : 'different';
 }
 
-function compareLocations(guess, target) {
+export function compareSets(guess, target) {
   if (!guess.length || !target.length) return 'unknown';
   const shared = guess.filter(location => target.includes(location)).length;
   if (shared === guess.length && shared === target.length) return 'match';
@@ -177,6 +177,6 @@ export function compareMonster(guess, target) {
     rank: compareText(guess.rank, target.rank),
     type: compareText(guess.type, target.type),
     level: compareLevels(guess.levels, target.levels),
-    location: compareLocations(guess.locations, target.locations),
+    location: compareSets(guess.locations, target.locations),
   };
 }
