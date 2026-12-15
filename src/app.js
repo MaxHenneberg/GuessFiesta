@@ -176,6 +176,7 @@ const shareFallback = byId('share-fallback');
 const fallbackLink = byId('share-fallback-link');
 
 byId(categoryKey).setAttribute('aria-current', 'page');
+byId('category-emblem').src = new URL('./' + categoryKey + '.svg', import.meta.url).href;
 byId(isArea ? 'monster-rules' : 'area-rules').remove();
 if (isArea) {
   document.title = 'GuessFiesta – Gebiete';

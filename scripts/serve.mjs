@@ -10,6 +10,7 @@ const mimeTypes = {
   '.csv': 'text/csv; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.png': 'image/png',
+  '.svg': 'image/svg+xml',
 };
 
 const root = fileURLToPath(new URL('../dist', import.meta.url));
