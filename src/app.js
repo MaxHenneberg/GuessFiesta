@@ -193,6 +193,13 @@ if (isArea) {
   byId('area-rules').hidden = false;
 }
 
+byId('show-rules').addEventListener('click', () => {
+  const rules = byId('rules');
+  rules.open = true;
+  rules.querySelector('summary').focus();
+  rules.scrollIntoView({ block: 'nearest' });
+});
+
 byId('copy-discord').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(fallbackLink.value);
