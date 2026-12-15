@@ -3,7 +3,6 @@ import { resultMarkup } from '../src/result-markup.js';
 import { previewHeight, previewWidth, renderPreviewImage } from './preview-image.js';
 
 const game = 'https://maxhenneberg.github.io/GuessFiesta/';
-const socialTitle = 'GuessFiesta · Monster';
 const invalidLink = 'Dieser Ergebnislink ist ungültig oder unvollständig.';
 
 function gameLink(url) {
@@ -14,7 +13,8 @@ function gameLink(url) {
   return game;
 }
 
-function socialMetadata(url, result) {
+function socialMetadata(url, result, label) {
+  const socialTitle = 'GuessFiesta · ' + label;
   const alt = socialTitle + '. ' + solvedLabel(result.rows.length) +
     ' Grüne Felder zeigen Treffer, rote Felder Abweichungen.';
   const image = new URL('/preview.png', url.origin);
@@ -35,9 +35,12 @@ function socialMetadata(url, result) {
   <meta name="twitter:image:alt" content="${alt}">`;
 }
 
-function documentFor(url, result) {
+function documentFor(url, result, category) {
   const home = gameLink(url);
-  const title = result ? 'Geteiltes Monster-Ergebnis' : 'Ungültiger Ergebnislink';
+  const isArea = category === 'gebiete';
+  const label = isArea ? 'Gebiete' : 'Monster';
+  const play = isArea ? home + '?kategorie=gebiete' : home;
+  const title = result ? 'Geteiltes ' + label + '-Ergebnis' : 'Ungültiger Ergebnislink';
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -45,7 +48,7 @@ function documentFor(url, result) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131f">
   <meta name="robots" content="noindex">
-  ${result ? socialMetadata(url, result) : ''}
+  ${result ? socialMetadata(url, result, label) : ''}
   <title>${title} · GuessFiesta</title>
   <link rel="icon" href="${home}favicon.png" type="image/png">
   <link rel="stylesheet" href="${home}styles.css">
@@ -53,16 +56,16 @@ function documentFor(url, result) {
 <body>
   <header class="site-header">
     <div class="shell header-layout">
-      <a class="brand" href="${home}"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
+      <a class="brand" href="${play}"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
       <span class="header-label">Das Fiesta-Online-Rätsel</span>
     </div>
   </header>
   <main class="shell content result-shell">
     <section class="play result-panel" aria-labelledby="result-title">
-      <p class="category">Monster</p>
+      <p class="category">${label}</p>
       <h1 id="result-title">Geteiltes Ergebnis</h1>
-      ${result ? resultMarkup(result) : '<p id="invalid-result">' + invalidLink + '</p>'}
-      <a class="result-action" href="${home}">Selbst spielen <span aria-hidden="true">→</span></a>
+      ${result ? resultMarkup(result, category) : '<p id="invalid-result">' + invalidLink + '</p>'}
+      <a class="result-action" href="${play}">Selbst spielen <span aria-hidden="true">→</span></a>
     </section>
   </main>
 </body>
@@ -97,9 +100,13 @@ export default {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
       });
     }
-    const result = readResultLink(url);
+    // Older monster links have no category. Reject ambiguous links rather than mislabeling a card.
+    const categories = url.searchParams.getAll('kategorie');
+    const category = categories[0] ?? 'monster';
+    const valid = categories.length <= 1 && (category === 'monster' || category === 'gebiete');
+    const result = valid ? readResultLink(url) : null;
     if (url.pathname === '/preview.png') return servePreview(result, head);
-    return new Response(head ? null : documentFor(url, result), {
+    return new Response(head ? null : documentFor(url, result, category), {
       status: result ? 200 : 400,
       headers: {
         'Content-Type': 'text/html; charset=utf-8',

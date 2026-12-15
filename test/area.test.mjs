@@ -68,10 +68,13 @@ test('overlap, level direction and even identical populations distinguish differ
   assert.equal(compareArea(byId.get('Schafottplatz'), byId.get('Eingestürztes Gefängnis')).monsters, 'partial');
 });
 
-test('a configured monster worker cannot mislabel an area result', () => {
+test('area shares select the correct category with or without a configured worker', () => {
   const base = 'https://example.test/previews/pr-5/';
-  const result = createResultLink(base, '2026-12-08', [Array(4).fill('match')], 'https://external.test/', 'gebiete');
-  assert.equal(result, base + 'ergebnis/gebiete.html?r=v1.2026-12-08.f');
+  const rows = [Array(4).fill('match')];
+  assert.equal(createResultLink(base, '2026-12-08', rows, '', 'gebiete'),
+    base + 'ergebnis/gebiete.html?r=v1.2026-12-08.f');
+  assert.equal(createResultLink(base, '2026-12-08', rows, 'https://external.test/', 'gebiete'),
+    'https://external.test/?p=5&kategorie=gebiete&r=v1.2026-12-08.f&card=3');
 });
 
 test('all maps have a separate Wiki loading screen, including names with special characters and aliases', () => {

@@ -40,8 +40,8 @@ Ein Ergebnislink enthält die Formatversion, das Rätseldatum und eine Hexziffer
 
 Nach dem Lösen kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
 
-Gebietsergebnisse verwenden die statische Seite `ergebnis/gebiete.html` der jeweiligen Installation. Der externe Worker unterstützt nur Monster und erzeugt daher keine dynamische Bildkarte für Gebiete.
+Beide Kategorien verwenden denselben Ergebnisdienst. Der Parameter `kategorie=gebiete` kennzeichnet Gebietsrätsel. Ohne Kategorie zeigt der Dienst wie bisher ein Monster-Ergebnis. Der optionale Parameter `p` führt beim Klick auf „Selbst spielen“ zurück zur jeweiligen PR-Vorschau.
 
 Der Fetch-Handler unter worker/index.js erzeugt die Ergebnisseite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png zeigt das GuessFiesta-Logo und die roten und grünen Felder aus dem Ergebnislink. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
-Die GitHub-Actions-Repositoryvariable RESULT_SHARE_ENDPOINT verweist auf den öffentlich bereitgestellten Handler. Ohne diese Einstellung erzeugt der Build Links zur Ergebnisseite auf der jeweiligen GitHub-Pages- oder lokalen Instanz.
+Die GitHub-Actions-Repositoryvariable RESULT_SHARE_ENDPOINT verweist auf den öffentlich bereitgestellten Handler. Bei Änderungen am Handler zuerst den Worker aktualisieren, anschließend den Build veröffentlichen. Ohne diese Einstellung erzeugt der Build Links zu den statischen Seiten `ergebnis/monster.html` und `ergebnis/gebiete.html`. Alte statische Links bleiben aufrufbar. Für eine dynamische Bildkarte in Discord das Ergebnis mit dem neuen Link erneut teilen.

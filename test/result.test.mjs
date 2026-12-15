@@ -56,6 +56,45 @@ test('the raw Discord response uses the image for progress and retains an access
   assert.doesNotMatch(html, /<script|monster\.csv|static\.wikia|↑|↓/);
 });
 
+test('the Discord area example returns a labeled card with three red rows and a green row', async () => {
+  const home = 'https://maxhenneberg.github.io/GuessFiesta/';
+  const link = endpoint + '?p=6&kategorie=gebiete&r=v1.2026-12-15.000f&card=3';
+  const response = worker.fetch(new Request(link, { headers: { 'User-Agent': 'Discordbot/2.0' } }));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /property="og:title" content="GuessFiesta · Gebiete"/);
+  assert.match(html, /name="twitter:title" content="GuessFiesta · Gebiete"/);
+  assert.match(html, /property="og:image:alt" content="GuessFiesta · Gebiete\. Gelöst in 4 Versuchen\./);
+  assert.doesNotMatch(html, /<script|monster\.csv|static\.wikia|GuessFiesta · Monster|og:description/);
+  const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.ok(html.includes('name="twitter:image" content="' + image + '"'));
+  const pixelAt = await readPreviewPixels(image.replaceAll('&amp;', '&'));
+  for (let row = 0; row < 4; row++) {
+    for (let column = 0; column < 4; column++) {
+      assert.deepEqual(pixelAt(704 + 97 * column, 154 + 97 * row), row === 3 ? [80, 196, 128] : [222, 79, 103]);
+    }
+  }
+  for (const [url, baseUrl] of [[link, home + 'previews/pr-6/'], [link.replace('p=6&', ''), home]]) {
+    const page = await worker.fetch(new Request(url)).text();
+    assert.ok(page.includes('href="' + baseUrl + 'styles.css"'));
+    assert.ok(page.includes('href="' + baseUrl + 'favicon.png"'));
+    assert.ok(page.includes('class="brand" href="' + baseUrl + '?kategorie=gebiete"'));
+    assert.ok(page.includes('class="result-action" href="' + baseUrl + '?kategorie=gebiete"'));
+    assert.match(page, /15\. Dezember 2026/);
+    assert.match(page, /<p class="category">Gebiete<\/p>/);
+    assert.deepEqual([...page.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match => match[1]),
+      ['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
+  }
+});
+
+test('invalid or ambiguous categories never receive a misleading link card', async () => {
+  for (const value of ['', 'other', 'gebiete&kategorie=monster']) {
+    const response = worker.fetch(new Request(endpoint + '?r=v1.2026-12-15.000f&kategorie=' + value));
+    assert.equal(response.status, 400);
+    assert.doesNotMatch(await response.text(), /og:image|twitter:image/);
+  }
+});
+
 test('old share links still return the complete result and reference the current card image', async () => {
   const result = 'v1.2026-12-15.88c88888accc8f';
   for (const suffix of ['', '&card=2']) {
