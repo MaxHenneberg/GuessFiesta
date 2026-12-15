@@ -24,12 +24,10 @@ export function createResultLink(base, date, rows, endpoint, category = 'monster
   }
   const home = new URL(base);
   const page = Object.hasOwn(resultCategories, category) ? category : 'monster';
-  // The shared Worker serves only Monster and Gebiete. Keep Skill on the matching Pages build.
-  if (page === 'skill') endpoint = '';
   const link = endpoint ? new URL(endpoint) : new URL('ergebnis/' + page + '.html', home);
   const preview = home.pathname.match(/\/previews\/pr-([1-9]\d{0,8})\/$/);
   if (endpoint && preview) link.searchParams.set('p', preview[1]);
-  if (endpoint && page === 'gebiete') link.searchParams.set('kategorie', page);
+  if (endpoint && page !== 'monster') link.searchParams.set('kategorie', page);
   const pattern = rows.map((row, index) => {
     if (index === rows.length - 1) return 'f';
     return row.reduce((bits, hint, field) => bits | (hint === 'match' ? 1 << (3 - field) : 0), 0).toString(16);

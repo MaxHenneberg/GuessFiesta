@@ -19,25 +19,7 @@
       <stop offset=".54" stop-color="#8970ff" stop-opacity=".85"/>
       <stop offset="1" stop-color="#5a51c2" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="paper" x2="0" y2="1">
-      <stop stop-color="#fffdea"/>
-      <stop offset=".4" stop-color="#ffebb2"/>
-      <stop offset="1" stop-color="#e0a967"/>
-    </linearGradient>
-    <linearGradient id="cover" x2="0" y2="1">
-      <stop stop-color="#66329d"/>
-      <stop offset="1" stop-color="#281e60"/>
-    </linearGradient>
     <path id="spark" d="M0-15Q1-2 11 0Q1 2 0 15Q-1 2-11 0Q-1-2 0-15"/>
-    <g id="leaf" stroke-linejoin="round">
-      <path d="M160 180Q112 136 62 151L22 219Q93 206 151 248H160Z" fill="url(#cover)" stroke="#251750" stroke-width="7"/>
-      <path d="M160 180Q112 136 62 151L22 219Q93 206 151 248H160Z" fill="none" stroke="#f7be55" stroke-width="3"/>
-      <path d="M160 176Q126 137 67 140L38 208Q109 196 160 235" fill="#ca855b" stroke="#49214b" stroke-width="3"/>
-      <path d="M160 177Q124 135 71 133L40 198Q116 192 160 226" fill="#ffda91" stroke="#a95751" stroke-width="2"/>
-      <path d="M160 174Q128 128 78 126L48 189Q115 183 160 222Z" fill="url(#paper)" stroke="#fff4c2" stroke-width="3"/>
-      <path d="M83 146Q109 147 133 164M79 156Q107 155 140 178M75 166Q105 164 129 180" fill="none" stroke="#b07461" stroke-width="3" stroke-linecap="round"/>
-      <path d="M32 211L46 185L56 207Z" fill="#f3bd56"/>
-    </g>
   </defs>
 
   <ellipse cx="160" cy="127" rx="158" ry="127" fill="url(#aura)"/>
@@ -47,25 +29,27 @@
     <path d="M160 26L253 188H67ZM160 242L66 79H254Z" opacity=".42"/>
   </g>
 
-  <use href="#leaf"/>
-  <use href="#leaf" transform="translate(320 0) scale(-1 1)"/>
-  <path d="M160 172V222" stroke="#b86d50" stroke-width="3"/>
-  <path d="M202 197Q213 215 210 244L200 232L188 237Q195 218 188 203" fill="#d34976" stroke="#7d2551" stroke-width="2"/>
-  <path d="M148 231L160 221L172 231L160 252Z" fill="#47dcf9" stroke="#ffda77" stroke-width="4"/>
-
-  <g class="gem">
+  <g fill="#38246c" stroke="#ffe289" stroke-width="2">
+    <path d="M25 136L42 117L59 136L42 155Z"/>
+    <path d="M261 136L278 117L295 136L278 155Z"/>
+  </g>
+  <g fill="#94fdff">
+    <path d="M34 136L42 126L50 136L42 146Z"/>
+    <path d="M270 136L278 126L286 136L278 146Z"/>
+  </g>
+  <g transform="translate(0 42)"><g class="gem">
     <path d="M160 30L174 72L224 90L177 111L160 166L143 111L96 90L146 72Z" fill="#362887" stroke="#ffc65e" stroke-width="5" stroke-linejoin="round"/>
     <path d="M160 49L171 78L204 90L172 106L160 143L148 106L116 90L149 78Z" fill="#56f4ff"/>
     <path d="M160 49V91L149 78ZM160 91L204 90L172 106L160 143Z" fill="#3791ef"/>
     <path d="M160 91L171 78L204 90ZM116 90L149 78L160 91L160 143L148 106Z" fill="#eaffff"/>
     <path d="M160 66L171 91L160 117L149 91Z" fill="#fffef0"/>
-  </g>
+  </g></g>
   <g class="stars" fill="#fff3ab">
-    <use href="#spark" transform="translate(66 81) scale(1.25)"/>
+    <use href="#spark" transform="translate(44 79) scale(1.25)"/>
     <use href="#spark" transform="translate(211 36)"/>
-    <use href="#spark" transform="translate(259 113) scale(1.2)"/>
+    <use href="#spark" transform="translate(272 84) scale(1.2)"/>
     <use href="#spark" transform="translate(98 44) scale(.7)" fill="#b9feff"/>
-    <use href="#spark" transform="translate(228 137) scale(.65)" fill="#b9feff"/>
-    <use href="#spark" transform="translate(44 137) scale(.6)" fill="#b9feff"/>
+    <use href="#spark" transform="translate(300 176) scale(.65)" fill="#b9feff"/>
+    <use href="#spark" transform="translate(20 176) scale(.6)" fill="#b9feff"/>
   </g>
 </svg>
