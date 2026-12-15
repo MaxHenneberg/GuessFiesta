@@ -58,6 +58,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
       STATE_BRANCH: pages-artifact-state
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     steps:
       - name: Confirm the tested commit is still current
         id: current
@@ -111,10 +112,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         if: steps.current.outputs.deploy == 'true'
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: ${{ runner.temp }}/pages-state/site
+      # The Pages API may not see a freshly uploaded artifact immediately.
+      - name: Wait for Pages artifact visibility
+        if: steps.current.outputs.deploy == 'true'
+        run: sleep 10
       - id: deployment
         if: steps.current.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
       - name: Record published snapshots and URL
         id: published-url
         if: steps.current.outputs.deploy == 'true'
