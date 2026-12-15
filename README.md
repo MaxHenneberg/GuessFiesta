@@ -1,6 +1,6 @@
 # GuessFiesta
 
-GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Unter **Gebiete** (`?kategorie=gebiete`) errätst du eine Karte. Um Mitternacht Berliner Zeit beginnt für jede Kategorie ein neues Rätsel. Versuche werden lokal im Browser getrennt nach Kategorie, Tag und Vorschau gespeichert.
+GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Unter **Gebiete** (`?kategorie=gebiete`) errätst du eine Karte. Unter **Skill** (`?kategorie=skill`) suchst du eine Klassenfähigkeit anhand eines zunächst verpixelten Symbols. Um Mitternacht Berliner Zeit beginnt für jede Kategorie ein neues Rätsel. Versuche werden lokal im Browser getrennt nach Kategorie, Tag und Vorschau gespeichert.
 
 ## Monster
 
@@ -13,6 +13,14 @@ Für Tage mit einer ausgeschlossenen Lösung bestimmt derselbe Tagescode ein Ers
 Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte, entfernt Koordinaten und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.
 
 Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Monstertypen und die gemeinsamen Monster. Pro Monster zählt der Median seiner Level, pro Gebiet der gerundete Median dieser Werte. Das ist kein Zugangslevel. Gemeinsame Monster sind dieselben Einträge aus dem Monsterkatalog, nicht nur gleichnamige Varianten. Über die Anzahl lassen sich die Namen aufklappen. Selbst wenn zwei Gebiete dieselben Monster haben, zählt nur das gesuchte Gebiet als Lösung.
+
+## Skill
+
+Der Katalog in `src/skills.js` enthält 178 aktive und 32 passive Fähigkeiten aller sechs Grundklassen einschließlich ihrer Aufstiege. Er basiert auf den ersten Rängen des deutschen Fiesta-Clients vom 15. Dezember 2026. Stärkere Ränge derselben Fähigkeit sind keine zusätzlichen Tageslösungen. Fünf abweichende Namen höherer Ränge dienen als Suchalias. Bei „Rückendeckung“ wählst du zwischen drei Klassenvarianten. Dipper und Freigeben gehören zu Krieger und Jäger.
+
+Für einen Datenabgleich jeweils `ActiveSkill` mit `ActiveSkillView` und `PassiveSkill` mit `PassiveSkillView` über `InxName` verbinden. Für die Klassenfähigkeiten den Rang `[01]` und `UseClass > 1` verwenden. `UseClass` steht bei aktiven Skills in der Basistabelle und bei passiven in der View. Die Zuordnung zu den Grundklassen folgt aus `UseClassTypeInfo` und `ClassName`. Das Lernlevel stammt aus `uiDemandLv` beziehungsweise `DemandLv`. Die Abklingzeit entspricht `DlyTime` in Sekunden (Millisekunden geteilt durch 1000). Passive Fähigkeiten haben keine Abklingzeit. Stimmen alle vier Werte, zählt weiterhin nur die richtige Fähigkeit.
+
+`src/skill-art.js` zeichnet eigene Symbole. Die Einträge in `src/skills.js` wählen jeweils Motiv, Farbpalette und optional ein zweites Zeichen. Das Bild beginnt bei vier mal vier Pixeln und wird pro eindeutigem Fehlversuch klarer. Nach fünf Fehlversuchen oder bei der richtigen Lösung ist es vollständig sichtbar. Der Browser stellt den Bildstand aus den gespeicherten Tipps wieder her.
 
 ## Lokal starten
 
@@ -42,14 +50,14 @@ Die GitHub-Pages-Veröffentlichung verwendet das getestete Build-Artefakt. Die P
 
 ## Geteilte Ergebnisse
 
-Ein Ergebnislink enthält die Formatversion, das Rätseldatum und eine Hexziffer pro Versuch. Jede Hexziffer steht für vier rote oder grüne Felder. Monsternamen, Porträts, Werte und Pfeilrichtungen verlassen das Spiel dabei nicht. Die Ergebnisseite liest den Link direkt und benötigt weder die Monstertabelle noch einen gespeicherten Spielstand.
+Ein Ergebnislink enthält die Formatversion, das Rätseldatum und eine Hexziffer pro Versuch. Jede Hexziffer steht für vier rote oder grüne Felder. Namen, Bilder, Werte und Pfeilrichtungen verlassen das Spiel dabei nicht. Die Ergebnisseite liest den Link direkt und benötigt weder die Monstertabelle noch einen gespeicherten Spielstand.
 
 Nach dem Lösen kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
 
-Beide Kategorien verwenden denselben Ergebnisdienst. Der Parameter `kategorie=gebiete` kennzeichnet Gebietsrätsel. Ohne Kategorie zeigt der Dienst wie bisher ein Monster-Ergebnis. Der optionale Parameter `p` führt beim Klick auf „Selbst spielen“ zurück zur jeweiligen PR-Vorschau.
+Alle Kategorien verwenden denselben Ergebnisdienst. Die Parameter `kategorie=gebiete` und `kategorie=skill` kennzeichnen Gebiets- und Skillrätsel. Ohne Kategorie zeigt der Dienst wie bisher ein Monster-Ergebnis. Der optionale Parameter `p` führt beim Klick auf „Selbst spielen“ zurück zur jeweiligen PR-Vorschau.
 
 Der Fetch-Handler unter worker/index.js erzeugt die Ergebnisseite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png zeigt das GuessFiesta-Logo und die roten und grünen Felder aus dem Ergebnislink. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
 Nach Änderungen an `favicon.png` mit installiertem Playwright-Chromium einmal `node scripts/build-preview-brand.mjs` ausführen. Das Skript erzeugt `worker/preview-brand.js` mit dem Icon und dem Schriftzug. Für neue Link- und Bildadressen danach `shareCardRevision` in `src/result-link.js` erhöhen. Bereits verschickte Links zum Ergebnisdienst funktionieren weiterhin.
 
-Die GitHub-Actions-Repositoryvariable RESULT_SHARE_ENDPOINT verweist auf den öffentlich bereitgestellten Handler. Bei Änderungen am Handler zuerst den Worker aktualisieren, anschließend den Build veröffentlichen. Ohne diese Einstellung erzeugt der Build Links zu den statischen Seiten `ergebnis/monster.html` und `ergebnis/gebiete.html`. Alte statische Links bleiben aufrufbar. Für eine dynamische Bildkarte in Discord das Ergebnis mit dem neuen Link erneut teilen.
+Die GitHub-Actions-Repositoryvariable RESULT_SHARE_ENDPOINT verweist auf den öffentlich bereitgestellten Handler. Bei Änderungen am Handler zuerst den Worker aktualisieren, anschließend den Build veröffentlichen. Ohne diese Einstellung erzeugt der Build Links zu den statischen Seiten `ergebnis/monster.html`, `ergebnis/gebiete.html` und `ergebnis/skill.html`. Alte statische Links bleiben aufrufbar. Für eine dynamische Bildkarte in Discord das Ergebnis mit dem neuen Link erneut teilen.
