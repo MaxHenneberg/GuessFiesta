@@ -2,6 +2,12 @@
 
 GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Unter **Gebiete** (`?kategorie=gebiete`) errätst du eine Karte. Um Mitternacht Berliner Zeit beginnt für jede Kategorie ein neues Rätsel. Versuche werden lokal im Browser getrennt nach Kategorie, Tag und Vorschau gespeichert.
 
+## Monster
+
+Im Monsterrätsel entfallen Varianten mit einem Fundort aus der [Liste der Kingdom Quests](https://fiesta-online.fandom.com/de/wiki/Kingdom_Quests). Gleichnamige reguläre Monster und Einträge ohne bekannten Fundort bleiben spielbar. Die 738 CSV-Zeilen ergeben nach Abzug von 152 Quest-Einträgen und Zusammenfassung eines Duplikats 585 auswählbare Varianten. Die Gebietsauswertung verwendet weiterhin die vollständige CSV.
+
+Für Tage mit einer ausgeschlossenen Lösung bestimmt derselbe Tagescode ein Ersatzmonster aus den 585 Varianten. Alle anderen Tageslösungen und gespeicherten regulären Tipps bleiben erhalten.
+
 ## Gebiete
 
 Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte, entfernt Koordinaten und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.

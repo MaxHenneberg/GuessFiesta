@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { parseMonsters } from '../src/monster.js';
 import worker from '../worker/index.js';
 
 const portrait = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0uUAAAAASUVORK5CYII=', 'base64');
@@ -67,22 +68,22 @@ test('name-only suggestions lead to a separate keyboard-accessible variant choic
   const input = page.getByRole('combobox', { name: 'Dein Tipp' });
   const options = page.getByRole('listbox', { name: 'Passende Monster' });
   await input.focus();
-  await input.fill('Skelettbogenschuetze');
-  await expect(options.getByRole('option', { name: 'Skelettbogenschütze', exact: true })).toHaveCount(1);
-  await expect(options).not.toContainText(/Level|Goldene Hügel/);
+  await input.fill('Orkjaeger');
+  await expect(options.getByRole('option', { name: 'Orkjäger', exact: true })).toHaveCount(1);
+  await expect(options).not.toContainText(/Level|Kristallschloss/);
   await expect(page.getByRole('combobox', { name: 'Variante' })).toBeHidden();
   await input.press('Escape');
   await expect(options).toBeHidden();
   await input.press('ArrowDown');
   await input.press('Enter');
   await expect(options).toBeHidden();
-  await expect(input).toHaveValue('Skelettbogenschütze');
+  await expect(input).toHaveValue('Orkjäger');
   const variant = page.getByRole('combobox', { name: 'Variante' });
   await expect(variant).toBeFocused();
-  await expect(variant.locator('option')).toHaveCount(5);
-  await selectVariant(page, /Level 30.*Goldene Hügel/);
+  await expect(variant.locator('option')).toHaveCount(3);
+  await selectVariant(page, /Level 69.*Kristallschloss/);
   await page.getByRole('button', { name: 'Raten' }).click();
-  await expect(rowWith(page, 'Skelettbogenschütze').getByRole('cell').nth(2)).toContainText('30');
+  await expect(rowWith(page, 'Orkjäger').getByRole('cell').nth(2)).toContainText('69');
 
   await exactGuess(page, 'not-a-monster');
   await expect(input).toHaveAttribute('aria-invalid', 'true');
@@ -115,13 +116,36 @@ test('equivalent level 69 source records share one winning choice', async ({ pag
   const options = page.getByRole('listbox', { name: 'Passende Monster' });
   await expect(options.getByRole('option')).toHaveText('Dunkler Findling');
   await options.getByRole('option').click();
-  const variant = page.getByRole('combobox', { name: 'Variante' });
-  await expect(variant.locator('option')).toHaveCount(3);
-  await expect(variant.locator('option').filter({ hasText: /Level 80.*Gordon/ })).toHaveCount(1);
-  await selectVariant(page, /Level 69.*Kristallschloss/);
+  await expect(page.getByRole('combobox', { name: 'Variante' })).toBeHidden();
   await page.getByRole('button', { name: 'Raten' }).click();
+  await expect(rowWith(page, 'Dunkler Findling').getByRole('cell').nth(2)).toContainText('69');
+  await expect(rowWith(page, 'Dunkler Findling').getByRole('cell').nth(3)).toContainText('Kristallschloss');
   await expect(page.getByRole('heading', { name: 'Richtig geraten!' })).toBeVisible();
   await expect(page.getByText('Gelöst in 1 Versuch.')).toBeVisible();
+});
+
+test('a saved Kingdom Quest win no longer blocks the regular puzzle or its remaining variants', async ({ page }) => {
+  const records = parseMonsters(await readFile(new URL('../data/monster.csv', import.meta.url), 'utf8'));
+  const ids = ['Magmaton', 'Powerschleim', 'Wilder Imp'].map(name =>
+    records.find(entry => entry.name === name && (name !== 'Wilder Imp' || entry.levels[0] === 8)).id);
+  await page.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'));
+  await page.evaluate(ids => localStorage.setItem('guessfiesta:v1/previews/pr-1:monster:2026-12-15', JSON.stringify(ids)), ids);
+  await page.reload();
+  await expect(page.locator('#guess-rows tr')).toHaveCount(1);
+  await expect(rowWith(page, 'Magmaton')).toBeVisible();
+  await expect(page.locator('#win')).toBeHidden();
+  for (const name of ['Powerschleim', 'Supervisor-Feuergolem']) {
+    await page.locator('#monster-search').fill(name);
+    await expect(page.locator('#monster-options')).toBeHidden();
+    await page.locator('#monster-search').press('Enter');
+    await expect(page.locator('#search-message')).toHaveText('Kein passendes Monster gefunden.');
+  }
+  await exactGuess(page, 'Wilder Imp');
+  await expect(rowWith(page, 'Wilder Imp').getByRole('cell').nth(2)).toContainText('32');
+  await expect(rowWith(page, 'Wilder Imp').getByRole('cell').nth(3)).toContainText('Mondscheingrab');
+  await exactGuess(page, 'Geschwächter Verlies-Oger');
+  await page.reload();
+  await expect(page.getByText('Gelöst in 3 Versuchen.')).toBeVisible();
 });
 
 test('a saved result can be copied and opened in a clean browser with only its URL', async ({ page, browser }) => {
