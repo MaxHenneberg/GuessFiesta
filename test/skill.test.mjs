@@ -57,8 +57,8 @@ test('skill hints handle shared classes, fractional seconds and absent passive c
   assert.equal(compareSkill(passive, byId.get('OHSwdMastery')).cooldown, 'match');
 });
 
-test('skill shares stay in their own preview even with an older external worker configured', () => {
+test('skill shares stay in their own preview when no external worker is configured', () => {
   const home = 'https://example.org/GuessFiesta/previews/pr-123/';
-  const link = createResultLink(home, '2026-12-10', [Array(4).fill('match')], 'https://example.com/', 'skill');
+  const link = createResultLink(home, '2026-12-10', [Array(4).fill('match')], '', 'skill');
   assert.equal(link, home + 'ergebnis/skill.html?r=v1.2026-12-10.f');
 });

@@ -62,6 +62,8 @@ test('skill search, images, aliases, variants and daily persistence', async ({ p
 });
 
 test('a different skill with equal values does not win and the result page retains the category', async ({ page }) => {
+  await page.route('**/src/result-config.js', route =>
+    route.fulfill({ contentType: 'text/javascript', body: 'export const shareEndpoint = "";' }));
   await page.clock.setFixedTime(new Date('2026-12-10T12:00:00Z'));
   await page.goto('./?kategorie=skill');
   const search = page.getByPlaceholder('Skillname');
@@ -83,6 +85,24 @@ test('a different skill with equal values does not win and the result page retai
   await expect(page.locator('body')).not.toContainText('Legels Segen');
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
   await expect(page.locator('#win-summary')).toContainText('Legels Segen');
+});
+
+test('Discord and X share the same Skill result on the configured service', async ({ page }) => {
+  await page.route('**/src/result-config.js', route =>
+    route.fulfill({ contentType: 'text/javascript', body: 'export const shareEndpoint = "https://result.example.test/";' }));
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async value => { window.copiedShare = value; } },
+  }));
+  await page.goto('./?kategorie=skill');
+  const search = page.getByPlaceholder('Skillname');
+  await search.fill('Einfallsreichtum');
+  await search.press('Enter');
+  await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
+  const link = await page.evaluate(() => window.copiedShare);
+  expect(link).toBe('https://result.example.test/?p=1&kategorie=skill&r=v1.2026-12-15.f&card=4');
+  const share = new URL(await page.locator('#share-twitter').getAttribute('href'));
+  expect(share.searchParams.get('text')).toContain('GuessFiesta · Skill');
+  expect(share.searchParams.get('url')).toBe(link);
 });
 
 test('unavailable skill data does not silently start a monster round', async ({ page }) => {
