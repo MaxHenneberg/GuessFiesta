@@ -1,0 +1,739 @@
+Name,Klasse,Typ,Level,Fundort,Bildlink
+Schleim,Gewöhnliches Monster,Beschworenes Monster,1,Wald der Gezeiten | Roumen,https://static.wikia.nocookie.net/monsterag/images/c/cc/Schleim.png/revision/latest?cb=20160307171822&path-prefix=de
+Pilz,Gewöhnliches Monster,Elementar Monster,2,Wald der Gezeiten | Sandbucht,https://static.wikia.nocookie.net/monsterag/images/0/00/Pilz_%28Monster%29.png/revision/latest?cb=20160306184016&path-prefix=de
+Heldenschleim,Elite-Monster,Beschworenes Monster,2,Wald der Gezeiten,https://static.wikia.nocookie.net/monsterag/images/3/38/Monster_Heldenschleim.jpg/revision/latest?cb=20160307181743&path-prefix=de
+Schneller Schleim,Gewöhnliches Monster,Beschworenes Monster,3,Sandbucht,https://static.wikia.nocookie.net/monsterag/images/6/63/Schneller_Schleim.png/revision/latest?cb=20160308104459&path-prefix=de
+Imp,Gewöhnliches Monster,Geist,4,Wald der Gezeiten | Sandbucht,https://static.wikia.nocookie.net/monsterag/images/b/b3/Imp.png/revision/latest?cb=20161127110518&path-prefix=de
+Pilzkämpfer,Elite-Monster,Elementar Monster,4,Wald der Gezeiten,https://static.wikia.nocookie.net/monsterag/images/f/f2/Pilzk%C3%A4mpfer.png/revision/latest?cb=20160306202204&path-prefix=de
+Gelangweilter Imp,Gewöhnliches Monster,Geist,5,Wald der Gezeiten,https://static.wikia.nocookie.net/monsterag/images/3/36/Gelangweilter_Imp.png/revision/latest?cb=20170127170603&path-prefix=de
+Feuerpilz,Gewöhnliches Monster,Elementar Monster,5,Wald der Gezeiten | Sandbucht,https://static.wikia.nocookie.net/monsterag/images/6/66/Feuerpilz.png/revision/latest?cb=20160306202959&path-prefix=de
+Krabbe,Gewöhnliches Monster,Bestie,6,Wald der Gezeiten | Sandbucht,https://static.wikia.nocookie.net/monsterag/images/0/0b/Krabbe.png/revision/latest?cb=20170122111312&path-prefix=de
+Langsamer Schleim,Gewöhnliches Monster,Beschworenes Monster,6,Wald der Gezeiten | Sandbucht,https://static.wikia.nocookie.net/monsterag/images/d/d3/Langsamer_Schleim.png/revision/latest?cb=20160307181502&path-prefix=de
+Gangimp,Gewöhnliches Monster,Geist,7,Wald der Gezeiten,https://static.wikia.nocookie.net/monsterag/images/0/05/Gangimp.png/revision/latest?cb=20170127165942&path-prefix=de
+Nervöses Bienchen,Gewöhnliches Monster,Elementar Monster,7,Wald der Gezeiten | Sandbucht,https://static.wikia.nocookie.net/monsterag/images/4/4a/Nervoeses_Bienchen.png/revision/latest?cb=20120301195543&path-prefix=de
+Skelettrekrut,Gewöhnliches Monster,Untot,7,Echohöhle,https://static.wikia.nocookie.net/monsterag/images/9/94/Skelettrekrut.png/revision/latest?cb=20180406002739&path-prefix=de
+Blaue Krabbe,Gewöhnliches Monster,Bestie,8,Wald der Gezeiten | Sandbucht,https://static.wikia.nocookie.net/monsterag/images/c/c7/Blaue_Krabbe.png/revision/latest?cb=20170122111613&path-prefix=de
+Königskrabbe,Elite-Monster,Bestie,8,,
+Kleiner Hob,Gewöhnliches Monster,Mensch,9,Sandbucht,https://static.wikia.nocookie.net/monsterag/images/4/4b/Kleiner_Hob.png/revision/latest?cb=20180110205005&path-prefix=de
+Bienchen,Gewöhnliches Monster,Elementar Monster,10,Sandbucht,https://static.wikia.nocookie.net/monsterag/images/9/94/Bienchen_%28Monster%29.png/revision/latest?cb=20120301195113&path-prefix=de
+Hungriger Wolf,Gewöhnliches Monster,Bestie,10,Sandbucht | Nebelwald,https://static.wikia.nocookie.net/monsterag/images/4/44/Hungriger_Wolf.png/revision/latest?cb=20170724112006&path-prefix=de
+Kleiner Grünling,Gewöhnliches Monster,Geist,11,Sandbucht | Nebelwald,https://static.wikia.nocookie.net/monsterag/images/b/b0/Kleiner_Gr%C3%BCnling.png/revision/latest?cb=20130102214732&path-prefix=de
+Phino,Gewöhnliches Monster,Elementar Monster,11,"Wald der Gezeiten, | Nebelwald",https://static.wikia.nocookie.net/monsterag/images/f/fd/Phino.png/revision/latest?cb=20120301194556&path-prefix=de
+Wütender Wolf,Elite-Monster,Bestie,11,Sandbucht,https://static.wikia.nocookie.net/monsterag/images/a/af/W%C3%BCtender_Wolf.png/revision/latest?cb=20120202130531&path-prefix=de
+Phina,Gewöhnliches Monster,Elementar Monster,12,Nebelwald,https://static.wikia.nocookie.net/monsterag/images/7/79/Phina.png/revision/latest?cb=20120202130757&path-prefix=de
+Verleumderische Phina,Gewöhnliches Monster,Elementar Monster,12,Echohöhle,https://static.wikia.nocookie.net/monsterag/images/9/9f/Verleumderische_Phina.png/revision/latest?cb=20230715180314&path-prefix=de
+Rattenmensch,Gewöhnliches Monster,Beschworenes Monster,13,Nebelwald,https://static.wikia.nocookie.net/monsterag/images/b/be/Rattenmensch.png/revision/latest?cb=20120120123507&path-prefix=de
+Riesenphina,Elite-Monster,Elementar Monster,13,Echohöhle G6/G3,https://static.wikia.nocookie.net/monsterag/images/2/27/Riesenphina.png/revision/latest?cb=20180406002916&path-prefix=de
+Eber,Gewöhnliches Monster,Bestie,14,Nebelwald,https://static.wikia.nocookie.net/monsterag/images/0/0b/Eber.png/revision/latest?cb=20120202132146&path-prefix=de
+Gelangweilter Eber,Gewöhnliches Monster,Bestie,15,Nebelwald,https://static.wikia.nocookie.net/monsterag/images/5/5b/Gelangweilter_Eber.png/revision/latest?cb=20120209123402&path-prefix=de
+Schildie,Gewöhnliches Monster,Bestie,15,Nebelwald | Bucht der Gier,https://static.wikia.nocookie.net/monsterag/images/6/6d/Schildie.png/revision/latest?cb=20120207095047&path-prefix=de
+Rattenkämpfer,Elite-Monster,Beschworenes Monster,15,Nebelwald,https://static.wikia.nocookie.net/monsterag/images/b/bb/Rattenkaempfer.png/revision/latest?cb=20120207095328&path-prefix=de
+Mutantenwolf,Heldenmonster,Bestie,15,Nebelwald,https://static.wikia.nocookie.net/monsterag/images/d/db/Mutantenwolf.png/revision/latest?cb=20120207095629&path-prefix=de
+Pirat (Sandbucht),Gewöhnliches Monster,Mensch,16,Sandbucht | Bucht der Gier,https://static.wikia.nocookie.net/monsterag/images/d/d7/Mara-Pirat.png/revision/latest?cb=20180725223129&path-prefix=de
+Mara Matrose,Gewöhnliches Monster,Mensch,17,Sandbucht | Bucht der Gier,https://static.wikia.nocookie.net/monsterag/images/9/99/Mara-Matrose.png/revision/latest?cb=20180725223126&path-prefix=de
+Mini-Pinky,Gewöhnliches Monster,Geist,17,Nebelwald | Bucht der Gier,https://static.wikia.nocookie.net/monsterag/images/e/e8/Mini_Pinky.png/revision/latest?cb=20170309083243&path-prefix=de
+Starker Eber,Gewöhnliches Monster,Bestie,17,Nebelwald,https://static.wikia.nocookie.net/monsterag/images/4/4c/Starker_Eber.png/revision/latest?cb=20120210075716&path-prefix=de
+Schildieritter,Elite-Monster,Bestie,17,"Nebelwald (C2), | Bucht der Gier (E3/4, F7)",https://static.wikia.nocookie.net/monsterag/images/4/48/Schildieritter.png/revision/latest?cb=20120210075936&path-prefix=de
+Königsschildie,Heldenmonster,Bestie,17,,
+Mara Elite,Gewöhnliches Monster,Mensch,18,Sandbucht | Bucht der Gier,https://static.wikia.nocookie.net/monsterag/images/6/6b/Mara-Elite.png/revision/latest?cb=20180725223123&path-prefix=de
+Schnelle Schildie,Gewöhnliches Monster,Bestie,18,Sandbucht | Nebelwald | Bucht der Gier,https://static.wikia.nocookie.net/monsterag/images/6/62/Schnelle_Schildie.png/revision/latest?cb=20120209120837&path-prefix=de
+Joker-Kebing,Gewöhnliches Monster,Elementar Monster,19,Wald der Gezeiten | Nebelwald | Bucht der Gier | Pulsarenkammer I,https://static.wikia.nocookie.net/monsterag/images/6/68/Joker_Kebing.png/revision/latest?cb=20120209112406&path-prefix=de
+Smarter Phino,Gewöhnliches Monster,Elementar Monster,19,Bucht der Gier | Nebelwald | Wald der Gezeiten,https://static.wikia.nocookie.net/monsterag/images/3/33/Smarter_Phino.png/revision/latest?cb=20120209113806&path-prefix=de
+Mara,Anführermonster,Mensch,19,Bucht der Gier | (D5 - F2 - F4/5 - F7),https://static.wikia.nocookie.net/monsterag/images/2/23/Mara.png/revision/latest?cb=20170124220935&path-prefix=de
+Kebing,Gewöhnliches Monster,Elementar Monster,20,Nebelwald | Bucht der Gier | Pulsarenkammer I | Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/e/e4/Kebing.png/revision/latest?cb=20170201133131&path-prefix=de
+Kleiner Echsenmann,Gewöhnliches Monster,Beschworenes Monster,20,Nebelwald | Bucht der Gier,https://static.wikia.nocookie.net/monsterag/images/d/d2/Kleiner_Echsenmann.png/revision/latest?cb=20120210074207&path-prefix=de
+Grabräuber,Gewöhnliches Monster,Mensch,21,Brennender Hügel | Bucht der Gier | Nebelwald | Pulsarenkammer I,https://static.wikia.nocookie.net/monsterag/images/f/f5/Grabraeuber.png/revision/latest?cb=20170201134050&path-prefix=de
+Prockzone,Gewöhnliches Monster,Geist,21,Bucht der Gier | Nebelwald | Wald der Gezeiten,https://static.wikia.nocookie.net/monsterag/images/a/a9/Prockzone.png/revision/latest?cb=20170127220917&path-prefix=de
+Höhlenkebing,Elite-Monster,Elementar Monster,21,,
+Handgreifliches Magiebuch,Gewöhnliches Monster,Elementar Monster,22,Pulsarenkammer I,https://static.wikia.nocookie.net/monsterag/images/a/a2/Handgreifliches_Magiebuch.png/revision/latest?cb=20120301203654&path-prefix=de
+Babyfledermaus,Gewöhnliches Monster,Bestie,22,Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/e/eb/Babyfledermaus.png/revision/latest?cb=20120211142540&path-prefix=de
+Magiebuch,Gewöhnliches Monster,Elementar Monster,22,Pulsarenkammer I,https://static.wikia.nocookie.net/monsterag/images/b/b8/Magiebuch.png/revision/latest?cb=20120301203654&path-prefix=de
+Juwelengrabräuber,Elite-Monster,Mensch,22,Pulsarenkammer I,https://static.wikia.nocookie.net/monsterag/images/3/39/Juwelengrabr%C3%A4uber.png/revision/latest?cb=20120301203655&path-prefix=de
+Rasender Kebing,Elite-Monster,Elementar Monster,22,Brennender Hügel | Bucht der Gier | Pulsarenkammer I,https://static.wikia.nocookie.net/monsterag/images/3/34/Rasender_Kebing.png/revision/latest?cb=20120210080902&path-prefix=de
+Bogenschütze des Marloneclans,Gewöhnliches Monster,Mensch,23,Sandige Hügel | Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/3/37/Marlone-Bogensch%C3%BCtze_%28Monster%29.png/revision/latest?cb=20120211145250&path-prefix=de
+Skelett,Gewöhnliches Monster,Untot,23,,
+Goldener Schleim,Gewöhnliches Monster,Elementar Monster,24,Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/8/82/Goldener_Schleim.png/revision/latest?cb=20160308104344&path-prefix=de
+Megaton des Marloneclans,Gewöhnliches Monster,Mensch,24,Sandige Hügel | Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/6/69/Marlone-Megaton_%28Monster%29.png/revision/latest?cb=20120213120151&path-prefix=de
+Silberschleim,Gewöhnliches Monster,Elementar Monster,24,Pulsarenkammer I,https://static.wikia.nocookie.net/monsterag/images/0/06/Silberschleim.png/revision/latest?cb=20170122161747&path-prefix=de
+Glühender Wolf,Gewöhnliches Monster,Bestie,25,Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/e/e7/Gluehender_Wolf.png/revision/latest?cb=20120211143704&path-prefix=de
+Kämpfer des Marloneclans,Gewöhnliches Monster,Mensch,25,Sandige Hügel | Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/9/97/Marlone-K%C3%A4mpfer_%28Monster%29.png/revision/latest?cb=20120212130635&path-prefix=de
+Skelettbogenschütze,Gewöhnliches Monster,Untot,25,Pulsarenkammer I | Pulsarenkammer II,https://static.wikia.nocookie.net/monsterag/images/f/fc/Skelettbogenschuetze.png/revision/latest?cb=20120301204742&path-prefix=de
+Traumkebing,Heldenmonster,Elementar Monster,25,Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/f/f2/Kebings_Traum.png/revision/latest?cb=20120213121341&path-prefix=de
+Kapitän des Marloneclans,Gewöhnliches Monster,Mensch,26,Sandige Hügel | Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/8/83/Marlone_Kapitaen.png/revision/latest?cb=20170127145141&path-prefix=de
+Soldat des Marloneclans,Gewöhnliches Monster,Mensch,26,Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/e/e6/Marlone_Soldat.png/revision/latest?cb=20120213120741&path-prefix=de
+Skelettsoldat,Gewöhnliches Monster,Untot,26,Pulsarenkammer I | Pulsarenkammer II,https://static.wikia.nocookie.net/monsterag/images/e/e6/Skelettsoldat.png/revision/latest?cb=20120301204743&path-prefix=de
+Marlone,Anführermonster,Mensch,26,Brennender Hügel,https://static.wikia.nocookie.net/monsterag/images/1/15/Marlone.png/revision/latest?cb=20120211144520&path-prefix=de
+Skelettkrieger,Gewöhnliches Monster,Untot,27,Pulsarenkammer I | Pulsarenkammer II,https://static.wikia.nocookie.net/monsterag/images/5/51/Skelettkrieger.png/revision/latest?cb=20130202121026&path-prefix=de
+Fledermaus,Gewöhnliches Monster,Bestie,28,Pulsarenkammer II | Sandige Hügel | Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/3/34/Fledermaus.png/revision/latest?cb=20170127145530&path-prefix=de
+Eisvivi,Gewöhnliches Monster,Beschworenes Monster,29,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/2/2b/Eisvivi_%28Monster%29.png/revision/latest?cb=20170127221449&path-prefix=de
+Krieger der Geheimgesellschaft,Gewöhnliches Monster,Mensch,29,Mondscheingrab | Sandige Hügel,https://static.wikia.nocookie.net/monsterag/images/f/f6/Krieger_der_Geheimgesellschaft.png/revision/latest?cb=20171031091132&path-prefix=de
+Ruheloser Baum,Gewöhnliches Monster,Geist,29,Sandige Hügel,https://static.wikia.nocookie.net/monsterag/images/6/65/Ruheloser_Baum.png/revision/latest?cb=20120215115539&path-prefix=de
+Erzmagiebuch,Gewöhnliches Monster,Elementar Monster,30,Pulsarenkammer II,https://static.wikia.nocookie.net/monsterag/images/1/13/Erzmagierbuch.png/revision/latest?cb=20120301205201&path-prefix=de
+Höhlenerzmagiebuch,Gewöhnliches Monster,Elementar Monster,30,Echohöhle | Windige Höhle,https://static.wikia.nocookie.net/monsterag/images/4/4c/H%C3%B6hlen-Erzmagiebuch.png/revision/latest?cb=20180406003157&path-prefix=de
+Fledermausschweinchen,Elite-Monster,Bestie,30,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/d/d5/Fledermausschweinchen.png/revision/latest?cb=20120301091226&path-prefix=de
+Magier der Geheimgesellschaft,Gewöhnliches Monster,Mensch,31,Sandige Hügel,https://static.wikia.nocookie.net/monsterag/images/5/55/Magier_der_Geheimgesellschaft.png/revision/latest?cb=20170122163140&path-prefix=de
+Spinne,Gewöhnliches Monster,Bestie,31,Mondscheingrab | Pulsarenkammer II | Sandige Hügel,https://static.wikia.nocookie.net/monsterag/images/5/5e/Spinne.png/revision/latest?cb=20120215120058&path-prefix=de
+Fliegender Stab,Gewöhnliches Monster,Elementar Monster,32,Pulsarenkammer II | Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/7/73/Fliegender_Stab.png/revision/latest?cb=20120216095919&path-prefix=de
+Wilder Imp,Gewöhnliches Monster,Geist,32,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/7/7b/Wilder_Imp.png/revision/latest?cb=20170309084020&path-prefix=de
+Magiestab,Gewöhnliches Monster,Elementar Monster,33,Pulsarenkammer II | Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/f/fb/Magiestab.png/revision/latest?cb=20120301090002&path-prefix=de
+Wilder Ödlandarchon,Gewöhnliches Monster,Bestie,33,Sandige Hügel,https://static.wikia.nocookie.net/monsterag/images/f/f4/Wilder_Oedlandarchon.png/revision/latest?cb=20120215120324&path-prefix=de
+Zombie,Gewöhnliches Monster,Untot,33,Mondscheingrab | Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/c/c3/Zombie.png/revision/latest?cb=20120301090815&path-prefix=de
+Jäger der Geheimgesellschaft,Gewöhnliches Monster,Mensch,34,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/6/66/J%C3%A4ger_der_Geheimgesellschaft.png/revision/latest?cb=20171031101546&path-prefix=de
+Grabfuchs,Gewöhnliches Monster,Beschworenes Monster,34,Mondscheingrab | Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/a/a6/Grabfuchs.png/revision/latest?cb=20120301085112&path-prefix=de
+Königsstab,Gewöhnliches Monster,Elementar Monster,34,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/b/b4/Koenigsstab.png/revision/latest?cb=20120301085734&path-prefix=de
+Wilder Ödlandwolf,Gewöhnliches Monster,Bestie,34,Sandige Hügel,https://static.wikia.nocookie.net/monsterag/images/d/de/Wilder_Oedlandwolf.png/revision/latest?cb=20120215122115&path-prefix=de
+Lampenvivi,Elite-Monster,Beschworenes Monster,34,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/a/ab/Lampenvivi.png/revision/latest?cb=20120301105921&path-prefix=de
+Zombiemeister,Elite-Monster,Untot,34,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/2/29/Zombie_Meister.png/revision/latest?cb=20120301110237&path-prefix=de
+Skelettritter,Anführermonster,Untot,34,Pulsarenkammer II,https://static.wikia.nocookie.net/monsterag/images/5/5e/Skelettritter.png/revision/latest?cb=20180406002807&path-prefix=de
+Gelangweilter Fuchs,Gewöhnliches Monster,Beschworenes Monster,35,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/5/55/Gelangweilter_Fuchs.png/revision/latest?cb=20120301084743&path-prefix=de
+Grabwolf,Gewöhnliches Monster,Bestie,35,Mondscheingrab | Düsterer Durchgang I | Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/e/ee/Grabwolf.png/revision/latest?cb=20120301085450&path-prefix=de
+Stellvertretender Anführer,Elite-Monster,Mensch,35,Düsterer Durchgang I,https://static.wikia.nocookie.net/monsterag/images/0/01/Stellvertretender_Anf%C3%BChrer.png/revision/latest?cb=20171031094442&path-prefix=de
+Zombieritter,Elite-Monster,Untot,35,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/9/99/Zombieritter.png/revision/latest?cb=20120301192247&path-prefix=de
+Mutantenzombie,Heldenmonster,Untot,35,,
+Baby-Werbär,Gewöhnliches Monster,Bestie,36,Düsterer Durchgang I | Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/4/4c/Baby_Wer-Baer.png/revision/latest?cb=20120302143355&path-prefix=de
+Anführer der Geheimgesellschaft,Anführermonster,Mensch,36,Düsterer Durchgang I,https://static.wikia.nocookie.net/monsterag/images/4/47/Anf%C3%BChrer_der_Geheimgesellschaft.png/revision/latest?cb=20171031095257&path-prefix=de
+Feuervivi,Gewöhnliches Monster,Beschworenes Monster,37,Mondscheingrab | Düsterer Durchgang I | Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/e/ec/Feuervivi.png/revision/latest?cb=20120213124420&path-prefix=de
+Fuchs,Gewöhnliches Monster,Beschworenes Monster,37,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/3/3d/Fuchs.png/revision/latest?cb=20120216102228&path-prefix=de
+Geist,Gewöhnliches Monster,Untot,37,Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/9/9e/Geist_%28Monster%29.png/revision/latest?cb=20120127113500&path-prefix=de
+Geisterschleim,Elite-Monster,Beschworenes Monster,37,Mondscheingrab,https://static.wikia.nocookie.net/monsterag/images/7/7f/Geisterschleim.png/revision/latest?cb=20170912233359&path-prefix=de
+Hob,Gewöhnliches Monster,Mensch,38,Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/e/e8/Hob.png/revision/latest?cb=20120302143355&path-prefix=de
+Knochenimp,Gewöhnliches Monster,Geist,39,Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/5/5a/Knochenimp.png/revision/latest?cb=20180110205414&path-prefix=de
+Robo,Anführermonster,Beschworenes Monster,39,Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/f/ff/Robo.png/revision/latest?cb=20180406003026&path-prefix=de
+Erdspinne,Gewöhnliches Monster,Bestie,40,,
+Hobkämpfer,Elite-Monster,Mensch,40,Grab im Rebstock | (I8 - G8 - C4 - C1),https://static.wikia.nocookie.net/monsterag/images/1/13/Hobkaempfer.jpeg/revision/latest?cb=20170309063710&path-prefix=de
+Goblin,Gewöhnliches Monster,Beschworenes Monster,41,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/7/7e/Goblin_%28Monster%29.png/revision/latest?cb=20171101202951&path-prefix=de
+Höhlenprock,Gewöhnliches Monster,Geist,42,Windige Höhle,https://static.wikia.nocookie.net/monsterag/images/4/48/Hoehlenprock.png/revision/latest?cb=20120302144914&path-prefix=de
+Prock,Gewöhnliches Monster,Geist,42,Goblinlager | Grab im Rebstock,https://static.wikia.nocookie.net/monsterag/images/9/99/Prock.png/revision/latest?cb=20120302144914&path-prefix=de
+Goblinschwertkämpfer,Gewöhnliches Monster,Beschworenes Monster,43,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/3/3e/Goblinschwertkaempfer.png/revision/latest?cb=20120302144914&path-prefix=de
+Werbär,Gewöhnliches Monster,Bestie,44,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/b/b5/Wer-Baer.png/revision/latest?cb=20120302145443&path-prefix=de
+Goblinmagier,Gewöhnliches Monster,Beschworenes Monster,45,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/8/81/Goblinmagier.png/revision/latest?cb=20120302145444&path-prefix=de
+Werbär-König,Heldenmonster,Bestie,45,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/9/9c/Werbaerkoenig.png/revision/latest?cb=20170801202910&path-prefix=de
+Sandpilz,Gewöhnliches Monster,Elementar Monster,46,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/2/2f/Sandpilz.png/revision/latest?cb=20171031220222&path-prefix=de
+Werbär-Kämpfer,Elite-Monster,Bestie,46,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/7/7f/Werb%C3%A4r-K%C3%A4mpfer.png/revision/latest?cb=20120302145445&path-prefix=de
+Goblinkapitän,Gewöhnliches Monster,Beschworenes Monster,47,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/4/43/Goblinkapitaen.png/revision/latest?cb=20120302145847&path-prefix=de
+Sandratte,Gewöhnliches Monster,Bestie,48,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/f/f9/Sandratte.png/revision/latest?cb=20120302145847&path-prefix=de
+Goblinkönig,Anführermonster,Beschworenes Monster,48,Goblinlager I0/1,https://static.wikia.nocookie.net/monsterag/images/5/5f/Goblinkoenig.png/revision/latest?cb=20120302145848&path-prefix=de
+Kleine Maulpflanze,Gewöhnliches Monster,Geist,49,Goblinlager,https://static.wikia.nocookie.net/monsterag/images/7/7b/Kleine_Maulpflanze.png/revision/latest?cb=20120302145848&path-prefix=de
+Harkan,Gewöhnliches Monster,Beschworenes Monster,50,Eingestürztes Gefängnis | Schafottplatz,https://static.wikia.nocookie.net/monsterag/images/6/61/Harkan.png/revision/latest?cb=20120302145848&path-prefix=de
+Geschwächter Oger,Gewöhnliches Monster,Geist,51,"Goblinlager, | Eingestürztes Gefängnis, | Schafottplatz",https://static.wikia.nocookie.net/monsterag/images/d/d3/Geschwaechter_Oger.png/revision/latest?cb=20120302170307&path-prefix=de
+Jüngerer Collkönig,Elite-Monster,Bestie,51,"Schafottplatz, | Eingestürztes Gefängnis",https://static.wikia.nocookie.net/monsterag/images/3/3b/Juengerer_Collkoenig.png/revision/latest?cb=20120305084959&path-prefix=de
+Oger,Elite-Monster,Geist,51,"Goblinlager, | Eingestürztes Gefängnis, | Schafottplatz",https://static.wikia.nocookie.net/monsterag/images/3/3d/Oger.png/revision/latest?cb=20120302183925&path-prefix=de
+König Coll,Gewöhnliches Monster,Bestie,52,Schafottplatz | Eingestürztes Gefängnis,https://static.wikia.nocookie.net/monsterag/images/e/ed/Koenig_Coll.png/revision/latest?cb=20120305080456&path-prefix=de
+Älterer Collkönig,Elite-Monster,Bestie,52,"Schafottplatz, | Eingestürztes Gefängnis",https://static.wikia.nocookie.net/monsterag/images/d/d1/Aelterer_Collkoenig.png/revision/latest?cb=20120305084611&path-prefix=de
+Ältester Collkönig,Elite-Monster,Bestie,53,"Schafottplatz, | Eingestürztes Gefängnis",https://static.wikia.nocookie.net/monsterag/images/9/93/Aeltester_Collkoenig.png/revision/latest?cb=20120305084828&path-prefix=de
+Lichtvivi,Gewöhnliches Monster,Beschworenes Monster,53,"Eingestürztes Gefängnis, | Schafottplatz",https://static.wikia.nocookie.net/monsterag/images/6/66/Lichtvivi.png/revision/latest?cb=20120305080911&path-prefix=de
+Vampirfledermaus,Gewöhnliches Monster,Bestie,54,"Schafottplatz, | Eingestürztes Gefängnis",https://static.wikia.nocookie.net/monsterag/images/0/01/Vampirfledermaus.png/revision/latest?cb=20120305081819&path-prefix=de
+Gefangener,Gewöhnliches Monster,Mensch,55,Eingestürztes Gefängnis | Schafottplatz,https://static.wikia.nocookie.net/monsterag/images/a/a1/Gefangener.png/revision/latest?cb=20120305073151&path-prefix=de
+Mutierte Vampirfledermaus,Heldenmonster,Bestie,55,"Eingestürztes Gefängnis, | Schafottplatz",https://static.wikia.nocookie.net/monsterag/images/f/f2/Mutierte_Vampirfledermaus.png/revision/latest?cb=20120305085356&path-prefix=de
+Folterer,Gewöhnliches Monster,Mensch,56,Eingestürztes Gefängnis | Schafottplatz,https://static.wikia.nocookie.net/monsterag/images/b/b2/Folterer.png/revision/latest?cb=20120302185426&path-prefix=de
+Tote Baumseele,Gewöhnliches Monster,Geist,56,Schafottplatz | Eingestürztes Gefängnis,https://static.wikia.nocookie.net/monsterag/images/7/78/Tote_Baumseele.png/revision/latest?cb=20120305081411&path-prefix=de
+Oberfolterer,Gewöhnliches Monster,Mensch,57 | 58 | 59,Eingestürztes Gefängnis | Schafottplatz,https://static.wikia.nocookie.net/monsterag/images/5/5e/Oberfolterer.png/revision/latest?cb=20120305081114&path-prefix=de
+Desharkan,Gewöhnliches Monster,Beschworenes Monster,58,"Schafottplatz, | Düsterer Durchgang II, | Eingestürztes Gefängnis",https://static.wikia.nocookie.net/monsterag/images/0/0b/Desharkan.png/revision/latest?cb=20120302185129&path-prefix=de
+Karasiansoldat,Gewöhnliches Monster,Mensch,58,"Eingestürztes Gefängnis, | Schafottplatz, | Düsterer Durchgang II, | Verborgenes Gefängnis 1. Etage",https://static.wikia.nocookie.net/monsterag/images/e/ea/Karasiansoldat.png/revision/latest?cb=20120305073538&path-prefix=de
+Karasiantempler,Gewöhnliches Monster,Mensch,59,Eingestürztes Gefängnis | Schafottplatz | Düsterer Durchgang II | Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/4/4a/Karasian-Templer.png/revision/latest?cb=20120305075933&path-prefix=de
+Karasian Erztempler,Elite-Monster,Mensch,59,Schafottplatz | Eingestürztes Gefängnis,https://static.wikia.nocookie.net/monsterag/images/8/8c/Karasian-Erztempler.png/revision/latest?cb=20120305085204&path-prefix=de
+Junger Archon,Gewöhnliches Monster,Bestie,60,"Uruga, | Düsterer Durchgang 2",https://static.wikia.nocookie.net/monsterag/images/5/5e/Junger_Archon.png/revision/latest?cb=20120209103028&path-prefix=de
+Königsspinne,Gewöhnliches Monster,Bestie,60,Verborgenes Gefängnis 1. Etage,
+Pixy,Gewöhnliches Monster,Geist,60,Uruga | Düsterer Durchgang 2 | Alte Elfenwälder,https://static.wikia.nocookie.net/monsterag/images/2/27/Pixy.png/revision/latest?cb=20120209110935&path-prefix=de
+Ork,Gewöhnliches Monster,Beschworenes Monster,61 | 62 | 63,Uruga,https://static.wikia.nocookie.net/monsterag/images/0/0a/Ork.png/revision/latest?cb=20120209105121&path-prefix=de
+Pinky,Gewöhnliches Monster,Geist,61,Düsterer Durchgang II | Uruga,https://static.wikia.nocookie.net/monsterag/images/1/17/Pinky.png/revision/latest?cb=20170117035758&path-prefix=de
+Höhlenpinky,Gewöhnliches Monster,Geist,61,Goldene Höhle,https://static.wikia.nocookie.net/monsterag/images/2/21/H%C3%B6hlenpinky.png/revision/latest?cb=20170223163051&path-prefix=de
+Kleiner Juwelenwächter,Gewöhnliches Monster,Elementar Monster,61,Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/d/d7/Kleiner_Juwelenw%C3%A4chter.png/revision/latest?cb=20130206211034&path-prefix=de
+Rattenritter,Gewöhnliches Monster,Beschworenes Monster,61,Verborgenes Gefängnis 1. Etage I7,https://static.wikia.nocookie.net/monsterag/images/d/d3/Rattenritter.png/revision/latest?cb=20130206221933&path-prefix=de
+Kleines verfluchtes Schwert,Gewöhnliches Monster,Elementar Monster,62,Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/1/13/Kleines_verfluchtes_Schwert.png/revision/latest?cb=20130207080302&path-prefix=de
+Königspilz,Gewöhnliches Monster,Elementar Monster,62,Uruga,https://static.wikia.nocookie.net/monsterag/images/2/26/Koenigspilz.png/revision/latest?cb=20160306210258&path-prefix=de
+Orkjäger,Gewöhnliches Monster,Beschworenes Monster,63,,
+Großer Grünling,Elite-Monster,Geist,63,Alte Elfenwälder,https://static.wikia.nocookie.net/monsterag/images/9/94/Gro%C3%9Fer_Gr%C3%BCnling.png/revision/latest?cb=20170911165134&path-prefix=de
+Spinnenkönigin,Elite-Monster,Bestie,63,"Verborgenes Gefängnis 1. Etage, | Alte Elfenwälder",https://static.wikia.nocookie.net/monsterag/images/7/76/Spinnenkoenigin.png/revision/latest?cb=20170201132501&path-prefix=de
+Inkubus,Gewöhnliches Monster,Geist,64,Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/0/0d/Inkubus.png/revision/latest?cb=20130207234829&path-prefix=de
+Maulpflanze,Gewöhnliches Monster,Geist,64,,
+Nox,Gewöhnliches Monster,Mensch,64,Verborgenes Gefängnis 1. Etage | Uruga,https://static.wikia.nocookie.net/monsterag/images/2/2e/Nox.png/revision/latest?cb=20171208211708&path-prefix=de
+Hellgoldene Fledermaus,Elite-Monster,Bestie,64,Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/f/fb/Hellgoldene_Fledermaus.png/revision/latest?cb=20130207222837&path-prefix=de
+Noxkapitän,Elite-Monster,Mensch,64,Uruga | Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/c/c4/Noxkapitaen.png/revision/latest?cb=20120209111407&path-prefix=de
+Archon,Gewöhnliches Monster,Bestie,65,"Alte Elfenwälder, | Verborgenes Gefängnis 1. Etage",https://static.wikia.nocookie.net/monsterag/images/b/b7/Archon.png/revision/latest?cb=20120305090314&path-prefix=de
+Grünling,Gewöhnliches Monster,Geist,65,Alte Elfenwälder,https://static.wikia.nocookie.net/monsterag/images/4/49/Gr%C3%BCnling.png/revision/latest?cb=20170911194018&path-prefix=de
+Rattenmensch-Elitekämpfer,Elite-Monster,Beschworenes Monster,65,Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/e/e3/Rattenmensch-Elitek%C3%A4mpfer.png/revision/latest?cb=20130208001704&path-prefix=de
+Riesiger Grünling,Heldenmonster,Geist,65,Alte Elfenwälder,https://static.wikia.nocookie.net/monsterag/images/2/21/Riesiger_Gruenling.png/revision/latest?cb=20120308212819&path-prefix=de
+Findling,Gewöhnliches Monster,Geist,66,"Alte Elfenwälder, | Verborgenes Gefängnis 1. Etage, | Verborgenes Gefängnis 2. Etage, | Schlummerwald",https://static.wikia.nocookie.net/monsterag/images/6/6f/Findling.png/revision/latest?cb=20120308091826&path-prefix=de
+Naiadseele,Gewöhnliches Monster,Untot,66,"Alte Elfenwälder, | Verborgenes Gefängnis 1. Etage",https://static.wikia.nocookie.net/monsterag/images/f/f1/Naiadseele.png/revision/latest?cb=20170201130900&path-prefix=de
+Kreuztrumpf,Gewöhnliches Monster,Elementar Monster,67,,
+Echsenmann (Monster),Gewöhnliches Monster,Beschworenes Monster,68,Alte Elfenwälder I2,https://static.wikia.nocookie.net/monsterag/images/7/7b/Echsenmann.png/revision/latest?cb=20120308091243&path-prefix=de
+Funkenhund,Gewöhnliches Monster,Bestie,68,Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/6/61/Funkenhund.png/revision/latest?cb=20130209004456&path-prefix=de
+Juwelenwächter,Gewöhnliches Monster,Elementar Monster,68,Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/f/fb/Juwelenw%C3%A4chter.png/revision/latest?cb=20130209010428&path-prefix=de
+Riesiger Elfenbaum,Elite-Monster,Geist,68,"Alte Elfenwälder, | Schlummerwald",https://static.wikia.nocookie.net/monsterag/images/f/f7/Riesiger_Elfenbaum.png/revision/latest?cb=20120308212201&path-prefix=de
+Beseelter Elfenritter,Gewöhnliches Monster,Untot,69,"Alte Elfenwälder, | Verborgenes Gefängnis 1. Etage",https://static.wikia.nocookie.net/monsterag/images/9/92/Beseelter_Elfenritter.png/revision/latest?cb=20120305090455&path-prefix=de
+Elfenbaum,Gewöhnliches Monster,Geist,69,Alte Elfenwälder I2,https://static.wikia.nocookie.net/monsterag/images/7/70/Elfenbaum.png/revision/latest?cb=20120308091634&path-prefix=de
+Herztrumpf,Gewöhnliches Monster,Elementar Monster,69,Alte Elfenwälder,https://static.wikia.nocookie.net/monsterag/images/a/a2/Herztrumpf.png/revision/latest?cb=20130209010734&path-prefix=de
+Roter Findling,Gewöhnliches Monster,Geist,70,Verborgenes Gefängnis 1. Etage | Alte Elfenwälder,https://static.wikia.nocookie.net/monsterag/images/9/95/Roter_Findling.png/revision/latest?cb=20120308210810&path-prefix=de
+Blauer Kreuztrumpf,Gewöhnliches Monster,Elementar Monster,71,Alte Elfenwälder,https://static.wikia.nocookie.net/monsterag/images/6/63/Blaues_Kreuz_Trumpf.png/revision/latest?cb=20120305090822&path-prefix=de
+Navar,Gewöhnliches Monster,Mensch,71 | 72 | 73,Verborgenes ­Gefängnis | 1. & 2. Etage,https://static.wikia.nocookie.net/monsterag/images/0/01/Navar.png/revision/latest?cb=20130209175111&path-prefix=de
+Riesiger Funkenhund,Gewöhnliches Monster,Bestie,71,Verborgenes Gefängnis 2. Etage,https://static.wikia.nocookie.net/monsterag/images/c/ce/Riesiger_Funkenhund.png/revision/latest?cb=20130209194553&path-prefix=de
+Kronjuwelenwächter,Gewöhnliches Monster,Elementar Monster,72,Verborgenes Gefängnis 2. Etage,https://static.wikia.nocookie.net/monsterag/images/4/43/Kronjuwelenw%C3%A4chter.png/revision/latest?cb=20130425215417&path-prefix=de
+Riesenpixy,Gewöhnliches Monster,Geist,72,Alte Elfenwälder A4,https://static.wikia.nocookie.net/monsterag/images/0/0b/Riesenpixy.png/revision/latest?cb=20120308210626&path-prefix=de
+Flammensylphe,Elite-Monster,Geist,72,Schlummerwald F3,https://static.wikia.nocookie.net/monsterag/images/a/a1/Flammensylphe.png/revision/latest?cb=20120321084921&path-prefix=de
+Orkkapitän,Gewöhnliches Monster,Beschworenes Monster,73,Schlummerwald (I3/4) | Verborgenes Gefängnis 2. Etage,https://static.wikia.nocookie.net/monsterag/images/a/ae/Orkkapitaen.png/revision/latest?cb=20120321081202&path-prefix=de
+Piktrumpfwache,Gewöhnliches Monster,Elementar Monster,73 | 74 | 75,Schlummerwald | G4/H4,https://static.wikia.nocookie.net/monsterag/images/b/b9/Piktrumpfwache.png/revision/latest?cb=20120321081606&path-prefix=de
+Gieriger Echsenmann,Gewöhnliches Monster,Beschworenes Monster,74,Schlummerwald G4/5,https://static.wikia.nocookie.net/monsterag/images/f/fb/Gieriger_Echsenmann.png/revision/latest?cb=20120321075708&path-prefix=de
+Naiaddämon,Gewöhnliches Monster,Untot,74,"Schlummerwald D2, D3 | Verborgenes Gefängnis 2. Etage I7, J7",https://static.wikia.nocookie.net/monsterag/images/8/81/Naiaddaemon.png/revision/latest?cb=20120321080721&path-prefix=de
+Navarjäger,Gewöhnliches Monster,Mensch,74,Verborgenes Gefängnis 2. Etage,https://static.wikia.nocookie.net/monsterag/images/0/0b/Navarj%C3%A4ger.png/revision/latest?cb=20171031113619&path-prefix=de
+Legendärer Baum,Anführermonster,Geist,74,,
+Noxjäger,Gewöhnliches Monster,Mensch,74,Verborgenes Gefängnis 2. Etage,https://static.wikia.nocookie.net/monsterag/images/a/a8/Noxj%C3%A4ger.png/revision/latest?cb=20171031114827&path-prefix=de
+Sylphe,Gewöhnliches Monster,Geist,75,Schlummerwald F2,https://static.wikia.nocookie.net/monsterag/images/9/97/Sylphe.png/revision/latest?cb=20120321082049&path-prefix=de
+Blauer Archon,Elite-Monster,Bestie,75,Schlummerwald | Verborgenes Gefängnis 2. Etage,https://static.wikia.nocookie.net/monsterag/images/8/8d/Blauer_Archon.png/revision/latest?cb=20120321084725&path-prefix=de
+Riesiger Findling,Heldenmonster,Geist,75,"Verborgenes Gefängnis 2. Etage | (zwischen G5, G6, H5 und H6) | Schlummerwald (G5)",https://static.wikia.nocookie.net/monsterag/images/2/2e/Riesiger_Findling.png/revision/latest?cb=20120321090633&path-prefix=de
+Alter Archon,Gewöhnliches Monster,Bestie,76,"Schlummerwald E4, E5, | Verborgenes Gefängnis 2. Etage E6, F6",https://static.wikia.nocookie.net/monsterag/images/7/76/Alter_Archon.png/revision/latest?cb=20120308214403&path-prefix=de
+Goldene Fledermaus,Gewöhnliches Monster,Bestie,76,Verborgenes Gefängnis 1. Etage,https://static.wikia.nocookie.net/monsterag/images/8/86/Goldene_Fledermaus.png/revision/latest?cb=20171031124628&path-prefix=de
+Höhlenmaulpflanze,Gewöhnliches Monster,Geist,76,Goldene Höhle,https://static.wikia.nocookie.net/monsterag/images/3/3f/Hoehlenmaulpflanze.png/revision/latest?cb=20120305085931&path-prefix=de
+Karotrumpf,Gewöhnliches Monster,Elementar Monster,76,Schlummerwald C 3/4/5,https://static.wikia.nocookie.net/monsterag/images/b/bd/Karotrumpf.png/revision/latest?cb=20120321080522&path-prefix=de
+Verfluchtes Schwert,Gewöhnliches Monster,Elementar Monster,76,Verborgenes Gefängnis 2. Etage,https://static.wikia.nocookie.net/monsterag/images/8/85/Verfluchtes_Schwert.png/revision/latest?cb=20171031115926&path-prefix=de
+Dämonischer Elfenritter,Gewöhnliches Monster,Untot,77,"Schlummerwald D5, E6, E7 | Verborgenes Gefängnis 2. Etage C2, C3",https://static.wikia.nocookie.net/monsterag/images/4/4c/Daemonischer_Elfenritter.png/revision/latest?cb=20120308215209&path-prefix=de
+Piktrumpf,Gewöhnliches Monster,Elementar Monster,77,"Schlummerwald D6, E6",https://static.wikia.nocookie.net/monsterag/images/f/fd/Piktrumpf.png/revision/latest?cb=20120321081419&path-prefix=de
+Alter Findling,Gewöhnliches Monster,Geist,78,Schlummerwald E5 | Verborgenes Gefängnis 2. Etage A5,https://static.wikia.nocookie.net/monsterag/images/a/a0/Alter_Findling.png/revision/latest?cb=20120308214953&path-prefix=de
+Schwarzer Inkubus,Gewöhnliches Monster,Geist,78,Verborgenes Gefängnis 2. Etage,https://static.wikia.nocookie.net/monsterag/images/a/ab/Schwarzer_Inkubus.png/revision/latest?cb=20171031121150&path-prefix=de
+Dämonenritter,Anführermonster,Untot,78,Verborgenes Gefängnis 2. Etage | A5 & D5,https://static.wikia.nocookie.net/monsterag/images/d/dc/D%C3%A4monenritter.png/revision/latest?cb=20170223145409&path-prefix=de
+Echsenritter,Gewöhnliches Monster,Beschworenes Monster,79,Schlummerwald G7/8,https://static.wikia.nocookie.net/monsterag/images/b/be/Echsenritter.png/revision/latest?cb=20120321075054&path-prefix=de
+Jokertrumpf,Gewöhnliches Monster,Elementar Monster,79,Schlummerwald G7/8,https://static.wikia.nocookie.net/monsterag/images/1/12/Jokertrumpf.png/revision/latest?cb=20120321080242&path-prefix=de
+Feuernix,Gewöhnliches Monster,Bestie,80,"Brennender Fels | A1, A2, B1, B2",https://static.wikia.nocookie.net/monsterag/images/f/fa/Feuernix.png/revision/latest?cb=20120321092453&path-prefix=de
+Feuergeist,Gewöhnliches Monster,Elementar Monster,81,Brennender Fels B4/5,https://static.wikia.nocookie.net/monsterag/images/d/d9/Feuergeist.png/revision/latest?cb=20120321092212&path-prefix=de
+Flammenbienchen,Gewöhnliches Monster,Beschworenes Monster,81,Brennender Fels B5/C6,https://static.wikia.nocookie.net/monsterag/images/e/e4/Flammenbienchen.png/revision/latest?cb=20170222164525&path-prefix=de
+Weißer Jokertrumpf,Elite-Monster,Elementar Monster,81,Schlummerwald I7,https://static.wikia.nocookie.net/monsterag/images/3/3c/Weisser_Jokertrumpf.png/revision/latest?cb=20180331172955&path-prefix=de
+Kernwächter,Gewöhnliches Monster,Geist,82,Brennender Fels D5/6/7,https://static.wikia.nocookie.net/monsterag/images/1/1c/Kernwaechter.png/revision/latest?cb=20120321094542&path-prefix=de
+Minenmaulwurf,Gewöhnliches Monster,Bestie,83,Brennender Fels,https://static.wikia.nocookie.net/monsterag/images/f/f0/Minenmaulwurf.png/revision/latest?cb=20170128201244&path-prefix=de
+Rubinwächter,Gewöhnliches Monster,Geist,84,Brennender Fels,https://static.wikia.nocookie.net/monsterag/images/4/4f/Rubinw%C3%A4chter.png/revision/latest?cb=20170223121046&path-prefix=de
+Flammengeist,Gewöhnliches Monster,Elementar Monster,85,Brennender Fels D3,https://static.wikia.nocookie.net/monsterag/images/6/6f/Flammengeist.png/revision/latest?cb=20120321093828&path-prefix=de
+Feuergolem,Anführermonster,Geist,85,Höhle des Fiebers,https://static.wikia.nocookie.net/monsterag/images/e/ec/Feuergolem.png/revision/latest?cb=20170223161900&path-prefix=de
+Bergarbeiter,Gewöhnliches Monster,Mensch,86,Brennender Fels G8,https://static.wikia.nocookie.net/monsterag/images/0/0a/Bergarbeiter.png/revision/latest?cb=20120321091334&path-prefix=de
+Kidmon,Gewöhnliches Monster,Mensch,86,Brennender Fels I7/8,https://static.wikia.nocookie.net/monsterag/images/c/cf/Kidmon.png/revision/latest?cb=20120321094852&path-prefix=de
+Bergarbeiterskelett,Gewöhnliches Monster,Untot,87,Brennender Fels I7/8,https://static.wikia.nocookie.net/monsterag/images/2/2b/Bergarbeiterskelett.png/revision/latest?cb=20120321091715&path-prefix=de
+Lorenarbeiter,Gewöhnliches Monster,Mensch,87,Brennender Fels,https://static.wikia.nocookie.net/monsterag/images/4/46/Lorenarbeiter.png/revision/latest?cb=20170223122436&path-prefix=de
+Juwelenbaum,Gewöhnliches Monster,Elementar Monster,88,Brennender Fels E1/2,https://static.wikia.nocookie.net/monsterag/images/f/f9/Juwelenbaum.png/revision/latest?cb=20120321094351&path-prefix=de
+Lavavivi,Gewöhnliches Monster,Beschworenes Monster,88,Lodernde Mine,https://static.wikia.nocookie.net/monsterag/images/2/21/Lavavivi.png/revision/latest?cb=20170223142335&path-prefix=de
+Flammenmaulwurf,Gewöhnliches Monster,Bestie,89,Lodernde Mine,https://static.wikia.nocookie.net/monsterag/images/f/f2/Flammenmaulwurf.png/revision/latest?cb=20170223142551&path-prefix=de
+Magmaton,Gewöhnliches Monster,Elementar Monster,90,Brennender Fels | Höhle des Fiebers,https://static.wikia.nocookie.net/monsterag/images/9/9a/Magmaton.png/revision/latest?cb=20170223122704&path-prefix=de
+Kristallwächter,Gewöhnliches Monster,Geist,90,Brennender Fels D8,https://static.wikia.nocookie.net/monsterag/images/3/3d/Kristallwaechter.png/revision/latest?cb=20120321095242&path-prefix=de
+Roter Nix,Gewöhnliches Monster,Bestie,90,Lodernde Mine,https://static.wikia.nocookie.net/monsterag/images/e/e2/Roter_Nix.png/revision/latest?cb=20170223142703&path-prefix=de
+Diamantenbaum,Anführermonster,Geist,90,Brennender Fels F1,https://static.wikia.nocookie.net/monsterag/images/b/b8/Diamantenbaum.png/revision/latest?cb=20170223121659&path-prefix=de
+Kallap (Jäger),Elite-Monster,Untot,90,Helgas Grab,https://static.wikia.nocookie.net/monsterag/images/6/6d/Kallap_%28J%C3%A4ger%29.png/revision/latest?cb=20261114225625&path-prefix=de
+Kallap (Krieger),Elite-Monster,Untot,90,Helgas Grab,https://static.wikia.nocookie.net/monsterag/images/e/ea/Kallap_%28Krieger%29.png/revision/latest?cb=20181020110725&path-prefix=de
+Kallap (Magier),Elite-Monster,Untot,90,Helgas Grab,https://static.wikia.nocookie.net/monsterag/images/2/29/Kallap_%28Magier%29.png/revision/latest?cb=20261114225708&path-prefix=de
+Kallap (Priester),Elite-Monster,Untot,90,Helgas Grab,https://static.wikia.nocookie.net/monsterag/images/e/ed/Kallap_%28Priester%29.png/revision/latest?cb=20261114225757&path-prefix=de
+Rubinroter Feuerwächter,Anführermonster,Bestie,90,Brennender Fels J6,https://static.wikia.nocookie.net/monsterag/images/1/19/Rubinroter_Feuerw%C3%A4chter.png/revision/latest?cb=20170223122223&path-prefix=de
+Lavamagmaton,Gewöhnliches Monster,Elementar Monster,91,Lodernde Mine,https://static.wikia.nocookie.net/monsterag/images/d/dd/Lavamagmaton.png/revision/latest?cb=20170223142947&path-prefix=de
+Wachvorsteher,Elite-Monster,Geist,91,Brennender Fels D7,https://static.wikia.nocookie.net/monsterag/images/f/f3/Wachvorsteher.png/revision/latest?cb=20170222165821&path-prefix=de
+Höllenwache (Jäger),Elite-Monster,Untot,91,Helgas Grab,https://static.wikia.nocookie.net/monsterag/images/b/bb/H%C3%B6llenwache_%28J%C3%A4ger%29.png/revision/latest?cb=20261114231404&path-prefix=de
+Höllenwache (Krieger),Elite-Monster,Untot,91,Helgas Grab,https://static.wikia.nocookie.net/monsterag/images/3/32/H%C3%B6llenwache_%28Krieger%29.png/revision/latest?cb=20261114231431&path-prefix=de
+Höllenwache (Magier),Elite-Monster,Untot,91,Helgas Grab,https://static.wikia.nocookie.net/monsterag/images/f/f1/H%C3%B6llenwache_%28Magier%29.png/revision/latest?cb=20261114231456&path-prefix=de
+Höllenwache (Priester),Elite-Monster,Untot,91,Helgas Grab,https://static.wikia.nocookie.net/monsterag/images/e/e3/H%C3%B6llenwache_%28Priester%29.png/revision/latest?cb=20261114231521&path-prefix=de
+Lavagargoyle,Gewöhnliches Monster,Bestie,92 | 93 | 94,Brennende Höhle | Brennender Fels | F/G 3/4 | Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/2/21/Lavagargoyle.png/revision/latest?cb=20120321095643&path-prefix=de
+Verfluchter Ritter,Gewöhnliches Monster,Elementar Monster,92,Lodernde Mine F6/7,https://static.wikia.nocookie.net/monsterag/images/d/d5/Verfluchter_Ritter.png/revision/latest?cb=20170223144525&path-prefix=de
+Gesteinsriese,Anführermonster,Beschworenes Monster,92,"Brennende Höhle | Brennender Fels D7,E6",https://static.wikia.nocookie.net/monsterag/images/b/bf/Gesteinsriese.png/revision/latest?cb=20160923160200&path-prefix=de
+Riesenmagmaton,Anführermonster,Elementar Monster,92,Brennender Fels D0,https://static.wikia.nocookie.net/monsterag/images/d/df/Riesenmagmaton.png/revision/latest?cb=20170223122000&path-prefix=de
+Höllentorkönig Helga,Bossmonster,Untot,92,Helga's Grab,https://static.wikia.nocookie.net/monsterag/images/4/49/Hoellentorkoenig_Helga.png/revision/latest?cb=20120222094834&path-prefix=de
+Juniorkaiman,Gewöhnliches Monster,Bestie,93 | 94 | 95,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/3/30/Juniorkaiman.png/revision/latest?cb=20160929134153&path-prefix=de
+Verfluchter Silberritter,Gewöhnliches Monster,Elementar Monster,93,Lodernde Mine,https://static.wikia.nocookie.net/monsterag/images/9/9e/Verfluchter_Silberritter.png/revision/latest?cb=20170223143156&path-prefix=de
+Nestschleim,Elite-Monster,Beschworenes Monster,94,Wald der Gezeiten,https://static.wikia.nocookie.net/monsterag/images/e/e3/Nestschleim.png/revision/latest?cb=20170915170730&path-prefix=de
+Kaiman,Gewöhnliches Monster,Bestie,94 | 95 | 96,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/0/06/Kaiman.png/revision/latest?cb=20160929165642&path-prefix=de
+Rhino,Gewöhnliches Monster,Beschworenes Monster,94 | 95 | 96,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/c/c2/Rhino.png/revision/latest?cb=20160929205838&path-prefix=de
+Verfluchter Goldritter,Elite-Monster,Elementar Monster,94,Lodernde Mine,https://static.wikia.nocookie.net/monsterag/images/c/cf/Verfluchter_Goldritter.png/revision/latest?cb=20170223143410&path-prefix=de
+Alraune,Gewöhnliches Monster,Geist,95 | 96 | 97,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/8/83/Alraune.png/revision/latest?cb=20160929124343&path-prefix=de
+Matschmensch,Gewöhnliches Monster,Elementar Monster,95 | 96 | 97,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/7/7a/Matschmensch.png/revision/latest?cb=20160929172228&path-prefix=de
+Kleiner Mimi,Elite-Monster,Mensch,95,Sumpf der Dämmerung F8,https://static.wikia.nocookie.net/monsterag/images/9/98/Kleiner_Mimi.png/revision/latest?cb=20160930091410&path-prefix=de
+Verfluchter Ritterfürst,Anführermonster,Elementar Monster,95,Lodernde Mine G1/2,https://static.wikia.nocookie.net/monsterag/images/5/56/Verfluchter_Ritterfuerst.png/revision/latest?cb=20170223144009&path-prefix=de
+Fallenpflanze,Gewöhnliches Monster,Geist,96 | 97 | 98,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/2/2c/Fallenpflanze.png/revision/latest?cb=20160929131619&path-prefix=de
+Stiller Mimi,Elite-Monster,Mensch,96,Sumpf der Dämmerung E4,https://static.wikia.nocookie.net/monsterag/images/f/fa/Stiller_Mimi.png/revision/latest?cb=20160930104954&path-prefix=de
+Werkeiler,Gewöhnliches Monster,Bestie,97 | 98 | 99,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/7/77/Werkeiler.png/revision/latest?cb=20160930084654&path-prefix=de
+Erinnerungswächter A,Elite-Monster,Elementar Monster,97,Höhle der Erinnerungen,https://static.wikia.nocookie.net/monsterag/images/a/a3/Erinnerungsw%C3%A4chter_A.png/revision/latest?cb=20170208095855&path-prefix=de
+Erinnerungswächter B,Elite-Monster,Elementar Monster,97,Höhle der Erinnerungen,https://static.wikia.nocookie.net/monsterag/images/6/68/Erinnerungsw%C3%A4chter_B.png/revision/latest?cb=20170208095915&path-prefix=de
+Erinnerungswächter C,Elite-Monster,Elementar Monster,97,Höhle der Erinnerungen,https://static.wikia.nocookie.net/monsterag/images/9/9a/Erinnerungsw%C3%A4chter_C.png/revision/latest?cb=20170208095932&path-prefix=de
+Rhinokönig,Anführermonster,Beschworenes Monster,97,Sumpf der Dämmerung | C6 D3/4 F2 H1,https://static.wikia.nocookie.net/monsterag/images/6/6e/Rhinok%C3%B6nig.png/revision/latest?cb=20160930105637&path-prefix=de
+Verrückter Mimi,Anführermonster,Mensch,97,Sumpf der Dämmerung D6,https://static.wikia.nocookie.net/monsterag/images/2/2d/Verr%C3%BCckter_Mimi.png/revision/latest?cb=20160930105222&path-prefix=de
+Ping Pig,Gewöhnliches Monster,Elementar Monster,98 | 99 | 100,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/4/4b/Pink_Pig.png/revision/latest?cb=20160929204841&path-prefix=de
+Karasian-Illusionist,Anführermonster,Untot,98,Helgas Grab (Hölle),https://static.wikia.nocookie.net/monsterag/images/c/cc/Karasian-Illusionist.png/revision/latest?cb=20171129141917&path-prefix=de
+Schwarzer Karasian-Magier,Anführermonster,Untot,98,Helgas Grab (Hölle),
+Schnecke,Gewöhnliches Monster,Bestie,100,Seelentempel | Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/8/82/Schnecke.png/revision/latest?cb=20160930063302&path-prefix=de
+Rhinofürst,Gewöhnliches Monster,Beschworenes Monster,100 | 101 | 102,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/7/7b/Rhinof%C3%BCrst.png/revision/latest?cb=20160929210808&path-prefix=de
+Schatten,Gewöhnliches Monster,Geist,100,Seelentempel | Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/d/dd/Schatten.png/revision/latest?cb=20160929212233&path-prefix=de
+Verrückte Schnecke,Gewöhnliches Monster,Bestie,102,Seelentempel | Sumpf der Dämmerung | Höhle der Erinnerungen,https://static.wikia.nocookie.net/monsterag/images/1/17/Verr%C3%BCckte_Schnecke.png/revision/latest?cb=20160930083750&path-prefix=de
+Marionette Helga,Bossmonster,Untot,100,Helgas Grab [Hölle],https://static.wikia.nocookie.net/monsterag/images/f/f6/Marionette_Helga.png/revision/latest?cb=20170309113046&path-prefix=de
+Laplan,Gewöhnliches Monster,Elementar Monster,101 | 102 | 103,"Sumpf der Dämmerung, | Gefährliche Höhle",https://static.wikia.nocookie.net/monsterag/images/6/66/Laplan.png/revision/latest?cb=20160929171052&path-prefix=de
+Roter Schatten,Gewöhnliches Monster,Geist,102 | 103,Seelentempel,https://static.wikia.nocookie.net/monsterag/images/f/fa/Roter_Schatten.png/revision/latest?cb=20170808144336&path-prefix=de
+Laplanprinz,Elite-Monster,Bestie,101,Gefährliche Höhle,https://static.wikia.nocookie.net/monsterag/images/2/2c/Laplanprinz.png/revision/latest?cb=20161026125442&path-prefix=de
+Großer Matschmensch,Gewöhnliches Monster,Elementar Monster,102 | 103,Seelentempel | Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/9/9d/Gro%C3%9Fer_Matschmensch.png/revision/latest?cb=20160929133130&path-prefix=de
+Laplanprinzessin,Elite-Monster,Bestie,102,Gefährliche Höhle,https://static.wikia.nocookie.net/monsterag/images/b/b1/Laplanprinzessin.png/revision/latest?cb=20161026125453&path-prefix=de
+Lebende Statue,Gewöhnliches Monster,Elementar Monster,104 | 105,Seelentempel,https://static.wikia.nocookie.net/monsterag/images/b/b4/Lebende_Statue.png/revision/latest?cb=20170808144246&path-prefix=de
+Phouch,Gewöhnliches Monster,Bestie,103 | 104 | 105,Ruinen von Alberstol | Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/e/ed/Phouch.png/revision/latest?cb=20160929203941&path-prefix=de
+Lebender Stein,Gewöhnliches Monster,Elementar Monster,105 | 106,Seelentempel,https://static.wikia.nocookie.net/monsterag/images/9/93/Lebender_Stein.png/revision/latest?cb=20170808144314&path-prefix=de
+Wiesel,Gewöhnliches Monster,Bestie,104 | 105 | 106,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/5/5b/Wiesel.png/revision/latest?cb=20160930085711&path-prefix=de
+Rhinojäger,Gewöhnliches Monster,Beschworenes Monster,105 | 106,Sumpf der Dämmerung,https://static.wikia.nocookie.net/monsterag/images/5/53/Rhinoj%C3%A4ger.png/revision/latest?cb=20160929211744&path-prefix=de
+Schwarzer Schatten,Elite-Monster,Geist,105,Seelentempel,https://static.wikia.nocookie.net/monsterag/images/9/96/Schwarzer_Schatten.png/revision/latest?cb=20170928175946&path-prefix=de
+Riesenkaiman,Anführermonster,Bestie,105,,
+Schattenmeister,Anführermonster,Geist,105,Seelentempel | (F6 - G3 - I5),https://static.wikia.nocookie.net/monsterag/images/2/24/Schattenmeister.png/revision/latest?cb=20170928180038&path-prefix=de
+Steinmeister,Anführermonster,Geist,105,Seelentempel D6,https://static.wikia.nocookie.net/monsterag/images/c/c7/Steinmeister.png/revision/latest?cb=20170928180658&path-prefix=de
+Untergangswächter,Anführermonster,Untot,105,Malephars Versteck,
+Alki,Gewöhnliches Monster,Geist,106 | 107 | 108,Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/3/35/Alki.png/revision/latest?cb=20161108152635&path-prefix=de
+Giftige Fallenpflanze,Gewöhnliches Monster,Elementar Monster,106 | 107,Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/c/cd/Giftige_Fallenpflanze.png/revision/latest?cb=20170223175601&path-prefix=de
+Laplansia,Gewöhnliches Monster,Elementar Monster,106 | 107,Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/4/4d/Laplansia.png/revision/latest?cb=20161026170802&path-prefix=de
+Schwarzbär,Gewöhnliches Monster,Bestie,106 | 107 | 108,Dunkles Land | Ruinen von Alberstol,https://static.wikia.nocookie.net/monsterag/images/6/61/Schwarzb%C3%A4r.png/revision/latest?cb=20161028115612&path-prefix=de
+Braunbär,Gewöhnliches Monster,Bestie,108 | 109,Dunkles Land | Ruinen von Alberstol,https://static.wikia.nocookie.net/monsterag/images/b/b2/Rotb%C3%A4r.png/revision/latest?cb=20161028115210&path-prefix=de
+Roter Kondor,Gewöhnliches Monster,Beschworenes Monster,107 | 108,Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/f/f5/Roter_Kondor.png/revision/latest?cb=20170223181447&path-prefix=de
+Euryale,Bossmonster,Untot,107,Malephars Versteck,
+Pirra,Bossmonster,Untot,107,Malephars Versteck,
+Blutsauger der Dunkelheit,Bossmonster,Untot,107,Malephars Versteck (Hölle),
+Wächter der Dunkelheit,Bossmonster,Untot,107,Malephars Versteck (Hölle),
+Baridon,Gewöhnliches Monster,Geist,108 | 109 | 110,Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/8/87/Baridon.png/revision/latest?cb=20161110115151&path-prefix=de
+Feuershella,Gewöhnliches Monster,Geist,108 | 109 | 110,Ruinen von Alberstol | Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/9/92/Feuershella.png/revision/latest?cb=20161028112000&path-prefix=de
+Giftige Alraune,Gewöhnliches Monster,Elementar Monster,108 | 109,Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/0/01/Giftige_Alraune.png/revision/latest?cb=20170223174212&path-prefix=de
+Flammenmeister,Anführermonster,Geist,108,Seelentempel I1,https://static.wikia.nocookie.net/monsterag/images/6/68/Flammenmeister.png/revision/latest?cb=20170928180648&path-prefix=de
+Roter Riesenkondor,Gewöhnliches Monster,Beschworenes Monster,109 | 110,Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/3/32/Roter_Riesenkondor.png/revision/latest?cb=20170223181706&path-prefix=de
+Wassergeist-Alki,Gewöhnliches Monster,Geist,109 | 110,Dunkles Land | Ruinen von Alberstol,https://static.wikia.nocookie.net/monsterag/images/c/c6/Wassergeist-Alki.png/revision/latest?cb=20161028131302&path-prefix=de
+Wasserbaridon,Gewöhnliches Monster,Geist,110 | 111 | 112,,
+Malephar,Bossmonster,Untot,110,Malephars Versteck,https://static.wikia.nocookie.net/monsterag/images/e/e1/Malephar.png/revision/latest?cb=20170121091130&path-prefix=de
+"Malephar, Dunkler Schatten",Bossmonster,Untot,110,Malephars Versteck [Hölle],https://static.wikia.nocookie.net/monsterag/images/9/90/Malephars%2C_dunkler_Schatten.png/revision/latest?cb=20170121094949&path-prefix=de
+Dunkler Affe,Gewöhnliches Monster,Bestie,111,Tal von Adelia,https://static.wikia.nocookie.net/monsterag/images/c/c3/Dunkler_Affe.png/revision/latest?cb=20171029133651&path-prefix=de
+Kampfschnauze,Gewöhnliches Monster,Bestie,111,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/3/39/Kampfschnauze.png/revision/latest?cb=20171029135656&path-prefix=de
+Schwarzes Zackenhorn,Gewöhnliches Monster,Bestie,111,Tal von Adelia,https://static.wikia.nocookie.net/monsterag/images/0/09/Schwarzes_Zackenhorn.png/revision/latest?cb=20171029152852&path-prefix=de
+Verdorbener Kämpfer,Gewöhnliches Monster,Mensch,111,,
+Verdorbener Speerkämpfer,Gewöhnliches Monster,Mensch,111,,
+Verdorbener Waldläufer,Gewöhnliches Monster,Mensch,111,,
+Leopard,Gewöhnliches Monster,Bestie,111,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/f/f5/Leopard.png/revision/latest?cb=20171112025710&path-prefix=de
+Ape,Gewöhnliches Monster,Bestie,111,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/4/45/Ape.png/revision/latest?cb=20171112020035&path-prefix=de
+Tornado,Gewöhnliches Monster,Geist,112,Tal von Adelia,https://static.wikia.nocookie.net/monsterag/images/4/40/Tornado.png/revision/latest?cb=20171029153341&path-prefix=de
+Großer Tornado,Gewöhnliches Monster,Geist,112,Tal von Adelia,https://static.wikia.nocookie.net/monsterag/images/9/99/Gro%C3%9Fer_Tornado.png/revision/latest?cb=20171029153757&path-prefix=de
+Pergy,Gewöhnliches Monster,Bestie,112,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/6/63/Pergy.png/revision/latest?cb=20171029140128&path-prefix=de
+Verdorbener Ritter,Elite-Monster,Mensch,112,,
+Wilder Affe,Gewöhnliches Monster,Bestie,112,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/8/89/Wilder_Affe.png/revision/latest?cb=20171029134313&path-prefix=de
+Wilder Leopard,Gewöhnliches Monster,Bestie,112,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/d/d0/Wilder_Leopard.png/revision/latest?cb=20171029140541&path-prefix=de
+Baby-Leipoon,Gewöhnliches Monster,Bestie,113,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/7/7d/Baby-Leipoon.jpg/revision/latest?cb=20170310011449&path-prefix=de
+Blutspinne,Gewöhnliches Monster,Untot,113,Psykens Garten,https://static.wikia.nocookie.net/monsterag/images/6/66/Blutspinne.png/revision/latest?cb=20170827221925&path-prefix=de
+Diebischer Schattenelf,Gewöhnliches Monster,Geist,113,Tal von Adelia,https://static.wikia.nocookie.net/monsterag/images/2/2e/Diebischer_Schattenelf.png/revision/latest?cb=20171029154927&path-prefix=de
+Dunkler Nepilim,Elite-Monster,Geist,113,Tal von Adelia,https://static.wikia.nocookie.net/monsterag/images/a/a0/Dunkler_Nepilim.png/revision/latest?cb=20171029154408&path-prefix=de
+Leipoon,Gewöhnliches Monster,Bestie,113,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/9/9e/Leipoon.jpg/revision/latest?cb=20170308195631&path-prefix=de
+Schattenelfenmagier,Gewöhnliches Monster,Geist,113,Tal von Adelia,https://static.wikia.nocookie.net/monsterag/images/b/b9/Schattenelfenmagier.png/revision/latest?cb=20171029155702&path-prefix=de
+Wandernder Seelenleopard,Gewöhnliches Monster,Untot,113,Psykens Garten,https://static.wikia.nocookie.net/monsterag/images/1/19/Wandernder_Seelenleopard.png/revision/latest?cb=20170827221949&path-prefix=de
+Wandernder Seelenpergy,Gewöhnliches Monster,Untot,113,Psykens Garten,https://static.wikia.nocookie.net/monsterag/images/e/ec/Wandernder_Seelenpergy.png/revision/latest?cb=20170827222003&path-prefix=de
+Windnepilim,Gewöhnliches Monster,Geist,113,Dunkles Land,https://static.wikia.nocookie.net/monsterag/images/3/3c/Windnepilim.png/revision/latest?cb=20170223182122&path-prefix=de
+Vampirvivi,Gewöhnliches Monster,Beschworenes Monster,113,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/a/a5/Vampirvivi.png/revision/latest?cb=20171112022419&path-prefix=de
+Nebelvivi,Gewöhnliches Monster,Beschworenes Monster,113,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/2/25/Nebelvivi.png/revision/latest?cb=20171112021859&path-prefix=de
+Nebelfledermaus,Gewöhnliches Monster,Bestie,113,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/f/f2/Nebelfledermaus.png/revision/latest?cb=20171112033010&path-prefix=de
+Nebelschlange,Gewöhnliches Monster,Bestie,113,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/e/ec/Nebelschlange.png/revision/latest?cb=20171112144818&path-prefix=de
+Hungriger Zombie,Gewöhnliches Monster,Untot,113,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/7/78/Hungriger_Zombie.png/revision/latest?cb=20171112150559&path-prefix=de
+Alter Leipoon,Gewöhnliches Monster,Bestie,114,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/1/1f/Alter_Leipoon.jpg/revision/latest?cb=20170309084944&path-prefix=de
+Eislich,Gewöhnliches Monster,Untot,114,,
+Feuerlich,Gewöhnliches Monster,Untot,114,Tal von Adelia,https://static.wikia.nocookie.net/monsterag/images/6/61/Feuerlich.jpg/revision/latest?cb=20170314004426&path-prefix=de
+Gespenst,Gewöhnliches Monster,Untot,114,Psykens Garten,https://static.wikia.nocookie.net/monsterag/images/6/6f/Gespenst.png/revision/latest?cb=20170827221937&path-prefix=de
+Grauer Inkubus,Gewöhnliches Monster,Untot,114,Psykens Anwesen,https://static.wikia.nocookie.net/monsterag/images/7/74/Grauer_Inkubus.png/revision/latest?cb=20170827231959&path-prefix=de
+Shella,Gewöhnliches Monster,Geist,114,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/6/6d/Shella.png/revision/latest?cb=20170310000354&path-prefix=de
+Verdorbener Elfendieb,Gewöhnliches Monster,Geist,114,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/0/06/Verdorbener_Elfendieb.png/revision/latest?cb=20171029143147&path-prefix=de
+Blutschatten,Gewöhnliches Monster,Geist,114,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/1/14/Blutschatten.png/revision/latest?cb=20171112031457&path-prefix=de
+Dunkler Schatten,Gewöhnliches Monster,Geist,114,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/d/d6/Dunkler_Schatten.png/revision/latest?cb=20171112150828&path-prefix=de
+Nebelnepilim,Gewöhnliches Monster,Geist,114,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/e/e0/Nebelnepilim.png/revision/latest?cb=20171112145655&path-prefix=de
+Nebellence,Gewöhnliches Monster,Geist,114,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/a/ad/Nebellence.png/revision/latest?cb=20171112135610&path-prefix=de
+Dunkler Lich,Gewöhnliches Monster,Untot,115,,
+Dunkler Nebel,Elite-Monster,Bestie,115,Kahal-Ebenen I3/4,https://static.wikia.nocookie.net/monsterag/images/a/a7/Dunkler_Nebel.png/revision/latest?cb=20171029143823&path-prefix=de
+Lebende Wachstatue,Gewöhnliches Monster,Untot,115,Psykens Anwesen,https://static.wikia.nocookie.net/monsterag/images/2/2d/Lebende_Wachstatue.png/revision/latest?cb=20170827232011&path-prefix=de
+Nebel,Gewöhnliches Monster,Untot,115,Psykens Anwesen,https://static.wikia.nocookie.net/monsterag/images/4/48/Nebel.png/revision/latest?cb=20170827232022&path-prefix=de
+Verdorbener Elfenjäger,Gewöhnliches Monster,Geist,115,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/5/5d/Verdorbener_Elfenj%C3%A4ger.png/revision/latest?cb=20171029141707&path-prefix=de
+Verdorbener Elfenpriester,Gewöhnliches Monster,Geist,115,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/c/c0/Verdorbener_Elfenpriester.png/revision/latest?cb=20171029141442&path-prefix=de
+Verdorbener Elfenmagier,Gewöhnliches Monster,Geist,115,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/5/58/Verdorbener_Elfenmagier.png/revision/latest?cb=20171029141207&path-prefix=de
+Verdorbener Elfenweiser,Elite-Monster,Geist,115,Kahal-Ebenen G7/8,https://static.wikia.nocookie.net/monsterag/images/a/a6/Verdorbener_Elfenweiser.png/revision/latest?cb=20171029142212&path-prefix=de
+Psyken,Anführermonster,Untot,115,Psykens Anwesen C7,https://static.wikia.nocookie.net/monsterag/images/4/43/Psyken.png/revision/latest?cb=20171016164444&path-prefix=de
+Psykens Hund,Bitte eintragen !,Untot,115,Psykens Anwesen C7,https://static.wikia.nocookie.net/monsterag/images/6/6b/Psykens_Hund_Bild.png/revision/latest?cb=20210306183614&path-prefix=de
+Chimera,Bossmonster,Untot,115,Psykens Anwesen,https://static.wikia.nocookie.net/monsterag/images/9/93/Chimera.jpg/revision/latest?cb=20170203172438&path-prefix=de
+Blutvampir,Anführermonster,Mensch,115,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/f/f9/Blutvampir.png/revision/latest?cb=20171030181100&path-prefix=de
+Killer Hide,Anführermonster,Mensch,115,Dornenhöhle B5,https://static.wikia.nocookie.net/monsterag/images/e/ef/Killer_Hide.png/revision/latest?cb=20171112151943&path-prefix=de
+Silberk,Anführermonster,Bestie,115,Dornenhöhle D7,https://static.wikia.nocookie.net/monsterag/images/9/91/Silberk.png/revision/latest?cb=20171112153207&path-prefix=de
+Pamelia des roten Feuers,Anführermonster,Geist,115,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/c/c4/Pamelia_des_roten_Feuers.png/revision/latest?cb=20171112152316&path-prefix=de
+Inkubus Agole,Anführermonster,Bestie,115,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/b/b0/Inkubus_Agole.png/revision/latest?cb=20171112151018&path-prefix=de
+Inkubus Rock,Anführermonster,Bestie,115,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/6/6a/Inkubus_Rock.png/revision/latest?cb=20171112151533&path-prefix=de
+Dunkle Schönheit,Elite-Monster,Bestie,115,Tal von Adelia F1 | Kahal-Schlucht I8,https://static.wikia.nocookie.net/monsterag/images/c/ca/Dunkle_Sch%C3%B6nheit.png/revision/latest?cb=20170416192830&path-prefix=de
+Ruga,Gewöhnliches Monster,Bestie,116,Kahal-Ebenen,https://static.wikia.nocookie.net/monsterag/images/4/47/Ruga.png/revision/latest?cb=20171029135215&path-prefix=de
+Schneepergy,Gewöhnliches Monster,Bestie,116,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/8/83/Schneepergy.jpg/revision/latest?cb=20170314174812&path-prefix=de
+Wächter der Arkroute,Gewöhnliches Monster,Typlos,116,Arkroute,https://static.wikia.nocookie.net/monsterag/images/f/f4/W%C3%A4chter_der_Arkroute.png/revision/latest?cb=20171031144018&path-prefix=de
+Sukkubuskönigin Karen,Bossmonster,Geist,116,Dornenhöhle,https://static.wikia.nocookie.net/monsterag/images/6/6a/Sukkubusk%C3%B6nigin_Karen.png/revision/latest?cb=20200909182249&path-prefix=de
+Lehrling der Arkroute,Gewöhnliches Monster,Typlos,116,Arkroute,https://static.wikia.nocookie.net/monsterag/images/6/6a/Lehrling_der_Arkroute.png/revision/latest?cb=20171031143354&path-prefix=de
+Megantereon,Gewöhnliches Monster,Bestie,117,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/f/f3/Megantereon_Monster.jpeg/revision/latest?cb=20170310112305&path-prefix=de
+Schneewerbär,Gewöhnliches Monster,Bestie,117,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/b/b4/Schneewerb%C3%A4r.jpg/revision/latest?cb=20170314153855&path-prefix=de
+Yeti,Gewöhnliches Monster,Mensch,117,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/6/62/Yeti_%28Monster%29.png/revision/latest?cb=20170315025141&path-prefix=de
+Architekt der Arkroute,Gewöhnliches Monster,Typlos,117,Arkroute,https://static.wikia.nocookie.net/monsterag/images/6/68/Architekt_der_Arkroute.png/revision/latest?cb=20171031144427&path-prefix=de
+Techniker der Arkroute,Gewöhnliches Monster,Typlos,117,Kahal Schneefelder (I2) | Arkroute (H3/H6),https://static.wikia.nocookie.net/monsterag/images/c/c5/Techniker_der_Arkroute.jpg/revision/latest?cb=20170311100607&path-prefix=de
+Schneepinky,Elite-Monster,Geist,117,Kahal Schneefelder | (G3 - E7),https://static.wikia.nocookie.net/monsterag/images/9/9d/Schneepinky.png/revision/latest?cb=20180808185640&path-prefix=de
+Mechaniker der Arkroute,Gewöhnliches Monster,Typlos,118,Arkroute (G7/8 + H7) | Kahal Schneefelder (B4 + C7/8),https://static.wikia.nocookie.net/monsterag/images/7/7f/Mechaniker_der_Arkroute.png/revision/latest?cb=20171023201721&path-prefix=de
+Schlauer Yeti,Gewöhnliches Monster,Mensch,118,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/a/a1/Schlauer_Yeti_Monster.png/revision/latest?cb=20170315024917&path-prefix=de
+Wütender Yeti,Gewöhnliches Monster,Mensch,118,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/b/b4/W%C3%BCtender_Yeti.png/revision/latest?cb=20170315025118&path-prefix=de
+Astan,Elite-Monster,Typlos,119,Arkroute,https://static.wikia.nocookie.net/monsterag/images/b/b4/Astan.png/revision/latest?cb=20170901191547&path-prefix=de
+Astron,Elite-Monster,Typlos,119,Arkroute,https://static.wikia.nocookie.net/monsterag/images/1/19/Astron.jpg/revision/latest?cb=20170901193533&path-prefix=de
+Großer Yeti,Elite-Monster,Mensch,119,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/7/7f/Gro%C3%9Fer_Yeti_Monster.png/revision/latest?cb=20170315024727&path-prefix=de
+Schneewolf,Gewöhnliches Monster,Bestie,119,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/6/6b/Schneewolf_Monster.png/revision/latest?cb=20170315025007&path-prefix=de
+Mastodons,Gewöhnliches Monster,Bestie,120,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/c/c0/Mastodons.png/revision/latest?cb=20170315024753&path-prefix=de
+Handwerksmeister,Elite-Monster,Typlos,120,Arkroute,https://static.wikia.nocookie.net/monsterag/images/c/c1/Handwerksmeister.png/revision/latest?cb=20171031142006&path-prefix=de
+Defekter Astan,Elite-Monster,Typlos,120,Arkroute,https://static.wikia.nocookie.net/monsterag/images/6/6d/Defekter_Astan.png/revision/latest?cb=20171031135638&path-prefix=de
+Windriese,Elite-Monster,Mensch,120,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/d/da/Windriese.png/revision/latest?cb=20170315025059&path-prefix=de
+Windhexe,Elite-Monster,Mensch,120,Kahal Schneefelder,https://static.wikia.nocookie.net/monsterag/images/6/6a/Windhexe.png/revision/latest?cb=20170315025035&path-prefix=de
+"Rhianna, älteste Hexe",Elite-Monster,Mensch,120,Kahal Schneefelder (D6),https://static.wikia.nocookie.net/monsterag/images/b/b6/Rhianna_%C3%A4lteste_Hexe.png/revision/latest?cb=20170315024824&path-prefix=de
+Astanica,Anführermonster,Typlos,120,Arkroute C2,https://static.wikia.nocookie.net/monsterag/images/e/ef/Astanica.png/revision/latest?cb=20170901195646&path-prefix=de
+Schluchtenkampfschnauze,Gewöhnliches Monster,Bestie,121,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/a/ad/Schluchtenkampfschnauze.png/revision/latest?cb=20170401222722&path-prefix=de
+Schluchtenpergy,Gewöhnliches Monster,Bestie,121,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/3/3b/Schluchtenpergy.png/revision/latest?cb=20170401222053&path-prefix=de
+Schluchtenmastodon,Gewöhnliches Monster,Bestie,122,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/a/a3/Schluchtenmastodon.png/revision/latest?cb=20170401222230&path-prefix=de
+Schluchtenshella,Gewöhnliches Monster,Geist,122,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/4/47/Schluchtenshella.png/revision/latest?cb=20170401222659&path-prefix=de
+Schluchtenzackenhorn,Gewöhnliches Monster,Bestie,123,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/f/f1/Schluchtenzackenhorn.png/revision/latest?cb=20170401223239&path-prefix=de
+Schluchtenwolf,Gewöhnliches Monster,Bestie,123,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/9/95/Schluchtenwolf.png/revision/latest?cb=20170401222204&path-prefix=de
+Mr. Don,Elite-Monster,Bestie,123,Kahal-Schlucht F3,https://static.wikia.nocookie.net/monsterag/images/7/75/Mr._Don.png/revision/latest?cb=20170401222256&path-prefix=de
+Geist des Tals,Elite-Monster,Elementar Monster,123,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/4/4c/Geist_des_Tals.png/revision/latest?cb=20170401222124&path-prefix=de
+Schluchtenmegantereon,Gewöhnliches Monster,Bestie,124,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/6/66/Schluchtenmegantereon.png/revision/latest?cb=20170401222358&path-prefix=de
+Schluchtenaffe,Elite-Monster,Bestie,124,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/8/8b/Schluchtenaffe.png/revision/latest?cb=20170401222636&path-prefix=de
+König der Talaffen,Elite-Monster,Bestie,125,Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/b/b1/K%C3%B6nig_der_Talaffen.png/revision/latest?cb=20170401222015&path-prefix=de
+Bruder Frost,Elite-Monster,Untot,125,Kahal Schneefelder | Kahal-Schlucht,https://static.wikia.nocookie.net/monsterag/images/a/a9/Bruder_Frost.png/revision/latest?cb=20170401222327&path-prefix=de
+Bruder Fury,Elite-Monster,Untot,125,Kahal-Schlucht (I8),https://static.wikia.nocookie.net/monsterag/images/e/e1/Bruder_Fury.png/revision/latest?cb=20170401223314&path-prefix=de
+Kältetyrann Garuda,Anführermonster,Bestie,125,Kahal-Schlucht F2,https://static.wikia.nocookie.net/monsterag/images/6/6c/K%C3%A4ltetyrann_Garuda.png/revision/latest?cb=20170401232425&path-prefix=de
+König Albireo,Bossmonster,Typlos,125,König Albireos Versteck,https://static.wikia.nocookie.net/monsterag/images/a/ad/K%C3%B6nig_Albireo.png/revision/latest?cb=20200910222315&path-prefix=de
+Wahnsinniger König Albireo,Bossmonster,Typlos,125,König Albireos Versteck [Hölle],https://static.wikia.nocookie.net/monsterag/images/3/36/Wahnsinniger_K%C3%B6nig_Albireo.png/revision/latest?cb=20171031150758&path-prefix=de
+Powerschleim,Gewöhnliches Monster,Beschworenes Monster,7,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/a/a2/Powerschleim.png/revision/latest?cb=20111108153852&path-prefix=de
+Springender Pilz,Gewöhnliches Monster,Elementar Monster,7,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/f/f8/Springender_Pilz.png/revision/latest?cb=20111108161500&path-prefix=de
+Wilder Imp,Gewöhnliches Monster,Geist,8,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/5/5d/Wilder_Imp_%28Seine_Schleimheit%29.png/revision/latest?cb=20111108161954&path-prefix=de
+Tapferes Bienchen,Gewöhnliches Monster,Elementar Monster,12,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/9/90/Tapferes_Bienchen.png/revision/latest?cb=20111108165731&path-prefix=de
+Feuerschleim,Gewöhnliches Monster,Beschworenes Monster,11,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/d/d3/Feuerschleim.png/revision/latest?cb=20111108162532&path-prefix=de
+Eisenschleim,Gewöhnliches Monster,Beschworenes Monster,12,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/4/42/Eisenschleim.png/revision/latest?cb=20111108162741&path-prefix=de
+Rattenmensch,Gewöhnliches Monster,Beschworenes Monster,13,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/d/d5/Rattenmensch-KQ.png/revision/latest?cb=20111108165923&path-prefix=de
+Kampfeber,Gewöhnliches Monster,Bestie,14,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/e/e2/Kampfeber.png/revision/latest?cb=20111108170704&path-prefix=de
+Silberschleim,Gewöhnliches Monster,Beschworenes Monster,14,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/d/d6/Silberschleim_%28Seine_Schleimheit%29.png/revision/latest?cb=20111108170142&path-prefix=de
+Goldschleim,Gewöhnliches Monster,Beschworenes Monster,15,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/0/09/Goldschleim.png/revision/latest?cb=20111108170443&path-prefix=de
+Prinz von Schleim,Gewöhnliches Monster,Beschworenes Monster,16,Seine Schleimheit,https://static.wikia.nocookie.net/monsterag/images/7/7f/Prinz_von_Schleim.png/revision/latest?cb=20111108170857&path-prefix=de
+Piratenschildie,Gewöhnliches Monster,Bestie,16,Marapiraten,https://static.wikia.nocookie.net/monsterag/images/c/c5/Mara-Piraten-Schildie.png/revision/latest?cb=20111108182357&path-prefix=de
+Schleimkönigin,Gewöhnliches Monster,Beschworenes Monster,17,Seine Schleimheit,
+Schleimkönig,Anführermonster,Beschworenes Monster,17,Seine Schleimheit,
+Piratenscherge,Gewöhnliches Monster,Mensch,17,Marapiraten,https://static.wikia.nocookie.net/monsterag/images/7/73/Mara-Piraten-Gruppe.jpg/revision/latest?cb=20111108182613&path-prefix=de
+Pirat (Marapiraten),Gewöhnliches Monster,Mensch,18,Marapiraten,https://static.wikia.nocookie.net/monsterag/images/c/ca/Pirat_%28Marapiraten%29.png/revision/latest?cb=20260110131308&path-prefix=de
+Piratenelite,Gewöhnliches Monster,Mensch,19,Marapiraten,https://static.wikia.nocookie.net/monsterag/images/4/48/Piratenelite.png/revision/latest?cb=20260110131204&path-prefix=de
+Piratenschütze,Gewöhnliches Monster,Mensch,21,Marapiraten,https://static.wikia.nocookie.net/monsterag/images/6/6c/Marlone-Bogensch%C3%BCtze_%28Marapiraten%29.png/revision/latest?cb=20120211145603&path-prefix=de
+Verrückter Grabräuber,Gewöhnliches Monster,Mensch,22,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/3/3a/Verr%C3%BCckter_Grabr%C3%A4uber.png/revision/latest?cb=20260110105919&path-prefix=de
+Verrückter Kebing,Gewöhnliches Monster,Elementar Monster,23,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/0/09/Verr%C3%BCckter_Kebing_%28Goldene_H%C3%BCgel%29.png/revision/latest?cb=20260110105421&path-prefix=de
+Piratenmegaton,Gewöhnliches Monster,Mensch,24,Marapiraten,https://static.wikia.nocookie.net/monsterag/images/6/6e/Piratenmegaton.png/revision/latest?cb=20260110131403&path-prefix=de
+Verleumderisches Magiebuch,Gewöhnliches Monster,Mensch,24,"Goldene Hügel | F1, F2, H3",https://static.wikia.nocookie.net/monsterag/images/c/c0/Verleumder-Magiebuch.png/revision/latest?cb=20260110105552&path-prefix=de
+Bogenschütze der Goldschürfer,Gewöhnliches Monster,Mensch,25,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/b/b6/Bogensch%C3%BCtze_der_Goldsch%C3%BCrfer.png/revision/latest?cb=20260110121058&path-prefix=de
+Piratenkämpfer,Gewöhnliches Monster,Mensch,25,Marapiraten,https://static.wikia.nocookie.net/monsterag/images/6/6c/Piratenk%C3%A4mpfer.png/revision/latest?cb=20260110131453&path-prefix=de
+Legendärer Marlone,Anführermonster,Mensch,26,Marapiraten,
+Charismatische Mara,Anführermonster,Mensch,26,Marapiraten,
+Megaton der Goldschürfer,Gewöhnliches Monster,Mensch,26,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/0/02/Megaton_der_Goldsch%C3%BCrfer.png/revision/latest?cb=20260110121119&path-prefix=de
+Kämpfer der Goldschürfer,Gewöhnliches Monster,Mensch,27,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/1/1d/K%C3%A4mpfer_der_Goldsch%C3%BCrfer.png/revision/latest?cb=20260110121205&path-prefix=de
+Skelett,Gewöhnliches Monster,Untot,29,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/3/31/Skelett_%28Goldene_Huegel%29.png/revision/latest?cb=20120301203655&path-prefix=de
+Gieriger Marlone,Anführermonster,Mensch,29,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/6/66/Gieriger_Marlone.png/revision/latest?cb=20260110112408&path-prefix=de
+Skelettbogenschütze,Gewöhnliches Monster,Untot,30,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/3/33/Skelett_Bogenschuetze_%28Huegel%29.png/revision/latest?cb=20120301204742&path-prefix=de
+Fledermaus der Goldhügel,Gewöhnliches Monster,Bestie,31,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/2/22/Fledermaus_der_Goldh%C3%BCgel.png/revision/latest?cb=20260110121038&path-prefix=de
+Anführer der Goldschürfer,Anführermonster,Mensch,33,Goldene Hügel,https://static.wikia.nocookie.net/monsterag/images/e/e7/Anf%C3%BChrer_der_Goldsch%C3%BCrfer.png/revision/latest?cb=20260110112545&path-prefix=de
+Riesenpilz,Gewöhnliches Monster,Elementar Monster,33,Millenium Robo,
+Dunkler Imp,Gewöhnliches Monster,Geist,34,Millenium Robo,
+Faschingswolf,Gewöhnliches Monster,Bestie,35,Millenium Robo,
+Tapferes Skelett,Gewöhnliches Monster,Untot,36,Millenium Robo,
+Höhlenkebing,Gewöhnliches Monster,Elementar Monster,37,Millenium Robo,
+Skelettbogenschütze,Gewöhnliches Monster,Untot,38,Millenium Robo,https://static.wikia.nocookie.net/monsterag/images/5/5a/Skelettbogenschuetze_%28Robo%29.png/revision/latest?cb=20120301204742&path-prefix=de
+Schneller Eber,Gewöhnliches Monster,Bestie,39,Millenium Robo,
+Starker Skelettkrieger,Gewöhnliches Monster,Untot,40,Millenium Robo,
+Dreckiger Pilz,Gewöhnliches Monster,Elementar Monster,41,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/9/98/Dreckiger_Pilz.png/revision/latest?cb=20170907093949&path-prefix=de
+Dunkler Skelettritter (Millenium Robo),Gewöhnliches Monster,Untot,41,Millenium Robo,
+Verrückter Kebing,Gewöhnliches Monster,Elementar Monster,41,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/3/38/Verr%C3%BCckter_Kebing_%28Riesenbiene%29.png/revision/latest?cb=20170907093950&path-prefix=de
+Hungrige Schildie,Gewöhnliches Monster,Bestie,42,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/f/f4/Hungrige_Schildie.png/revision/latest?cb=20170907094119&path-prefix=de
+Wahnsinniger Zombie,Gewöhnliches Monster,Untot,43,Millenium Robo,
+Wahnsinniger Rattenmensch,Gewöhnliches Monster,Beschworenes Monster,43,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/8/81/Wahnsinniger_Rattenmensch.png/revision/latest?cb=20170907093953&path-prefix=de
+Wütende Feuervivi,Gewöhnliches Monster,Beschworenes Monster,44,Millenium Robo,
+Verrückter Fuchs,Gewöhnliches Monster,Beschworenes Monster,44,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/8/81/Verr%C3%BCckter_Fuchs.png/revision/latest?cb=20170907093951&path-prefix=de
+Knöcheriger Imp,Gewöhnliches Monster,Geist,41,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/2/2c/Kn%C3%B6cheriger_Imp.png/revision/latest?cb=20170907093948&path-prefix=de
+Millennium-Robo,Anführermonster,Beschworenes Monster,46,Millenium Robo,
+Giftprock,Gewöhnliches Monster,Geist,46,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/3/3a/Giftprock.png/revision/latest?cb=20170907093950&path-prefix=de
+Grausame Fledermaus,Gewöhnliches Monster,Bestie,47,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/6/60/Grausame_Fledermaus.png/revision/latest?cb=20170907093952&path-prefix=de
+Schattenbienchen,Gewöhnliches Monster,Beschworenes Monster,49,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/5/5b/Schattenbienchen.png/revision/latest?cb=20170907093948&path-prefix=de
+Brutaler Wolf,Gewöhnliches Monster,Bestie,49,Riesenbiene,https://static.wikia.nocookie.net/monsterag/images/f/f8/Brutaler_Wolf.png/revision/latest?cb=20170907093953&path-prefix=de
+Kleiner Prock,Gewöhnliches Monster,Geist,49,Drachenjagd | Drachenjagd (Schwer),https://static.wikia.nocookie.net/monsterag/images/4/46/Kleiner_Prock.png/revision/latest?cb=20111112145536&path-prefix=de
+Schweinsfledermaus,Gewöhnliches Monster,Bestie,50,Drachenjagd | Drachenjagd (Schwer),https://static.wikia.nocookie.net/monsterag/images/9/9c/Schweinsfledermaus.png/revision/latest?cb=20111112145737&path-prefix=de
+Wilde Maulpflanze,Gewöhnliches Monster,Geist,51,Drachenjagd | Drachenjagd (Schwer),https://static.wikia.nocookie.net/monsterag/images/d/dc/Wilde_Maulpflanze.png/revision/latest?cb=20111112150016&path-prefix=de
+Riesenbienchen,Anführermonster,Beschworenes Monster,51,Riesenbiene,
+Hungrige Spinne,Gewöhnliches Monster,Bestie,53,Drachenjagd | Drachenjagd (Schwer),
+Große Sandratte,Gewöhnliches Monster,Beschworenes Monster,55,Drachenjagd | Drachenjagd (Schwer),
+Wahnsinnshob,Gewöhnliches Monster,Mensch,56,Drachenjagd | Drachenjagd (Schwer),
+Schwerer Oger,Gewöhnliches Monster,Beschworenes Monster,57,Drachenjagd | Drachenjagd (Schwer),
+Werbärmeister,Anführermonster,Bestie,58,Drachenjagd | Drachenjagd (Schwer),
+Hartknochenimp,Gewöhnliches Monster,Mensch,59,Drachenjagd | Drachenjagd (Schwer),
+Grabräubermeister,Anführermonster,Mensch,59,Drachenjagd | Drachenjagd (Schwer),
+Anführer der Millennium Robo,Anführermonster,Beschworenes Monster,60,Drachenjagd,
+10.000 Jahre alter Robo,Anführermonster,Beschworenes Monster,60,Drachenjagd (Schwer),
+Kampfspinne,Gewöhnliches Monster,Bestie,60,Spinnenangriff,https://static.wikia.nocookie.net/monsterag/images/4/48/Kampfspinne.png/revision/latest?cb=20111112161334&path-prefix=de
+Goblin-Großkönig,Anführermonster,Beschworenes Monster,61,Drachenjagd | Drachenjagd (Schwer),
+Gewalttätige Spinne,Gewöhnliches Monster,Bestie,61,Spinnenangriff,https://static.wikia.nocookie.net/monsterag/images/9/90/Gewaltt%C3%A4tige_Spinne.png/revision/latest?cb=20111112161549&path-prefix=de
+Schnelle Spinne,Gewöhnliches Monster,Bestie,62,Spinnenangriff,
+Desi der Babydrache,Anführermonster,Elementar Monster,63,Drachenjagd | Drachenjagd (Schwer),https://static.wikia.nocookie.net/monsterag/images/c/c2/Desi.jpg/revision/latest?cb=20160730205958&path-prefix=de
+Erzmagiebuch,Gewöhnliches Monster,Elementar Monster,63,Spinnenangriff,https://static.wikia.nocookie.net/monsterag/images/0/05/Erzmagiebuch_%28Spinnenangriff%29.png/revision/latest?cb=20120301205201&path-prefix=de
+Kannibalenspinne,Gewöhnliches Monster,Bestie,64,Spinnenangriff,
+Minispinne,Gewöhnliches Monster,Bestie,64,Spinnenangriff,
+Blitzvivi,Gewöhnliches Monster,Beschworenes Monster,65,Spinnenangriff,
+Unerbittlicher Grünling,Gewöhnliches Monster,Mensch,66,Spinnenangriff,
+Grimmige Spinne,Gewöhnliches Monster,Bestie,67,Spinnenangriff,
+Eisvivi,Gewöhnliches Monster,Beschworenes Monster,68,Spinnenangriff,https://static.wikia.nocookie.net/monsterag/images/c/c5/Eisvivi_%28Spinnenangriff%29.png/revision/latest?cb=20120213124108&path-prefix=de
+Wahnsinniger Grabräuber,Anführermonster,Mensch,69,Spinnenangriff,
+Krasse Spinne,Anführermonster,Bestie,70,Spinnenangriff,
+Chaotischer Oger,Gewöhnliches Monster,Geist,71,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/8/8f/King-Kong-Oger.png/revision/latest?cb=20171208104431&path-prefix=de
+Chaotischer Königscoll,Gewöhnliches Monster,Bestie,71,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/d/d7/King-Kong-K%C3%B6nigcoll.png/revision/latest?cb=20171208105004&path-prefix=de
+Große Spinne,Anführermonster,Bestie,73,Spinnenangriff,
+Chaotische Vampirfledermaus,Gewöhnliches Monster,Bestie,72,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/2/24/King-Kong-Fledermaus.png/revision/latest?cb=20260104192222&path-prefix=de
+Chaotischer Harkan,Gewöhnliches Monster,Beschworenes Monster,72,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/3/3d/King-Kong-Harkan.png/revision/latest?cb=20171208105057&path-prefix=de
+Chaotischer Gefangener,Gewöhnliches Monster,Mensch,73,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/5/5d/King-Kong-Gefangener.png/revision/latest?cb=20171210120628&path-prefix=de
+Chaotischer Folterer,Gewöhnliches Monster,Mensch,74,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/e/e3/King-Kong-Folterer.png/revision/latest?cb=20171210121010&path-prefix=de
+Chaotischer Karasiankrieger,Gewöhnliches Monster,Mensch,74,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/2/25/King-Kong-Soldat.png/revision/latest?cb=20260104192201&path-prefix=de
+Chaotischer Karasiantempler,Gewöhnliches Monster,Mensch,75,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/7/74/King-Kong-Templer.png/revision/latest?cb=20171210121228&path-prefix=de
+Chaotischer Rattenritter,Gewöhnliches Monster,Beschworenes Monster,76,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/5/57/King-Kong-Rattenritter.png/revision/latest?cb=20260104192008&path-prefix=de
+Chaotischer Nox,Gewöhnliches Monster,Mensch,78,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/a/a0/King-Kong-Nox.png/revision/latest?cb=20260104191911&path-prefix=de
+Chaotische Königsspinne,Gewöhnliches Monster,Bestie,78,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/3/31/King-Kong-Spinne.png/revision/latest?cb=20260104192123&path-prefix=de
+Dunkler Findling,Gewöhnliches Monster,Elementar Monster,80,Gordon,
+Dunkler Funkenhund,Gewöhnliches Monster,Bestie,80,Gordon,
+Zurückgekehrte Mara,Anführermonster,Mensch,80,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/9/90/Zur%C3%BCckgekehrte_Mara.png/revision/latest?cb=20260112111027&path-prefix=de
+Zurückgekehrter Geisterschleim,Anführermonster,Beschworenes Monster,80,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/0/04/Zur%C3%BCckgekehrter_Geisterschleim.png/revision/latest?cb=20171210121411&path-prefix=de
+Zurückgekehrter Marlone,Anführermonster,Mensch,80,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/3/38/Zur%C3%BCckgekehrter_Marlone.png/revision/latest?cb=20260104192244&path-prefix=de
+Zurückgekehrter Millennium-Robo,Anführermonster,Bestie,81,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/2/2e/Zur%C3%BCckgekehrter_Millennium-Robo.png/revision/latest?cb=20260104192141&path-prefix=de
+Gigantische Phina,Anführermonster,Beschworenes Monster,81,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/1/1b/Gigantische_Phina.png/revision/latest?cb=20260104191815&path-prefix=de
+Dunkler Juwelenwächter,Gewöhnliches Monster,Elementar Monster,81,Gordon,
+Dunkelpixy,Gewöhnliches Monster,Geist,82,Gordon,
+Gigantischer Phino,Anführermonster,Beschworenes Monster,83,Phinochaos,https://static.wikia.nocookie.net/monsterag/images/c/cd/King-Kong-Phino.png/revision/latest?cb=20260104191847&path-prefix=de
+Dunkler Orkkapitän,Gewöhnliches Monster,Beschworenes Monster,83,Gordon,
+Dunkler Naiaddämon,Gewöhnliches Monster,Untot,84,Gordon,
+Dunkle Sylphe,Gewöhnliches Monster,Geist,85,Gordon,
+Dunkler Archon,Gewöhnliches Monster,Bestie,86,Gordon,
+Dunkler Inkubus,Gewöhnliches Monster,Geist,87,Gordon,
+Dunkelnox,Elite-Monster,Mensch,88,Gordon,
+Schwarzer dunkler Inkubus,Gewöhnliches Monster,Geist,89,Gordon,
+Seelenloser Gordon,Gewöhnliches Monster,Untot,90,Gordon,
+Allianz-der-Henneath-Gegner (Kriegerin),Elite-Monster,Mensch,90 | 92 | 94 | 96 | 98,Henneath-Rebellionskrieg,
+Allianz-der-Henneath-Gegner (Priesterin),Elite-Monster,Mensch,90 | 92 | 94 | 96 | 98,Henneath-Rebellionskrieg,
+Allianz-der-Henneath-Gegner (Jägerin),Elite-Monster,Mensch,90 | 92 | 94 | 96 | 98,Henneath-Rebellionskrieg,
+Allianz-der-Henneath-Gegner (Magierin),Elite-Monster,Mensch,90 | 92 | 94 | 96 | 98,Henneath-Rebellionskrieg,
+Allianz-der-Henneath-Gegner (Krieger),Elite-Monster,Mensch,91 | 93 | 95 | 97 | 99,Henneath-Rebellionskrieg,
+Allianz-der-Henneath-Gegner (Priester),Elite-Monster,Mensch,91 | 93 | 95 | 97 | 99,Henneath-Rebellionskrieg,
+Allianz-der-Henneath-Gegner (Jäger),Elite-Monster,Mensch,91 | 93 | 95 | 97 | 99,Henneath-Rebellionskrieg,
+Allianz-der-Henneath-Gegner (Magier),Elite-Monster,Mensch,91 | 93 | 95 | 97 | 99,Henneath-Rebellionskrieg,
+Dunkle alte Steinstatue,Gewöhnliches Monster,Beschworenes Monster,92,Gordon,https://static.wikia.nocookie.net/monsterag/images/e/e6/Dunkle_alte_Steinstatue.png/revision/latest?cb=20110528145149&path-prefix=de
+Gordonmeister,Bossmonster,Untot,95,Gordon,
+Anführer der Allianz-der-Henneath-Gegner (Priester),Elite-Monster,Mensch,100,Henneath-Rebellionskrieg,
+Anführer der Allianz-der-Henneath-Gegner (Jäger),Elite-Monster,Mensch,100,Henneath-Rebellionskrieg,
+Anführer der Allianz-der-Henneath-Gegner (Magierin),Elite-Monster,Mensch,100,Henneath-Rebellionskrieg,
+Furchterregendes Skelett,Gewöhnliches Monster,Untot,103,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/a/ad/Furchterregendes_Skelett.png/revision/latest?cb=20171001214115&path-prefix=de
+Furchtloses Skelett,Gewöhnliches Monster,Untot,103,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/3/36/Furchtloses_Skelett.png/revision/latest?cb=20171001214114&path-prefix=de
+Vernichtendes Skelett,Gewöhnliches Monster,Untot,103,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/c/c9/Vernichtendes_Skelett.png/revision/latest?cb=20171001214117&path-prefix=de
+Skelettbogenschütze,Gewöhnliches Monster,Untot,103,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/7/7d/Skelettbogenschuetze_%28Bijou%29.png/revision/latest?cb=20171001214412&path-prefix=de
+Furchterregender Skelettmeister,Gewöhnliches Monster,Untot,103,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/c/c8/Furchterregender_Skelettmeister.png/revision/latest?cb=20171001214115&path-prefix=de
+Vernichtender Skelettmeister,Gewöhnliches Monster,Untot,103,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/8/8c/Vernichtender_Skelettmeister.png/revision/latest?cb=20171001214116&path-prefix=de
+Furchterregender Skelettriese,Gewöhnliches Monster,Untot,103,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/b/bb/Furchterregender_Skelettriese.png/revision/latest?cb=20171001214115&path-prefix=de
+Anführer der Allianz-der-Henneath-Gegner (Kriegerin),Elite-Monster,Mensch,110,Henneath-Rebellionskrieg,
+Kamaris der Dunkelheit,Gewöhnliches Monster,Untot,110,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/f/ff/Kamaris_der_Dunkelheit.png/revision/latest?cb=20171001214114&path-prefix=de
+Obebs Tor,Gewöhnliches Monster,Untot,110,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/9/94/Obebs_Tor.png/revision/latest?cb=20171001214113&path-prefix=de
+Kalban Obeb,Anführermonster,Untot,110,Erben von Bijou,https://static.wikia.nocookie.net/monsterag/images/8/8d/Kalban_Obeb.png/revision/latest?cb=20171001224519&path-prefix=de
+Verwalter-Krabbe,Anführermonster,Bestie,119,Versteckte Mine,
+Minen-Schleim,Gewöhnliches Monster,Beschworenes Monster,150,Versteckte Mine,
+Minen-Pinky,Gewöhnliches Monster,Geist,150,Versteckte Mine,
+Minen-Bienchen,Gewöhnliches Monster,Elementar Monster,150,Versteckte Mine,
+Minen-Kebing,Gewöhnliches Monster,Elementar Monster,150,Versteckte Mine,
+Minen-Schildie,Gewöhnliches Monster,Bestie,150,Versteckte Mine,
+Minen-Krabbe,Gewöhnliches Monster,Bestie,150,Versteckte Mine,
+Golderz-Wagen,Gewöhnliches Monster,Bestie,150,Versteckte Mine,
+Vernichter-Eisvivi,Gewöhnliches Monster,Beschworenes Monster,150,Versteckte Mine,
+Vernichter-Feuervivi,Gewöhnliches Monster,Beschworenes Monster,150,Versteckte Mine,
+Begleiteragent-Schildie,Anführermonster,Bestie,150,Versteckte Mine,
+Beobachter-Kebing,Anführermonster,Elementar Monster,150,Versteckte Mine,
+Supervisor-Feuergolem,Anführermonster,Geist,150,Versteckte Mine,
+Supervisor-Steingolem,Anführermonster,Geist,150,Versteckte Mine,
+Beobachter-Affe,Bossmonster,Bestie,150,Versteckte Mine,
+Kommandant-Eisengolem,Bossmonster,Geist,150,Versteckte Mine,
+Kebing des Unterschlupfs,Gewöhnliches Monster,Elementar Monster,20,Versteck des Marloneclans,https://static.wikia.nocookie.net/monsterag/images/a/a4/Kebing_des_Unterschlupfs.png/revision/latest?cb=20260110152639&path-prefix=de
+Grabräuber des Unterschlupfs,Gewöhnliches Monster,Mensch,21,Versteck des Marloneclans,https://static.wikia.nocookie.net/monsterag/images/7/7e/Grabr%C3%A4uber_des_Unterschlupfs.png/revision/latest?cb=20260110152651&path-prefix=de
+Magiebuch des Unterschlupfs,Gewöhnliches Monster,Elementar Monster,22,"Versteck des Marloneclans | F1, F2, H3",https://static.wikia.nocookie.net/monsterag/images/c/c0/Magiebuch_des_Unterschlupfs.png/revision/latest?cb=20260110152704&path-prefix=de
+Bogenschütze des Unterschlupfs,Gewöhnliches Monster,Mensch,23,Versteck des Marloneclans,https://static.wikia.nocookie.net/monsterag/images/0/05/Bogensch%C3%BCtze_des_Unterschlupfs.png/revision/latest?cb=20260110152711&path-prefix=de
+Megaton des Unterschlupfs,Gewöhnliches Monster,Mensch,24,Versteck des Marloneclans,https://static.wikia.nocookie.net/monsterag/images/a/a0/Megaton_des_Unterschlupfs.png/revision/latest?cb=20260110152728&path-prefix=de
+Kämpfer des Unterschlupfs,Gewöhnliches Monster,Mensch,25,Versteck des Marloneclans,https://static.wikia.nocookie.net/monsterag/images/6/67/K%C3%A4mpfer_des_Unterschlupfs.png/revision/latest?cb=20260110152719&path-prefix=de
+König Marlone,Anführermonster,Mensch,25,Versteck des Marloneclans | (F3 - F5 - C8 - E8 - I8),https://static.wikia.nocookie.net/monsterag/images/0/0d/K%C3%B6nig_Marlone.png/revision/latest?cb=20260110161359&path-prefix=de
+Verlies-Erzmagiebuch,Gewöhnliches Monster,Elementar Monster,30,Friedhof der Toten,https://static.wikia.nocookie.net/monsterag/images/a/a4/Verlies-Erzmagiebuch.png/revision/latest?cb=20171101130318&path-prefix=de
+Verlies-Spinne,Gewöhnliches Monster,Bestie,31,Friedhof der Toten,https://static.wikia.nocookie.net/monsterag/images/c/c3/Verlies-Spinne.png/revision/latest?cb=20171101140758&path-prefix=de
+Verlies-Flugstab,Gewöhnliches Monster,Elementar Monster,32,Friedhof der Toten,https://static.wikia.nocookie.net/monsterag/images/b/b1/Verlies-Flugstab.png/revision/latest?cb=20171101132731&path-prefix=de
+Verlies-Zombie,Gewöhnliches Monster,Untot,33,Friedhof der Toten,https://static.wikia.nocookie.net/monsterag/images/1/10/Verlies-Zombie.png/revision/latest?cb=20171101193304&path-prefix=de
+Verlies-Grabfuchs,Gewöhnliches Monster,Beschworenes Monster,35,Friedhof der Toten,https://static.wikia.nocookie.net/monsterag/images/a/a2/Verlies-Grabfuchs.png/revision/latest?cb=20171101194729&path-prefix=de
+Zombiekönig,Anführermonster,Untot,35,Friedhof der Toten,https://static.wikia.nocookie.net/monsterag/images/e/ed/Zombiek%C3%B6nig.png/revision/latest?cb=20171101192939&path-prefix=de
+Verlies-Knochenimp,Gewöhnliches Monster,Geist,40,Verborgener Gipfel,https://static.wikia.nocookie.net/monsterag/images/e/eb/Verlies-Knochenimp.png/revision/latest?cb=20170906221728&path-prefix=de
+Verlies-Goblin,Gewöhnliches Monster,Beschworenes Monster,41,Verborgener Gipfel,https://static.wikia.nocookie.net/monsterag/images/c/ca/Verlies-Goblin.png/revision/latest?cb=20170906221729&path-prefix=de
+Verlies-Prock,Gewöhnliches Monster,Geist,42,Verborgener Gipfel,https://static.wikia.nocookie.net/monsterag/images/9/95/Verlies-Prock.png/revision/latest?cb=20170906221728&path-prefix=de
+Verlies-Goblinschwertkämpfer,Gewöhnliches Monster,Beschworenes Monster,43,Verborgener Gipfel,https://static.wikia.nocookie.net/monsterag/images/2/22/Verlies-Goblinschwertk%C3%A4mpfer.png/revision/latest?cb=20170906221727&path-prefix=de
+Verlies-Werbär,Gewöhnliches Monster,Bestie,44,Verborgener Gipfel,https://static.wikia.nocookie.net/monsterag/images/9/9f/Verlies-Werb%C3%A4r.png/revision/latest?cb=20170906221729&path-prefix=de
+Verlies-Goblinmagier,Gewöhnliches Monster,Beschworenes Monster,45,Verborgener Gipfel,https://static.wikia.nocookie.net/monsterag/images/5/59/Verlies-Goblinmagier.png/revision/latest?cb=20170906221728&path-prefix=de
+Riesiger Goblinmagier,Anführermonster,Beschworenes Monster,45,Verborgener Gipfel,https://static.wikia.nocookie.net/monsterag/images/1/12/Riesiger_Goblinmagier.png/revision/latest?cb=20170906221730&path-prefix=de
+Geschwächter Verlies-Oger,Gewöhnliches Monster,Beschworenes Monster,50,Fesseln der Dunkelheit,
+Verlies-Königcoll,Gewöhnliches Monster,Bestie,51,Fesseln der Dunkelheit,
+Verlies-Harkan,Gewöhnliches Monster,Beschworenes Monster,52,Fesseln der Dunkelheit,
+Verlies-Vampirfledermaus,Gewöhnliches Monster,Bestie,53,Fesseln der Dunkelheit,
+Verlies-Gefangener,Gewöhnliches Monster,Mensch,54,Fesseln der Dunkelheit,
+Verlies-Folterer,Gewöhnliches Monster,Mensch,55,Fesseln der Dunkelheit,https://static.wikia.nocookie.net/monsterag/images/e/e1/Verliesfolterer.png/revision/latest?cb=20161124175926&path-prefix=de
+Folterkönig,Anführermonster,Mensch,55,Fesseln der Dunkelheit,https://static.wikia.nocookie.net/monsterag/images/9/9e/Folterk%C3%B6nigneu.png/revision/latest?cb=20161124165410&path-prefix=de
+Verlies-Pinky,Gewöhnliches Monster,Geist,61,Land der Herausforderungen,https://static.wikia.nocookie.net/monsterag/images/0/09/Verlies-Pinky.png/revision/latest?cb=20170912085103&path-prefix=de
+Verlies-Riesenpixy,Gewöhnliches Monster,Geist,62,Land der Herausforderungen,https://static.wikia.nocookie.net/monsterag/images/2/2f/Verlies-Riesenpixy.png/revision/latest?cb=20170912085050&path-prefix=de
+Verlies-Grünling,Gewöhnliches Monster,Geist,63,Land der Herausforderungen,https://static.wikia.nocookie.net/monsterag/images/6/68/Verlies-Gr%C3%BCnling.png/revision/latest?cb=20170912085039&path-prefix=de
+Verlies-Nox,Gewöhnliches Monster,Mensch,64,Land der Herausforderungen,https://static.wikia.nocookie.net/monsterag/images/2/26/Verlies-Nox.png/revision/latest?cb=20171216133657&path-prefix=de
+Verlies-Orkkapitän,Gewöhnliches Monster,Beschworenes Monster,65,Land der Herausforderungen,https://static.wikia.nocookie.net/monsterag/images/8/88/Verlies-Orkkapit%C3%A4n.png/revision/latest?cb=20171216134105&path-prefix=de
+Riesiger Orkkapitän,Anführermonster,Beschworenes Monster,65,"Land der Herausforderungen | (H2, I0, I7, F9, F5, I4)",https://static.wikia.nocookie.net/monsterag/images/3/37/Riesiger_Orkkapit%C3%A4n.png/revision/latest?cb=20171216133210&path-prefix=de
+Verlies-Kreuztrumpf,Gewöhnliches Monster,Elementar Monster,70,Trumpftrümmer,https://static.wikia.nocookie.net/monsterag/images/5/5b/Verlies-Kreuztrumpf.png/revision/latest?cb=20170915164733&path-prefix=de
+Blauer Verlies-Kreuztrumpf,Gewöhnliches Monster,Elementar Monster,71,Trumpftrümmer,https://static.wikia.nocookie.net/monsterag/images/a/a5/Blauer_Verlies-Kreuztrumpf.png/revision/latest?cb=20170915164735&path-prefix=de
+Verlies-Herztrumpf,Gewöhnliches Monster,Elementar Monster,72,Trumpftrümmer,https://static.wikia.nocookie.net/monsterag/images/0/05/Verlies-Herztrumpf.png/revision/latest?cb=20170915164735&path-prefix=de
+Verlies-Piktrumpfwache,Gewöhnliches Monster,Elementar Monster,73,Trumpftrümmer,https://static.wikia.nocookie.net/monsterag/images/a/af/Verlies-Piktrumpfwache.png/revision/latest?cb=20170915164736&path-prefix=de
+Verlies-Piktrumpf,Gewöhnliches Monster,Elementar Monster,74,Trumpftrümmer,https://static.wikia.nocookie.net/monsterag/images/0/08/Verlies-Piktrumpf.png/revision/latest?cb=20170915164735&path-prefix=de
+Verlies-Karotrumpf,Gewöhnliches Monster,Elementar Monster,75,Trumpftrümmer,https://static.wikia.nocookie.net/monsterag/images/f/fb/Verlies-Karotrumpf.png/revision/latest?cb=20170915164734&path-prefix=de
+Riesige Harpie,Anführermonster,Bestie,75,"Trumpftrümmer | A4, F9, F0, J4",https://static.wikia.nocookie.net/monsterag/images/c/c2/Riesige_Harpie.png/revision/latest?cb=20170915164736&path-prefix=de
+Flammenbienchen des Schreins,Gewöhnliches Monster,Beschworenes Monster,81,Heiliger Schrein des Hüters,https://static.wikia.nocookie.net/monsterag/images/5/50/Verlies-Flammenbienchen.png/revision/latest?cb=20170917230119&path-prefix=de
+Lavavivi des Schreins,Gewöhnliches Monster,Beschworenes Monster,82,Heiliger Schrein des Hüters,https://static.wikia.nocookie.net/monsterag/images/a/ab/Verlies-Lavavivi.png/revision/latest?cb=20170917230118&path-prefix=de
+Kernwächter des Schreins,Gewöhnliches Monster,Geist,83,Heiliger Schrein des Hüters,https://static.wikia.nocookie.net/monsterag/images/0/00/Verlies-Kernw%C3%A4chter.png/revision/latest?cb=20170917230117&path-prefix=de
+Rubinwächter des Schreins,Gewöhnliches Monster,Geist,84,Heiliger Schrein des Hüters,https://static.wikia.nocookie.net/monsterag/images/b/b2/Verlies-Rubinw%C3%A4chter.png/revision/latest?cb=20170917230118&path-prefix=de
+Kristallwächter des Schreins,Gewöhnliches Monster,Geist,85,Heiliger Schrein des Hüters,https://static.wikia.nocookie.net/monsterag/images/b/b2/Verlies-Kristallw%C3%A4chter.png/revision/latest?cb=20170917230117&path-prefix=de
+Wächtermeister,Anführermonster,Geist,86,Heiliger Schrein des Hüters,https://static.wikia.nocookie.net/monsterag/images/c/c4/Verlies-W%C3%A4chtermeister.png/revision/latest?cb=20170917230119&path-prefix=de
+Rhino des Moors,Gewöhnliches Monster,Beschworenes Monster,96,Moor der Tränen,https://static.wikia.nocookie.net/monsterag/images/7/75/Verlies-Rhino.png/revision/latest?cb=20171014122957&path-prefix=de
+Juniorkaiman des Moors,Gewöhnliches Monster,Bestie,95,Moor der Tränen,https://static.wikia.nocookie.net/monsterag/images/c/c0/Verlies-Juniorkaiman.png/revision/latest?cb=20171014122956&path-prefix=de
+Kaiman des Moors,Gewöhnliches Monster,Bestie,97,Moor der Tränen,https://static.wikia.nocookie.net/monsterag/images/e/e2/Verlies-Kaiman.png/revision/latest?cb=20171014123353&path-prefix=de
+Rhinofürst des Moors,Gewöhnliches Monster,Beschworenes Monster,98,Moor der Tränen,https://static.wikia.nocookie.net/monsterag/images/b/b6/Verlies-Rhinof%C3%BCrst.png/revision/latest?cb=20171014122957&path-prefix=de
+Laplan des Moors,Gewöhnliches Monster,Elementar Monster,99,Moor der Tränen,https://static.wikia.nocookie.net/monsterag/images/6/68/Verlies-Laplan.png/revision/latest?cb=20171014122956&path-prefix=de
+Riesiger Kaiman,Anführermonster,Bestie,100,"Moor der Tränen | (H1, I3, I5, I7, H8/9)",https://static.wikia.nocookie.net/monsterag/images/a/a5/Riesenkaiman_%28Moor_der_Tr%C3%A4nen%29.png/revision/latest?cb=20171014120545&path-prefix=de
+Imp des Lebensbaums,Gewöhnliches Monster,Geist,105,Wurzel des Baums des Lebens,https://static.wikia.nocookie.net/monsterag/images/6/6d/Imp_des_Lebensbaums.png/revision/latest?cb=20200909125247&path-prefix=de
+Bienchen des Lebensbaums,Gewöhnliches Monster,Elementar Monster,106,Wurzel des Baums des Lebens,https://static.wikia.nocookie.net/monsterag/images/3/32/Bienchen_des_Lebensbaums.png/revision/latest?cb=20200909125250&path-prefix=de
+Sektenjäger des Lebensbaums,Gewöhnliches Monster,Mensch,107,Wurzel des Baums des Lebens,https://static.wikia.nocookie.net/monsterag/images/1/10/Sektenj%C3%A4ger_des_Lebensbaums.png/revision/latest?cb=20200909125244&path-prefix=de
+Sektenfanatiker des Lebensbaums,Gewöhnliches Monster,Mensch,108,Wurzel des Baums des Lebens,https://static.wikia.nocookie.net/monsterag/images/f/fd/Sektenfanatiker_des_Lebensbaums.png/revision/latest?cb=20200909125515&path-prefix=de
+Sektenkrieger des Lebensbaums,Gewöhnliches Monster,Mensch,109,Wurzel des Baums des Lebens,https://static.wikia.nocookie.net/monsterag/images/9/99/Sektenkrieger_des_Lebensbaums.png/revision/latest?cb=20200909125241&path-prefix=de
+Sektenanführerin Magrite,Anführermonster,Mensch,110,Wurzel des Baums des Lebens,https://static.wikia.nocookie.net/monsterag/images/9/9f/Sektenanf%C3%BChrerin_Magrite.png/revision/latest?cb=20200909125501&path-prefix=de
+Phina des Abgrunds,Gewöhnliches Monster,Elementar Monster,25,Endlose Höhle,https://static.wikia.nocookie.net/monsterag/images/7/7b/Phina_des_Abgrunds.png/revision/latest?cb=20170410234638&path-prefix=de
+Phino des Abgrunds,Gewöhnliches Monster,Elementar Monster,26,Endlose Höhle,https://static.wikia.nocookie.net/monsterag/images/4/4c/Phino_des_Abgrunds.png/revision/latest?cb=20170410232114&path-prefix=de
+Prock des Abgrunds,Gewöhnliches Monster,Geist,35,Grab des Abgrundes,https://static.wikia.nocookie.net/monsterag/images/7/7e/Prock_des_Abgrunds.png/revision/latest?cb=20170411003250&path-prefix=de
+???-Krieger,Gewöhnliches Monster,Mensch,36 | 46 | 56 | 66 | 76 | 86 | 96,,
+Geist des Abgrunds,Gewöhnliches Monster,Untot,36 | 37 | 38 | 39,Grab des Abgrunds,https://static.wikia.nocookie.net/monsterag/images/d/d0/Geist_des_Abgrunds.png/revision/latest?cb=20170410235330&path-prefix=de
+???-Priester,Gewöhnliches Monster,Mensch,37 | 47 | 57 | 67 | 77 | 87 | 97,,
+???-Jäger,Gewöhnliches Monster,Mensch,38 | 48 | 58 | 68 | 78 | 98,,
+???-Magier,Gewöhnliches Monster,Mensch,39 | 49 | 59 | 69 | 79 | 88 | 89 | 99,,
+Goblinmagier des Abgrunds,Gewöhnliches Monster,Beschworenes Monster,45,Gipfel des Abgrunds,
+Goblin des Abgrunds,Gewöhnliches Monster,Beschworenes Monster,46 | 47 | 48 | 49,Gipfel des Abgrunds,
+Blitzvivi des Abgrunds,Gewöhnliches Monster,Beschworenes Monster,55,Passage des Abgrunds,https://static.wikia.nocookie.net/monsterag/images/d/d0/Blitzvivi_des_Abgrunds.png/revision/latest?cb=20171110095949&path-prefix=de
+Karasiansoldat des Abgrunds,Gewöhnliches Monster,Mensch,56 | 57 | 58 | 59,Passage des Abgrunds,https://static.wikia.nocookie.net/monsterag/images/d/d7/Karasiansoldat_des_Abgrunds.png/revision/latest?cb=20171110102611&path-prefix=de
+Pinky des Abgrunds,Gewöhnliches Monster,Geist,65,Verlies des Abgrunds,https://static.wikia.nocookie.net/monsterag/images/4/4b/Pinky_des_Abgrunds.png/revision/latest?cb=20171216122007&path-prefix=de
+Ork des Abgrunds,Gewöhnliches Monster,Mensch,66 | 67 | 68 | 69,Verlies des Abgrunds,https://static.wikia.nocookie.net/monsterag/images/e/ed/Ork_des_Abgrunds.png/revision/latest?cb=20171216120005&path-prefix=de
+Pik-Trumpf des Abgrunds,Gewöhnliches Monster,Elementar Monster,75,,
+Pik Trumpfwache des Abgrunds,Gewöhnliches Monster,Elementar Monster,76 | 77 | 78 | 79,,
+Kidmon des Abgrunds,Gewöhnliches Monster,Mensch,85,,
+Bergarbeiterskelett des Abgrunds,Gewöhnliches Monster,Untot,86 | 87 | 88 | 89,,
+Lebendes Totem des Abgrunds,Gewöhnliches Monster,Elementar Monster,95,,
+Laplan des Abgrunds,Gewöhnliches Monster,Elementar Monster,96 | 97 | 98 | 99,Höllenmoor,https://static.wikia.nocookie.net/monsterag/images/c/c6/Laplan_des_Abgrunds.png/revision/latest?cb=20261124150802&path-prefix=de
+Schattenhaftes Skelett,Gewöhnliches Monster,Untot,14,Schattenverlies | siehe Jobwechsel (Level 20),https://static.wikia.nocookie.net/monsterag/images/4/4a/Schattenhaftes_Skelett.png/revision/latest?cb=20170905102211&path-prefix=de
+Schattenhafter Kebing,Gewöhnliches Monster,Elementar Monster,14,Schattenverlies | siehe Jobwechsel (Level 20),https://static.wikia.nocookie.net/monsterag/images/4/48/Schattenhafter_Kebing.png/revision/latest?cb=20170905102211&path-prefix=de
+Schattenhafter Skelettschütze,Gewöhnliches Monster,Untot,15,Schattenverlies | siehe Jobwechsel (Level 20),https://static.wikia.nocookie.net/monsterag/images/4/4b/Schattenhafter_Skelettsch%C3%BCtze.png/revision/latest?cb=20170905102211&path-prefix=de
+Schattenhafter Marlone-Kämpfer,Gewöhnliches Monster,Mensch,16,Schattenverlies | siehe Jobwechsel (Level 20),https://static.wikia.nocookie.net/monsterag/images/d/d9/Schattenhafter_Marlone-K%C3%A4mpfer.png/revision/latest?cb=20170905102210&path-prefix=de
+Schattenhafter Marlone-Schütze,Gewöhnliches Monster,Mensch,17,Schattenverlies | siehe Jobwechsel (Level 20),https://static.wikia.nocookie.net/monsterag/images/6/68/Schattenhafter_Marlone-Sch%C3%BCtze.png/revision/latest?cb=20170905102210&path-prefix=de
+Goblin-Steinstatue,Gewöhnliches Monster,Beschworenes Monster,18,Schattenverlies | siehe Jobwechsel (Level 20),https://static.wikia.nocookie.net/monsterag/images/8/88/Goblin-Steinstatue.png/revision/latest?cb=20180822085738&path-prefix=de
+Blutiger Zombie,Gewöhnliches Monster,Untot,55,Roumen | siehe Jobwechsel (Level 60),https://static.wikia.nocookie.net/monsterag/images/9/9a/Blutiger_Zombie1.png/revision/latest?cb=20230719183307&path-prefix=de
+Echsenmensch-Jäger,Gewöhnliches Monster,Beschworenes Monster,57,Alte Elfenwälder | siehe Jobwechsel (Level 60),https://static.wikia.nocookie.net/monsterag/images/8/8c/Echsenmensch-J%C3%A4ger.png/revision/latest?cb=20170906220617&path-prefix=de
+Elfenjäger,Gewöhnliches Monster,Untot,58,Alte Elfenwälder | siehe Jobwechsel (Level 60),https://static.wikia.nocookie.net/monsterag/images/b/b4/Elfenj%C3%A4ger.png/revision/latest?cb=20170906220600&path-prefix=de
+Glücksspielsklave,Gewöhnliches Monster,Mensch,58,Vergessene Reliktstätte | siehe Jobwechsel (Level 60),
+Sklave des Jokers,Gewöhnliches Monster,Mensch,59,Vergessene Reliktstätte | siehe Jobwechsel (Level 60),
+Glücksspiel-Königsjoker,Gewöhnliches Monster,Elementar Monster,62,Vergessene Reliktstätte | siehe Jobwechsel (Level 60),https://static.wikia.nocookie.net/monsterag/images/0/06/Gl%C3%BCcksspiel-K%C3%B6nigsjoker.png/revision/latest?cb=20170906214031&path-prefix=de
+Imp des Turms,Gewöhnliches Monster,Geist,15,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/7/75/Iyzelimp.png/revision/latest?cb=20161127110200&path-prefix=de
+Gangimp des Turms,Gewöhnliches Monster,Geist,16,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/7/71/Iyzelgangimp.png/revision/latest?cb=20161127114619&path-prefix=de
+Hungriger Wolf des Turms,Gewöhnliches Monster,Bestie,17,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/5/5f/Hungriger_Wolf_des_Iyzel-Turms.png/revision/latest?cb=20161127180204&path-prefix=de
+Rattenmensch des Turms,Gewöhnliches Monster,Beschworenes Monster,18,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/8/8e/Rattenmensch_des_Iyzel-Turms.png/revision/latest?cb=20161127180925&path-prefix=de
+Eber des Turms,Gewöhnliches Monster,Bestie,19,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/7/78/Kampfeber_des_Iyzel-Turms.png/revision/latest?cb=20161127181712&path-prefix=de
+Kebing des Turms,Gewöhnliches Monster,Elementar Monster,20,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/5/51/Kebing_des_Iyzel-Turms.png/revision/latest?cb=20161127182526&path-prefix=de
+Eisenschleim des Turms,Gewöhnliches Monster,Beschworenes Monster,20 | 52,Turm von Iyzel | (5.Etage) | (20.Etage),https://static.wikia.nocookie.net/monsterag/images/d/da/Eisenschleim_des_Iyzel-Turms.png/revision/latest?cb=20160308134750&path-prefix=de
+Skelettbogenschütze des Turms,Gewöhnliches Monster,Untot,21 | 27 | 28,Turm von Iyzel | (6.Etage) | (8.Etage) | (9.Etage),https://static.wikia.nocookie.net/monsterag/images/e/e9/Skelettbogensch%C3%BCtze_des_Iyzel-Turms.png/revision/latest?cb=20161127183600&path-prefix=de
+Kamaris des Turms,Gewöhnliches Monster,Beschworenes Monster,24 | 32 | 48,Turm von Iyzel | (7.Etage) | (11.Etage) | (19.Etage),https://static.wikia.nocookie.net/monsterag/images/f/f9/Alte_Steinstatue_des_Iyzel-Turms.png/revision/latest?cb=20161130163736&path-prefix=de
+Staubgolem,Anführermonster,Geist,25,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/a/ac/Staubgolem.png/revision/latest?cb=20160308133922&path-prefix=de
+Skelett des Turms,Gewöhnliches Monster,Untot,26,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/8/86/Skelett_des_Iyzel-Turms.png/revision/latest?cb=20161127185202&path-prefix=de
+Erzmagiebuch des Turms,Gewöhnliches Monster,Elementar Monster,28 | 30,Turm von Iyzel | (9.Etage) | (10.Etage),https://static.wikia.nocookie.net/monsterag/images/b/b9/Erzmagiebuch_dey_Iyzel-Turms.png/revision/latest?cb=20161130160256&path-prefix=de
+Skelettkrieger des Turms,Gewöhnliches Monster,Untot,29,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/4/47/Skelettritter_des_Iyzel_Turms.png/revision/latest?cb=20161130161238&path-prefix=de
+Fliegender Stab des Turms,Gewöhnliches Monster,Elementar Monster,31 | 51,Turm von Iyzel | (11.Etage) | (20.Etage),https://static.wikia.nocookie.net/monsterag/images/9/92/Fliegender_Stab_des_Iyzel-Turms.png/revision/latest?cb=20161130162855&path-prefix=de
+Grabfuchs des Turms,Gewöhnliches Monster,Beschworenes Monster,34,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/5/55/Grabfuchs_des_Iyzel-Turms.png/revision/latest?cb=20161130170036&path-prefix=de
+Wilder Ödlandwolf des Turms,Gewöhnliches Monster,Bestie,35,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/2/23/Wilder_%C3%96dlandwolf_des_Iyzel-Turms.png/revision/latest?cb=20161130165737&path-prefix=de
+Steingolem,Anführermonster,Geist,35,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/d/d4/SteingolemMob.jpg/revision/latest?cb=20160308134235&path-prefix=de
+Zombie des Turms,Gewöhnliches Monster,Untot,36,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/d/dc/Zombie_des_Iyzel-Turms.png/revision/latest?cb=20161130170846&path-prefix=de
+Geist des Turms,Gewöhnliches Monster,Untot,38,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/b/b1/Geist_des_Iyzel-Turms.png/revision/latest?cb=20161130171515&path-prefix=de
+Eisvivi des Turms,Gewöhnliches Monster,Beschworenes Monster,39,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/f/f5/Eisvivi_des_Iyzel-Turms.png/revision/latest?cb=20161130172415&path-prefix=de
+Prock des Turms,Gewöhnliches Monster,Geist,41,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/7/76/Prock_des_Iyzel-Turms.png/revision/latest?cb=20161130173148&path-prefix=de
+Spinne des Turms,Gewöhnliches Monster,Bestie,42 | 45,Turm von Iyzel | (15.Etage) | (17.Etage),https://static.wikia.nocookie.net/monsterag/images/0/0a/Spinne_des_Iyzel-Turms.png/revision/latest?cb=20161130174012&path-prefix=de
+Königsspinne des Turms,Gewöhnliches Monster,Bestie,43,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/0/0e/K%C3%B6nigsspinne_des_Iyzel_Turms.png/revision/latest?cb=20161130174556&path-prefix=de
+Giftgolem,Anführermonster,Geist,45,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/6/66/Giftgolem.png/revision/latest?cb=20160308125321&path-prefix=de
+Königscoll des Turms,Gewöhnliches Monster,Bestie,47,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/7/78/K%C3%B6nig-Coll_des_Iyzel-Turms.png/revision/latest?cb=20161130175310&path-prefix=de
+Eisengolem,Bossmonster,Geist,55,Turm von Iyzel,https://static.wikia.nocookie.net/monsterag/images/c/c0/Eisengolem.jpg/revision/latest?cb=20161127140239&path-prefix=de
+Dickhäutige Maulpflanze,Gewöhnliches Monster,Geist,69,Kristallschloss,
+Dunkle Vampirfledermaus,Gewöhnliches Monster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/0/07/Dunkle_Magische_Vampirfledermaus.png/revision/latest?cb=20180107155612&path-prefix=de
+Dunkle Maulpflanze,Gewöhnliches Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/d/dd/Dunkle_Maulpflanze.png/revision/latest?cb=20230729000707&path-prefix=de
+Dunkle Pinky,Gewöhnliches Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/9/92/Dunkle_Pinky.png/revision/latest?cb=20180107161840&path-prefix=de
+Dunkle Zauberfledermaus,Gewöhnliches Monster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/5/5b/Dunkle_Zauberfledermaus.png/revision/latest?cb=20180107154622&path-prefix=de
+Dunkler Archon,Gewöhnliches Monster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/8/8e/Dunkler_Archon_%28Kristallschloss%29.png/revision/latest?cb=20180121093455&path-prefix=de
+Dunkler Juwelenwächter,Gewöhnliches Monster,Elementar Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/af/Dunkler_Juwelenw%C3%A4chter_%28Kristallschloss%29.png/revision/latest?cb=20230728180313&path-prefix=de
+Dunkler legendärer Baum,Gewöhnliches Monster,Geist,69,Kristallschloss,
+Dunkler Magiestab,Gewöhnliches Monster,Elementar Monster,69,Kristallschloss,
+Dunkler Marloneschütze,Gewöhnliches Monster,Mensch,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/9/91/Dunkler_Marlonesch%C3%BCtze.png/revision/latest?cb=20230728175303&path-prefix=de
+Dunkle Pixy,Gewöhnliches Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/e/ec/Dunkle_Pixy.png/revision/latest?cb=20180107162500&path-prefix=de
+Dunkler Ork,Gewöhnliches Monster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/5/5f/Dunkler_Ork.png/revision/latest?cb=20230728202518&path-prefix=de
+Dunkles Seelenskelett,Gewöhnliches Monster,Untot,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/2/23/Dunkles_Seelenskelett.png/revision/latest?cb=20230728192130&path-prefix=de
+Dunkler Skelettkrieger,Gewöhnliches Monster,Untot,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/a2/Dunkler_Skelettkrieger.png/revision/latest?cb=20230728192210&path-prefix=de
+Dunkler Zombie,Gewöhnliches Monster,Untot,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/8/81/Dunkler_Zombie.png/revision/latest?cb=20120301185321&path-prefix=de
+Goblinjuwelenwächter,Gewöhnliches Monster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/8/89/Goblinjuwelenw%C3%A4chter.png/revision/latest?cb=20230728194758&path-prefix=de
+Juwelensuchender Grabräuber,Gewöhnliches Monster,Mensch,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/a2/Juwelensuchender_Grabr%C3%A4uber.png/revision/latest?cb=20230728194824&path-prefix=de
+Orkflüchtling,Gewöhnliches Monster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/af/Orkfl%C3%BCchtling.png/revision/latest?cb=20180107163249&path-prefix=de
+Orkjäger,Gewöhnliches Monster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/4/4b/Orkjaeger_%28Schloss%29.png/revision/latest?cb=20120209105501&path-prefix=de
+Lichtsäule des Turms,Gewöhnliches Monster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/3/3d/Lichts%C3%A4ule_des_Turms.png/revision/latest?cb=20230728211757&path-prefix=de
+Dunkle Turmwache Kamaris,Gewöhnliches Monster,Beschworenes Monster,69,Kristallschloss,
+Dunkle Sylphe,Elite-Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/f/f7/Dunkle_Sylphe_%28Kristallschloss%29.png/revision/latest?cb=20230728185601&path-prefix=de
+Dunkelgoldener Juwelenwächter,Elite-Monster,Elementar Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/d/d9/Dunkelgoldener_Juwelenw%C3%A4chter.png/revision/latest?cb=20230728220758&path-prefix=de
+Dunkler Echsenmann,Elite-Monster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/d/d1/Dunkler_Echsenmann.png/revision/latest?cb=20230729003508&path-prefix=de
+Dunkler Echsenkommandant,Elite-Monster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/aa/Dunkler_Echsenkommandant.png/revision/latest?cb=20230729010514&path-prefix=de
+Dunkler Scharfschütze,Elite-Monster,Untot,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/6/69/Dunkler_Ein-Schuss-Ein-Treffer.png/revision/latest?cb=20180121091025&path-prefix=de
+Dunkler Findling,Elite-Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/f/fb/Dunkler_Findling_%28Kristallschloss%29.png/revision/latest?cb=20230729011826&path-prefix=de
+Dunkler Funkenhund,Elite-Monster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/e/e9/Dunkler_Funkenhund_%28Kristallschloss%29.png/revision/latest?cb=20230728222233&path-prefix=de
+Dunkler Grünling,Elite-Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/c/c7/Dunkler_Gr%C3%BCnling.png/revision/latest?cb=20230728185219&path-prefix=de
+Dunkler Navar,Elite-Monster,Mensch,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/d/db/Dunkler_Navar.png/revision/latest?cb=20230728200617&path-prefix=de
+Dunkler Pilz,Elite-Monster,Elementar Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/f/f7/Dunkler_Pilz.png/revision/latest?cb=20230728230956&path-prefix=de
+Dunkler Skelettbogenschütze,Elite-Monster,Untot,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/f/f0/Dunkler_Skelett-Bogensch%C3%BCtze.png/revision/latest?cb=20180121090510&path-prefix=de
+Dunkler Skelettritter,Elite-Monster,Untot,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/0/00/Dunkler_Skelettritter_%28Schloss%29.png/revision/latest?cb=20230724210700&path-prefix=de
+Harter Findling,Elite-Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/3/3c/Harter_Findling.png/revision/latest?cb=20180121094633&path-prefix=de
+Harter roter Findling,Elite-Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/e/e9/Harter_roter_Findling.png/revision/latest?cb=20180121095114&path-prefix=de
+Dunkler Findling,Elite-Monster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/5/5f/Dunkler_Findling_%28Kommandant%29.png/revision/latest?cb=20230729011802&path-prefix=de
+Kommandant der Orkflüchtlinge,Elite-Monster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/3/39/Kommandant_der_Orkfl%C3%BCchtlinge.png/revision/latest?cb=20180107163644&path-prefix=de
+Kommandant der Orkjäger,Elite-Monster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/ab/Kommandant_der_Orkj%C3%A4ger.png/revision/latest?cb=20230728183010&path-prefix=de
+Magieresistente Fledermaus,Elite-Monster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/8/89/Magieresistente_Fledermaus.png/revision/latest?cb=20230729013042&path-prefix=de
+Magieresistenter Goblin,Elite-Monster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/a1/Magieresistenter_Goblin.png/revision/latest?cb=20180107160654&path-prefix=de
+Magieresistenter Grabräuber,Elite-Monster,Mensch,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/6/63/Magieresistenter_Grabr%C3%A4uber.png/revision/latest?cb=20180107161027&path-prefix=de
+Magische Vampirfledermaus,Elite-Monster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/3/39/Magische_Vampirfledermaus.png/revision/latest?cb=20230729013203&path-prefix=de
+Dunkler Skelettritterkommandant,Elite-Monster,Untot,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/c/ca/Dunkler_Skelettritterkommandant.png/revision/latest?cb=20230724212510&path-prefix=de
+Attentäter-Marlone,Anführermonster,Mensch,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/5/5b/Attent%C3%A4ter-Marlone.png/revision/latest?cb=20180121092258&path-prefix=de
+Dunkler Königspilz,Anführermonster,Elementar Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/5/5d/Dunkler_K%C3%B6nigspilz.png/revision/latest?cb=20230728231046&path-prefix=de
+Dunkler Waldläufer,Anführermonster,Untot,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/2/2c/Dunkler_Waldl%C3%A4ufer.png/revision/latest?cb=20230728225017&path-prefix=de
+Dunkle Riesenmaulpflanze,Anführermonster,Geist,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/a7/Dunkle_Riesenmaulpflanze.png/revision/latest?cb=20230729000730&path-prefix=de
+Riesiger dunkler Archon,Anführermonster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/e/ed/Riesiger_Dunkler_Archon.png/revision/latest?cb=20180121093924&path-prefix=de
+Riesiger dunkler Funkenhund,Anführermonster,Bestie,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/3/3c/Riesiger_dunkler_Funkenhund.png/revision/latest?cb=20230728222257&path-prefix=de
+Riesiger Goldjuwelenwächter,Anführermonster,Elementar Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/0/0d/Riesiger_Goldjuwelenw%C3%A4chter.png/revision/latest?cb=20230728220827&path-prefix=de
+Riesiger Juwelenwächter,Anführermonster,Elementar Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/6/69/Riesiger_Juwelenw%C3%A4chter.png/revision/latest?cb=20230728180950&path-prefix=de
+Verfluchter dunkler Navar,Anführermonster,Mensch,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/6/6d/Verfluchter_dunkler_Navar.png/revision/latest?cb=20230728200640&path-prefix=de
+Verfluchter dunkler Ork,Anführermonster,Beschworenes Monster,69,Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/7/71/Verfluchter_dunkler_Ork.png/revision/latest?cb=20230728202540&path-prefix=de
+Echsenmann,Bossmonster,Bestie,69,Kristallschloss (10. Ebene) | Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/c/ca/Echsenmann_%28Kristallschloss%29.png/revision/latest?cb=20120308091424&path-prefix=de
+Juwelengolem,Bossmonster,Geist,69,Kristallschloss (10. Ebene) | Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/a/a2/Juwelengolem.png/revision/latest?cb=20170908135520&path-prefix=de
+Großork,Bossmonster,Beschworenes Monster,69,Kristallschloss (10. Ebene) | Kristallschloss,https://static.wikia.nocookie.net/monsterag/images/8/8e/Gro%C3%9Fork.png/revision/latest?cb=20230728214710&path-prefix=de
+Calerben des Drachengrabs,Gewöhnliches Monster,Geist,83,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/7/7f/Calerben_des_Drachengrabs.png/revision/latest?cb=20180223194854&path-prefix=de
+Feuershella des Drachengrabs,Gewöhnliches Monster,Geist,84,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/9/96/Feuershella_des_Drachengrabs.png/revision/latest?cb=20180223194855&path-prefix=de
+Flammengeist des Drachengrabs,Gewöhnliches Monster,Elementar Monster,84,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/e/e0/Flammengeist_des_Drachengrabs.png/revision/latest?cb=20180223194856&path-prefix=de
+Gargoyle des Drachengrabs,Gewöhnliches Monster,Bestie,84,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/3/31/Gargoyle_des_Drachengrabs.png/revision/latest?cb=20180223194856&path-prefix=de
+Kruger des Drachengrabs,Gewöhnliches Monster,Bestie,85,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/9/9c/Kruger_des_Drachengrabs.png/revision/latest?cb=20180223194857&path-prefix=de
+Nerpa des Drachengrabs,Gewöhnliches Monster,Geist,88,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/b/b6/Nerpa_des_Drachengrabs.png/revision/latest?cb=20180223194858&path-prefix=de
+Riesenmagmaton des Drachengrabs,Elite-Monster,Elementar Monster,90,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/f/fc/Riesenmagmaton_des_Drachengrabs.png/revision/latest?cb=20180223194858&path-prefix=de
+Matschmensch des Drachengrabs,Elite-Monster,Elementar Monster,90,Drachengrab,
+Feuertitan des Drachengrabs,Elite-Monster,Geist,90,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/6/6b/Feuertitan_des_Drachengrabs.png/revision/latest?cb=20180223194855&path-prefix=de
+Wiesel des Drachengrabs,Elite-Monster,Bestie,90,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/7/77/Wiesel_des_Drachengrabs.png/revision/latest?cb=20180223194859&path-prefix=de
+Phantom Cornelius,Anführermonster,Bestie,95,Drachengrab,https://static.wikia.nocookie.net/monsterag/images/a/aa/Phantom_Cornelius.png/revision/latest?cb=20170928182711&path-prefix=de
+Nest-Juniorkaiman,Elite-Monster,Bestie,95,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/3/32/Nest_Kaiman_Junior.png/revision/latest?cb=20120301201620&path-prefix=de
+Nest-Fledermaus,Elite-Monster,Bestie,95,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/c/c2/Nest-Fledermaus.png/revision/latest?cb=20120301201621&path-prefix=de
+Nest-Schildie,Elite-Monster,Bestie,95,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/6/6b/Nestschildie.png/revision/latest?cb=20120301201621&path-prefix=de
+Nest-Riesenkaiman,Elite-Monster,Bestie,96,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/9/90/Nest-Riesenkaiman.png/revision/latest?cb=20120301201622&path-prefix=de
+Nest-Krabbe,Elite-Monster,Bestie,97,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/a/ae/Nest-Krabbe.png/revision/latest?cb=20120301201622&path-prefix=de
+Nestwache,Elite-Monster,Bestie,97,Leviathan Nest,
+Nest-Alki,Elite-Monster,Geist,98,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/4/47/Nest-Alki.png/revision/latest?cb=20120301201621&path-prefix=de
+Nest-Baridon,Elite-Monster,Geist,98,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/f/fd/Nest-Baridon.png/revision/latest?cb=20120301201623&path-prefix=de
+Nest-Wiesel,Elite-Monster,Bestie,98,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/2/2d/Nest-Wiesel.png/revision/latest?cb=20120301201623&path-prefix=de
+Nest-Gargoyle,Elite-Monster,Bestie,96,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/a/a4/Nest-Gargoyle.png/revision/latest?cb=20120301202404&path-prefix=de
+Königsschildie,Anführermonster,Bestie,100,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/9/9b/Koenigsschildie_%28Nest%29.png/revision/latest?cb=20120210081702&path-prefix=de
+Königskrabbe,Anführermonster,Bestie,100,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/5/53/Koenigskrabbe_%28Nest%29.png/revision/latest?cb=20120301202405&path-prefix=de
+Ei des Leviathan,-,-,100,Leviathan Nest,
+Nestwächter,Elite-Monster,Bestie,100,Leviathan Nest,
+Bösartiger Leviathan,Anführermonster,Geist,100,Leviathan Nest,https://static.wikia.nocookie.net/monsterag/images/0/0c/Boesartiger_Leviathan.png/revision/latest?cb=20120301202405&path-prefix=de
