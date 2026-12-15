@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 272" width="320" height="272">
+  <defs>
+    <radialGradient id="aura">
+      <stop offset=".35" stop-color="#fce2ff"/>
+      <stop offset=".57" stop-color="#c682ff"/>
+      <stop offset=".8" stop-color="#9043f7" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#934cfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rays" gradientUnits="userSpaceOnUse" cx="160" cy="142" r="152">
+      <stop offset=".45" stop-color="#fff4d6"/>
+      <stop offset=".68" stop-color="#ffa5e1" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#b077ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="jelly" x2=".28" y2="1">
+      <stop stop-color="#402568"/>
+      <stop offset=".44" stop-color="#1b113d"/>
+      <stop offset=".82" stop-color="#100c28"/>
+      <stop offset="1" stop-color="#321853"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".65" y2="1">
+      <stop stop-color="#ffdcfd"/>
+      <stop offset=".55" stop-color="#fff9ff"/>
+      <stop offset="1" stop-color="#d8aaff"/>
+    </linearGradient>
+    <path id="star" d="M0-15Q1-2 11 0Q1 2 0 15Q-1 2-11 0Q-1-2 0-15"/>
+    <path id="body" d="M70 169C86 152 81 126 107 101C130 79 156 85 168 58Q172 47 181 54C194 65 193 81 205 91C234 114 227 144 251 162C274 180 266 201 237 201C219 201 213 214 183 211C160 208 145 222 116 211C91 202 72 211 59 197Q48 184 70 169Z"/>
+  </defs>
+
+  <ellipse cx="160" cy="139" rx="157" ry="131" fill="url(#aura)"/>
+  <path fill="url(#rays)" d="M160 142L4 149L7 115ZM160 142L19 87L39 66ZM160 142L56 30L86 16ZM160 142L103 10L119 7ZM160 142L134 5L167 8ZM160 142L207 3L234 21ZM160 142L270 20L293 50ZM160 142L306 69L320 95ZM160 142L316 114L317 145ZM160 142L313 164L306 184ZM160 142L303 206L271 228ZM160 142L251 245L236 249ZM160 142L74 245L54 233ZM160 142L25 217L7 181Z"/>
+  <g fill="none" stroke="#f8cfff">
+    <circle cx="160" cy="136" r="106" stroke-dasharray="65 14 114 27 119 110" opacity=".58"/>
+    <circle cx="160" cy="136" r="114" stroke-dasharray="5 6" opacity=".38"/>
+    <path d="M69 62Q97 25 147 20M269 103Q276 118 276 136M41 145Q39 126 45 108" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <ellipse cx="160" cy="232" rx="78" ry="10" fill="#190c32" opacity=".56"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M87 220C34 226 51 239 138 241M185 241C260 240 277 226 237 222" stroke="#cb97ff" stroke-width="3"/>
+    <path d="M102 233Q158 239 219 231M79 243L96 245M211 246L231 243" stroke="#ffe0fc" stroke-width="2.5"/>
+  </g>
+  <g fill="#ffefb0">
+    <use href="#star" transform="translate(78 72) scale(1.2)"/>
+    <use href="#star" transform="translate(268 152)"/>
+    <use href="#star" transform="translate(216 61) scale(.7)"/>
+    <use href="#star" transform="translate(42 163) scale(.6)"/>
+  </g>
+  <g fill="url(#jelly)" stroke="url(#rim)" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M73 144C68 124 63 107 47 109C28 115 42 134 73 144Z"/>
+    <path d="M236 115C240 95 245 75 261 78C280 85 263 107 236 115Z"/>
+    <circle cx="100" cy="53" r="6"/>
+    <circle cx="284" cy="122" r="8"/>
+    <ellipse cx="35" cy="194" rx="9" ry="7" transform="rotate(-32 35 194)"/>
+    <use href="#body" stroke-width="5"/>
+  </g>
+  <path d="M72 179C97 149 80 106 151 87C96 109 106 149 72 179Z" fill="#8d5be1"/>
+  <path d="M185 85C192 98 215 104 223 146C212 118 191 119 185 85Z" fill="#7345b9"/>
+  <path d="M68 191C83 201 111 192 127 202Q113 197 99 199Q75 202 68 191M176 203C212 203 227 187 248 191C220 193 213 208 176 203Z" fill="#ad76eb"/>
+  <g fill="#f3d9ff">
+    <ellipse cx="110" cy="115" rx="5" ry="11" transform="rotate(37 110 115)"/>
+    <ellipse cx="126" cy="101" rx="4" ry="3" transform="rotate(-30 126 101)"/>
+    <ellipse cx="49" cy="118" rx="4" ry="3"/>
+    <ellipse cx="256" cy="89" rx="4" ry="6" transform="rotate(36 256 89)"/>
+  </g>
+  <g transform="rotate(7 163 144)">
+    <path d="M137 126C140 95 192 94 191 124C190 142 164 141 164 159" fill="none" stroke="#fff4de" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="164" cy="182" r="9" fill="#fff4de"/>
+  </g>
+</svg>
