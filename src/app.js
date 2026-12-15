@@ -1,4 +1,4 @@
-import { compareMonster, createMonsterCatalog, dailyAnswer, dayKey, parseMonsters, searchKey } from './monster.js';
+import { compareMonster, createMonsterPuzzle, dailyAnswer, dayKey, parseMonsters, searchKey } from './monster.js';
 import { commonMonsters, compareArea, createAreaCatalog } from './area.js';
 import { createResultLink, maxSharedAttempts, readResultLink, solvedLabel } from './result-link.js';
 import { shareEndpoint } from './result-config.js';
@@ -8,11 +8,7 @@ const categories = {
   monster: {
     noun: 'Monster',
     icon: monster => portrait(monster, 'Porträt von '),
-    catalog(records) {
-      const { monsters: entries, byId } = createMonsterCatalog(records);
-      // Keep the original day sequence, even for deduplicated choices.
-      return { entries, byId, pool: records };
-    },
+    catalog: createMonsterPuzzle,
     compare: compareMonster,
     fields: [
       { key: 'rank', label: 'Klasse', value: monster => monster.rank },
@@ -229,7 +225,7 @@ async function start() {
   const response = await fetch(new URL('../data/monster.csv', import.meta.url));
   if (!response.ok) throw new Error('Monsterdaten konnten nicht geladen werden.');
   const records = parseMonsters(await response.text());
-  const { entries, byId: entriesById, pool = entries } = category.catalog(records);
+  const { entries, byId: entriesById, answer = dailyAnswer(entries, date, categoryKey) } = category.catalog(records, date);
   if (!entries.length) throw new Error('Keine Einträge für ' + categoryKey);
 
   const grouped = new Map();
@@ -240,7 +236,6 @@ async function start() {
   }
   const searchable = [...grouped].map(([key, variants]) => ({ key, name: variants[0].name, variants }));
   const collator = new Intl.Collator('de', { numeric: true, sensitivity: 'base' });
-  const answer = entriesById.get(dailyAnswer(pool, date, categoryKey).id);
   const guesses = storedGuesses(storageKey, entriesById);
   let matching = [];
   let activeIndex = -1;

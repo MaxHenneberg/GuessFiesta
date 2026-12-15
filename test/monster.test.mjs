@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { compareLevels, compareMonster, createMonsterCatalog, dailyAnswer, dayKey, parseCsv, parseMonsters, searchKey } from '../src/monster.js';
+import { compareLevels, compareMonster, createMonsterCatalog, createMonsterPuzzle, dailyAnswer, dayKey, parseCsv, parseMonsters, searchKey } from '../src/monster.js';
 
 const monsters = parseMonsters(await readFile(new URL('../data/monster.csv', import.meta.url), 'utf8'));
 
@@ -22,6 +22,36 @@ test('the Crawler snapshot retains duplicates, multiple levels and source portra
   assert.equal(monsters.find(monster => monster.name === 'Königskrabbe' && monster.levels[0] === 8).image, '');
   assert.match(monsters.find(monster => monster.name === 'Schleim').image, /^https:\/\/static\.wikia\.nocookie\.net\//);
   assert.equal(searchKey('SKELETTBOGENSCHÜTZE'), searchKey('Skelettbogenschuetze'));
+});
+
+test('only the monster puzzle excludes Kingdom Quest variants from choices and saved IDs', () => {
+  const { entries, byId } = createMonsterPuzzle(monsters, '2026-04-06');
+  assert.equal(byId.size, 586);
+  assert.equal(entries.length, 585);
+  const locations = new Set(entries.flatMap(entry => entry.locations));
+  for (const quest of [
+    'Versteckte Mine', 'Seine Schleimheit', 'Marapiraten', 'Goldene Hügel', 'Millenium Robo',
+    'Riesenbiene', 'Drachenjagd', 'Drachenjagd (Schwer)', 'Spinnenangriff', 'Phinochaos',
+    'Gordon', 'Henneath-Rebellionskrieg', 'Erben von Bijou',
+  ]) assert.equal(locations.has(quest), false, quest);
+  assert.deepEqual(entries.filter(entry => entry.name === 'Skelettbogenschütze').map(entry => entry.levels), [[25]]);
+  assert.deepEqual(entries.filter(entry => entry.name === 'Orkjäger').map(entry => entry.levels), [[63], [69]]);
+  assert.equal(entries.some(entry => entry.name === 'Powerschleim'), false);
+  assert.equal(monsters.length, 738);
+});
+
+test('only excluded daily answers are replaced, using the playable choices', () => {
+  const day = '2026-12-15';
+  const old = dailyAnswer(monsters, day);
+  assert.deepEqual(old.locations, ['Seine Schleimheit']);
+  const { entries, byId, answer } = createMonsterPuzzle(monsters, day);
+  assert.equal(byId.has(old.id), false);
+  assert.equal(answer, dailyAnswer(entries, day));
+  assert.equal(answer.name, 'Geschwächter Verlies-Oger');
+  for (const regularDay of ['2026-04-06', '2026-01-14', '2026-12-11']) {
+    const puzzle = createMonsterPuzzle(monsters, regularDay);
+    assert.equal(puzzle.answer, puzzle.byId.get(dailyAnswer(monsters, regularDay).id));
+  }
 });
 
 test('level direction and inclusive ten percent are relative to the target', () => {

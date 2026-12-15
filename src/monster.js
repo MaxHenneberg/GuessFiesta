@@ -108,6 +108,24 @@ export function createMonsterCatalog(records) {
   return { monsters, byId };
 }
 
+// Match the Fundort of each variant, never the monster's name.
+// https://fiesta-online.fandom.com/de/wiki/Kingdom_Quests
+const kingdomQuests = new Set([
+  'Versteckte Mine', 'Seine Schleimheit', 'Marapiraten', 'Goldene Hügel', 'Sorahs Katakomben',
+  'Millenium Robo', 'Riesenbiene', 'Drachenjagd', 'Drachenjagd (Schwer)', 'Spinnenangriff',
+  'Phinochaos', 'Gordon', 'Henneath-Rebellionskrieg', 'Erben von Bijou', 'Zorn des Schleimkaisers',
+  'Bijous Heiligtum', 'Collisios Heiligtum', 'Schlachtfeld des Frühlings',
+]);
+
+export function createMonsterPuzzle(records, day) {
+  const regular = records.filter(monster => !monster.locations.some(location => kingdomQuests.has(location)));
+  const { monsters: entries, byId } = createMonsterCatalog(regular);
+  // Keep the existing daily sequence wherever the scheduled variant is still playable.
+  const scheduled = dailyAnswer(records, day);
+  const answer = byId.get(scheduled?.id) ?? dailyAnswer(entries, day);
+  return { entries, byId, answer };
+}
+
 export function searchKey(value) {
   return value.toLocaleLowerCase('de')
     .replaceAll('ß', 'ss')

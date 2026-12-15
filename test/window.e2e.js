@@ -41,7 +41,7 @@ test('the title bar opens the current puzzle instructions by keyboard', async ({
 test('validation stays clear of suggestions and window controls fit at narrow widths', async ({ page }) => {
   await page.goto('./');
   const search = page.getByRole('combobox', { name: 'Dein Tipp' });
-  await search.fill('Skelettbogensch');
+  await search.fill('Orkjäg');
   await search.press('Enter');
   const message = page.locator('#search-message');
   await expect(message).toHaveText('Wähle ein Monster aus den Vorschlägen.');
@@ -64,11 +64,11 @@ test('the selected variant wraps inside the native control and clears on a new g
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
   const search = page.getByRole('combobox', { name: 'Dein Tipp' });
-  await search.fill('Skelettbogenschütze');
+  await search.fill('Orkjäger');
   await search.press('Enter');
   const select = page.getByRole('combobox', { name: 'Variante' });
   const value = page.locator('#selected-variant');
-  const option = select.locator('option').filter({ hasText: /Level 30.*Goldene Hügel/ });
+  const option = select.locator('option').filter({ hasText: /Level 69.*Kristallschloss/ });
   await select.selectOption(await option.getAttribute('value'));
   await expect(value).toHaveText(await option.innerText());
   for (const width of [320, 390, 1440]) {
@@ -84,7 +84,8 @@ test('the selected variant wraps inside the native control and clears on a new g
     });
     expect(layout).toEqual({ fits: true, wraps: width < 400 });
   }
-  await select.press('ArrowDown');
+  await select.press('ArrowUp');
+  await expect(value).toContainText('Level 63');
   await expect(value).toHaveText(await select.locator('option:checked').innerText());
   await search.fill('Königskrabbe');
   await search.press('Enter');
