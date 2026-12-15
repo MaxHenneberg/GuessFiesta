@@ -7,4 +7,4 @@ const result = readResultLink(new URL(location.href));
 shared.hidden = !result;
 invalid.hidden = Boolean(result);
 // The markup uses only the validated date, row count and booleans from the URL.
-if (result) shared.innerHTML = resultMarkup(result);
+if (result) shared.innerHTML = resultMarkup(result, document.body.dataset.category);
