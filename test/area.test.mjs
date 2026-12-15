@@ -74,7 +74,7 @@ test('area shares select the correct category with or without a configured worke
   assert.equal(createResultLink(base, '2026-12-08', rows, '', 'gebiete'),
     base + 'ergebnis/gebiete.html?r=v1.2026-12-08.f');
   assert.equal(createResultLink(base, '2026-12-08', rows, 'https://external.test/', 'gebiete'),
-    'https://external.test/?p=5&kategorie=gebiete&r=v1.2026-12-08.f&card=3');
+    'https://external.test/?p=5&kategorie=gebiete&r=v1.2026-12-08.f&card=4');
 });
 
 test('all maps have a separate Wiki loading screen, including names with special characters and aliases', () => {

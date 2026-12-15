@@ -1,5 +1,5 @@
 export const maxSharedAttempts = 1000;
-export const shareCardRevision = '3';
+export const shareCardRevision = '4';
 
 function validDate(date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;

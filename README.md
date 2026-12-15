@@ -44,4 +44,6 @@ Beide Kategorien verwenden denselben Ergebnisdienst. Der Parameter `kategorie=ge
 
 Der Fetch-Handler unter worker/index.js erzeugt die Ergebnisseite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png zeigt das GuessFiesta-Logo und die roten und grünen Felder aus dem Ergebnislink. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
+Nach Änderungen an `favicon.png` mit installiertem Playwright-Chromium einmal `node scripts/build-preview-brand.mjs` ausführen. Das Skript erzeugt `worker/preview-brand.js` mit dem Icon und dem Schriftzug. Für neue Link- und Bildadressen danach `shareCardRevision` in `src/result-link.js` erhöhen. Bereits verschickte Links zum Ergebnisdienst funktionieren weiterhin.
+
 Die GitHub-Actions-Repositoryvariable RESULT_SHARE_ENDPOINT verweist auf den öffentlich bereitgestellten Handler. Bei Änderungen am Handler zuerst den Worker aktualisieren, anschließend den Build veröffentlichen. Ohne diese Einstellung erzeugt der Build Links zu den statischen Seiten `ergebnis/monster.html` und `ergebnis/gebiete.html`. Alte statische Links bleiben aufrufbar. Für eine dynamische Bildkarte in Discord das Ergebnis mit dem neuen Link erneut teilen.

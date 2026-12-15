@@ -5,9 +5,9 @@ export const previewHeight = 600;
 const maxVisibleRows = 16;
 
 const palette = {
-  backdrop: [16, 19, 31],
-  frame: [57, 67, 94],
-  surface: [24, 29, 44],
+  backdrop: [8, 14, 39],
+  frame: [190, 172, 120],
+  surface: [16, 25, 51],
   greenRim: [43, 116, 87],
   green: [80, 196, 128],
   greenTop: [124, 224, 169],

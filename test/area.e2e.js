@@ -94,7 +94,7 @@ test('Discord and X share the same area card and link back to the area puzzle', 
   await page.reload();
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   const link = await page.evaluate(() => window.copiedShare);
-  expect(link).toBe('https://result.example.test/?p=1&kategorie=gebiete&r=v1.2026-12-08.af&card=3');
+  expect(link).toBe('https://result.example.test/?p=1&kategorie=gebiete&r=v1.2026-12-08.af&card=4');
   const intent = new URL(await page.getByRole('link', { name: 'Auf Twitter/X teilen' }).getAttribute('href'));
   expect(intent.searchParams.get('url')).toBe(link);
   expect(intent.searchParams.get('text')).toContain('GuessFiesta · Gebiete');
@@ -110,7 +110,7 @@ test('Discord and X share the same area card and link back to the area puzzle', 
   await page.goto(link);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'GuessFiesta · Gebiete');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',
-    'https://result.example.test/preview.png?r=v1.2026-12-08.af&card=3');
+    'https://result.example.test/preview.png?r=v1.2026-12-08.af&card=4');
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
   await expect(page.getByText('Gelöst in 2 Versuchen.')).toBeVisible();
   await expect(page.getByText(/Sandbucht|Nebelwald/)).toHaveCount(0);

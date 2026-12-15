@@ -46,7 +46,7 @@ function documentFor(url, result, category) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131f">
+  <meta name="theme-color" content="#080e27">
   <meta name="robots" content="noindex">
   ${result ? socialMetadata(url, result, label) : ''}
   <title>${title} · GuessFiesta</title>
