@@ -4,7 +4,7 @@ export const shareCardRevision = '4';
 export const resultCategories = {
   monster: { label: 'Monster', columns: ['Klasse', 'Typ', 'Level', 'Fundort'] },
   gebiete: { label: 'Gebiete', columns: ['Typ', 'Level', 'Arten', 'Monster'] },
-  skill: { label: 'Skill', columns: ['Klasse', 'Art', 'Lernlevel', 'Abklingzeit'] },
+  skill: { label: 'Skill', columns: ['Klasse', 'Buchstaben', 'Lernlevel', 'Abklingzeit'] },
 };
 
 export function gameSuffix(category) {
