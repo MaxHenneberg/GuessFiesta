@@ -1,6 +1,5 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { parseMonsters } from '../src/monster.js';
-import { gameSuffix, resultCategories } from '../src/result-link.js';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
@@ -35,8 +34,7 @@ for (const category of ['monster', 'gebiete']) {
 
 await mkdir(new URL('ergebnis/', dist), { recursive: true });
 const template = await readFile(new URL('result.template.html', root), 'utf8');
-for (const [category, { label }] of Object.entries(resultCategories)) {
-  const game = '../' + gameSuffix(category);
+for (const [category, label, game] of [['monster', 'Monster', '../'], ['gebiete', 'Gebiete', '../?kategorie=gebiete']]) {
   const page = template.replaceAll('{{label}}', label).replaceAll('{{category}}', category).replaceAll('{{game}}', game);
   await writeFile(new URL('ergebnis/' + category + '.html', dist), page);
 }
