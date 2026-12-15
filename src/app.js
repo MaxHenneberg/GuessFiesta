@@ -7,7 +7,7 @@ import { twitterIntent } from './social-share.js';
 const categories = {
   monster: {
     noun: 'Monster',
-    icon: portrait,
+    icon: monster => portrait(monster, 'Porträt von '),
     catalog(records) {
       const { monsters: entries, byId } = createMonsterCatalog(records);
       // Keep the original day sequence, even for deduplicated choices.
@@ -23,7 +23,7 @@ const categories = {
   },
   gebiete: {
     noun: 'Gebiet',
-    icon: areaMark,
+    icon: area => portrait(area, 'Ladebildschirm von ', 'load-screen'),
     catalog: createAreaCatalog,
     compare: compareArea,
     fields: [
@@ -59,16 +59,17 @@ function element(tag, className, text) {
   return node;
 }
 
-function portrait(monster) {
+function portrait(entry, label, style) {
   const frame = element('div', 'portrait');
+  if (style) frame.classList.add(style);
   const placeholder = element('span', 'image-placeholder', '?');
   placeholder.setAttribute('role', 'img');
   placeholder.setAttribute('aria-label', 'Kein Bild verfügbar');
   frame.append(placeholder);
 
-  if (monster.image) {
+  if (entry.image) {
     const image = element('img');
-    image.alt = 'Porträt von ' + monster.name;
+    image.alt = label + entry.name;
     image.decoding = 'async';
     image.referrerPolicy = 'origin';
     image.hidden = true;
@@ -78,16 +79,10 @@ function portrait(monster) {
     }, { once: true });
     image.addEventListener('error', () => image.remove(), { once: true });
     frame.append(image);
-    image.src = monster.image;
+    image.src = entry.image;
   }
 
   return frame;
-}
-
-function areaMark() {
-  const marker = element('span', 'area-mark');
-  marker.setAttribute('aria-hidden', 'true');
-  return marker;
 }
 
 function sharedPopulation(guess, answer) {

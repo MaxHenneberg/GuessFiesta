@@ -383,26 +383,13 @@ p, h1, h2 { margin: 0; }
 
 .portrait img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
 .image-placeholder { color: #d4c7ee; font: normal 1.55rem/1 Georgia, serif; }
-.area-mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border: 1px solid #9884c8;
-  border-radius: 50%;
-  background: #302948;
+.areas .guess-title { align-items: flex-start; flex-direction: column; }
+.areas .load-screen, .win .portrait.load-screen {
+  width: min(100%, 152px);
+  height: auto;
+  aspect-ratio: 4 / 3;
 }
-.area-mark::before {
-  content: '';
-  width: 11px;
-  height: 24px;
-  transform: rotate(38deg);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: linear-gradient(#e7d6ff 50%, #8878b6 50%);
-}
-.win .area-mark { width: 55px; height: 55px; }
-.win .area-mark::before { width: 17px; height: 38px; }
+.win .portrait.load-screen { width: clamp(80px, 24vw, 128px); }
 .areas thead th:nth-child(3) { width: 16%; }
 .areas thead th { padding-inline: 5px; }
 .areas thead th:nth-child(4) { width: 22%; }
@@ -555,7 +542,8 @@ p, h1, h2 { margin: 0; }
     padding: 5px;
   }
   .guesses th[scope="row"] { grid-column: 1 / -1; border-color: transparent; background: transparent; }
-  .guess-title { flex-direction: row; align-items: center; }
+  .guess-title, .areas .guess-title { flex-direction: row; align-items: center; }
+  .areas .load-screen { width: clamp(84px, 27vw, 132px); }
   .cell-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .72rem; }
 }
 

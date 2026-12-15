@@ -20,7 +20,9 @@ Die Seite läuft auf http://127.0.0.1:4173/.
 
 ## Daten aktualisieren
 
-Die Datei data/monster.csv stammt unverändert aus Crawler/output/monster.csv im benachbarten Crawler-Projekt. Eine aktualisierte Ausgabe an dieselbe Stelle kopieren. Der Build benötigt keine laufenden Wiki-Abfragen. Beim Spielen werden vorhandene Monsterporträts direkt vom Fandom-CDN geladen.
+Die Datei data/monster.csv stammt unverändert aus Crawler/output/monster.csv im benachbarten Crawler-Projekt. Eine aktualisierte Ausgabe an dieselbe Stelle kopieren. Der Build benötigt keine laufenden Wiki-Abfragen. Beim Spielen werden Monsterporträts und die Ladebildschirme der geratenen Gebiete direkt vom Fandom-CDN geladen.
+
+`src/area-images.js` enthält für alle 54 Gebiete die Links zu den 320 × 240 Pixel großen Vorschaubildern. Die [Wiki-Vorlage für Gebiete](https://fiesta-online.fandom.com/de/wiki/Vorlage:Gebiet) verwendet für den Ladebildschirm das Feld `Load`, standardmäßig `<Seitentitel> Load.png`. Für „Leviathans Nest“ heißt die Wiki-Seite „Leviathan Nest“. Bei neuen Karten liefert die [MediaWiki-API](https://fiesta-online.fandom.com/de/api.php) den Eintrag `imageinfo.thumburl` mit `action=query`, `prop=imageinfo`, `iiprop=url`, `iiurlwidth=320` und dem entsprechenden Dateititel. Wenn das Bild nicht erreichbar ist, bleibt das Gebiet mit Name und allen Hinweisen spielbar.
 
 Bei mehreren Leveln werden zuerst gemeinsame Werte und anschließend die nächstliegenden Werte verglichen. Eine Abweichung von einschließlich 10 % des gesuchten Levels ergibt einen leichten Richtungshinweis.
 

@@ -73,3 +73,15 @@ test('a configured monster worker cannot mislabel an area result', () => {
   const result = createResultLink(base, '2026-12-08', [Array(4).fill('match')], 'https://external.test/', 'gebiete');
   assert.equal(result, base + 'ergebnis/gebiete.html?r=v1.2026-12-08.f');
 });
+
+test('all maps have a separate Wiki loading screen, including names with special characters and aliases', () => {
+  assert.equal(new Set(entries.map(area => area.image)).size, entries.length);
+  for (const { name, image } of entries) {
+    const url = new URL(image);
+    assert.equal(url.origin, 'https://static.wikia.nocookie.net');
+    assert.equal(url.searchParams.get('path-prefix'), 'de');
+    assert.match(url.pathname, /^\/monsterag\/images\/[0-9a-f]\/[0-9a-f]{2}\/[^/]+_Load\.png\/revision\/latest\/scale-to-width-down\/320$/);
+    const title = name === 'Leviathans Nest' ? 'Leviathan Nest' : name;
+    assert.equal(decodeURIComponent(url.pathname.split('/')[5]).replaceAll('_', ' '), title + ' Load.png');
+  }
+});

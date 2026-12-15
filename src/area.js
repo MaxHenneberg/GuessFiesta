@@ -1,3 +1,4 @@
+import { loadingScreens } from './area-images.js';
 import { compareLevels, compareSets, createMonsterCatalog } from './monster.js';
 
 // Curated from https://fiesta-online.fandom.com/de/wiki/Weltkarte.
@@ -70,7 +71,7 @@ export function createAreaCatalog(records) {
       const levels = monsters.filter(monster => monster.levels.length).map(monster => median(monster.levels));
       const types = [...new Set(monsters.map(monster => monster.type).filter(Boolean))].sort();
       if (levels.length < 3 || !types.length) continue;
-      areas.push({ id: name, name, type, level: Math.round(median(levels)), types, monsters });
+      areas.push({ id: name, name, type, level: Math.round(median(levels)), types, monsters, image: loadingScreens.get(name) });
     }
   }
   return { entries: areas, byId: new Map(areas.map(area => [area.id, area])) };
