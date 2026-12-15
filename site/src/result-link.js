@@ -1,5 +1,5 @@
 export const maxSharedAttempts = 1000;
-export const shareCardRevision = '3';
+export const shareCardRevision = '4';
 
 function validDate(date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
@@ -13,18 +13,17 @@ export function createResultLink(base, date, rows, endpoint, category = 'monster
     throw new Error('Das Ergebnis kann nicht geteilt werden.');
   }
   const home = new URL(base);
-  // The externally deployed result worker currently serves monster cards only.
-  const worker = endpoint && category === 'monster';
   const page = category === 'gebiete' ? 'gebiete' : 'monster';
-  const link = worker ? new URL(endpoint) : new URL('ergebnis/' + page + '.html', home);
+  const link = endpoint ? new URL(endpoint) : new URL('ergebnis/' + page + '.html', home);
   const preview = home.pathname.match(/\/previews\/pr-([1-9]\d{0,8})\/$/);
-  if (worker && preview) link.searchParams.set('p', preview[1]);
+  if (endpoint && preview) link.searchParams.set('p', preview[1]);
+  if (endpoint && page === 'gebiete') link.searchParams.set('kategorie', page);
   const pattern = rows.map((row, index) => {
     if (index === rows.length - 1) return 'f';
     return row.reduce((bits, hint, field) => bits | (hint === 'match' ? 1 << (3 - field) : 0), 0).toString(16);
   }).join('');
   link.searchParams.set('r', 'v1.' + date + '.' + pattern);
-  if (worker) link.searchParams.set('card', shareCardRevision);
+  if (endpoint) link.searchParams.set('card', shareCardRevision);
   return link.href;
 }
 
