@@ -164,6 +164,7 @@ const button = byId('guess-button');
 const options = byId('monster-options');
 const variantField = byId('variant-field');
 const variantInput = byId('monster-variant');
+const selectedVariant = byId('selected-variant');
 const message = byId('search-message');
 const gameStatus = byId('game-status');
 const guessRows = byId('guess-rows');
@@ -192,6 +193,13 @@ if (isArea) {
   table.classList.add('areas');
   byId('area-rules').hidden = false;
 }
+
+byId('show-rules').addEventListener('click', () => {
+  const rules = byId('rules');
+  rules.open = true;
+  rules.querySelector('summary').focus();
+  rules.scrollIntoView({ block: 'nearest' });
+});
 
 byId('copy-discord').addEventListener('click', async () => {
   try {
@@ -303,6 +311,7 @@ async function start() {
   function closeVariants() {
     variantField.hidden = true;
     variantInput.replaceChildren();
+    selectedVariant.textContent = '';
   }
 
   function refreshOptions() {
@@ -384,6 +393,7 @@ async function start() {
 
   variantInput.addEventListener('change', () => {
     selected = variantInput.value;
+    selectedVariant.textContent = variantInput.selectedOptions[0].text;
     button.disabled = !selected;
   });
 
