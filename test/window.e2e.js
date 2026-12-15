@@ -38,3 +38,36 @@ test('validation stays clear of suggestions and window controls fit at narrow wi
   await expect(page.getByRole('combobox', { name: 'Variante' })).toBeFocused();
   await expect(message).toBeEmpty();
 });
+
+test('the selected variant wraps inside the native control and clears on a new guess', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  const search = page.getByRole('combobox', { name: 'Dein Tipp' });
+  await search.fill('Skelettbogenschütze');
+  await search.press('Enter');
+  const select = page.getByRole('combobox', { name: 'Variante' });
+  const value = page.locator('#selected-variant');
+  const option = select.locator('option').filter({ hasText: /Level 30.*Goldene Hügel/ });
+  await select.selectOption(await option.getAttribute('value'));
+  await expect(value).toHaveText(await option.innerText());
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await value.boundingBox()).toEqual(await select.boundingBox());
+    const layout = await value.evaluate(el => {
+      const text = document.createRange();
+      text.selectNodeContents(el);
+      return {
+        fits: el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight,
+        wraps: text.getClientRects().length > 1,
+      };
+    });
+    expect(layout).toEqual({ fits: true, wraps: width < 400 });
+  }
+  await select.press('ArrowDown');
+  await expect(value).toHaveText(await select.locator('option:checked').innerText());
+  await search.fill('Königskrabbe');
+  await search.press('Enter');
+  await expect(select).toBeFocused();
+  await expect(value).toBeEmpty();
+  await expect(value).toBeHidden();
+});
