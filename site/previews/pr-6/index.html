@@ -57,7 +57,10 @@
         </div>
         <div class="variant-field" id="variant-field" hidden>
           <label for="monster-variant">Variante</label>
-          <select id="monster-variant" aria-describedby="search-message"></select>
+          <div class="variant-choice">
+            <select id="monster-variant" aria-describedby="search-message"></select>
+            <span id="selected-variant" aria-hidden="true"></span>
+          </div>
         </div>
         <p class="search-message" id="search-message">Monstertabelle wird geladen …</p>
         <ul id="monster-options" class="suggestions" role="listbox" aria-label="Passende Monster" hidden></ul>

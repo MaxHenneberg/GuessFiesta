@@ -242,7 +242,7 @@ h1 {
   transform-origin: left;
 }
 
-#monster-search, .variant-field select, .share-fallback input {
+#monster-search, .variant-field select, #selected-variant, .share-fallback input {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -312,6 +312,27 @@ button:active:enabled, .result-action:active { filter: brightness(.84); transfor
 }
 .variant-field { margin-top: 14px; }
 .variant-field label { display: inline-block; font-weight: bold; margin-bottom: 6px; }
+/* Wrap the value in the closed field. The native select retains focus, hit testing and the menu. */
+.variant-choice { display: grid; grid-template-columns: minmax(0, 1fr); }
+.variant-choice select, #selected-variant { grid-area: 1 / 1; }
+#selected-variant {
+  position: relative;
+  pointer-events: none;
+  padding-right: 32px;
+  align-content: center;
+}
+#selected-variant:empty { display: none; }
+#selected-variant::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
 
 .board-heading { position: relative; }
 .board-heading h2 { font-size: inherit; }
