@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131f">
+  <meta name="theme-color" content="#080e27">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Errate jeden Tag ein Monster und ein Gebiet aus Fiesta Online.">
   <title>GuessFiesta – Monster</title>
@@ -15,6 +15,7 @@
   <header class="site-header">
     <div class="shell header-layout">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
+      <button id="show-rules" aria-label="Hinweise anzeigen" aria-controls="rules" type="button">?</button>
       <nav class="categories" aria-label="Tagesrätsel">
         <a id="monster" href="./">Monster</a>
         <a id="gebiete" href="?kategorie=gebiete">Gebiete</a>
@@ -25,7 +26,11 @@
   <main class="shell content">
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <p class="category" id="category">Monster</p>
+        <p class="sr-only" id="category">Monster</p>
+        <div class="date-label">
+          <span>Tagesrätsel</span>
+          <time id="puzzle-date"></time>
+        </div>
         <h1 id="page-title">Das Monster <br>des Tages</h1>
         <p id="description">Errate ein Monster aus Fiesta Online. Jeder Versuch liefert Hinweise zu Klasse, Typ, Level und Fundort.</p>
       </div>
@@ -34,10 +39,6 @@
           <source id="static-emblem" media="(prefers-reduced-motion: reduce)">
           <img id="category-emblem" alt="" width="320" height="272">
         </picture>
-        <div class="date-label">
-          <span>Tagesrätsel</span>
-          <time id="puzzle-date"></time>
-        </div>
       </div>
     </section>
 
@@ -51,15 +52,18 @@
               aria-expanded="false" aria-autocomplete="list" aria-controls="monster-options"
               aria-describedby="search-message" placeholder="Monstername"
               spellcheck="false" disabled>
-            <ul id="monster-options" class="suggestions" role="listbox" aria-label="Passende Monster" hidden></ul>
           </div>
           <button type="submit" id="guess-button" disabled>Raten <span aria-hidden="true">→</span></button>
         </div>
         <div class="variant-field" id="variant-field" hidden>
           <label for="monster-variant">Variante</label>
-          <select id="monster-variant" aria-describedby="search-message"></select>
+          <div class="variant-choice">
+            <select id="monster-variant" aria-describedby="search-message"></select>
+            <span id="selected-variant" aria-hidden="true"></span>
+          </div>
         </div>
         <p class="search-message" id="search-message">Monstertabelle wird geladen …</p>
+        <ul id="monster-options" class="suggestions" role="listbox" aria-label="Passende Monster" hidden></ul>
       </form>
       <div class="win" id="win" hidden>
         <div class="win-summary" id="win-summary"></div>
@@ -90,7 +94,7 @@
       <p class="empty" id="empty-board">Dein erster Tipp erscheint hier mit seinen Vergleichshinweisen.</p>
     </section>
 
-    <details class="rules">
+    <details class="rules" id="rules">
       <summary>Wie lese ich die Hinweise?</summary>
       <div id="monster-rules">
         <p>Beim Level zeigen die Pfeile, ob das gesuchte Monster ein höheres oder niedrigeres Level hat. „Leicht“ bedeutet eine Abweichung von höchstens 10&nbsp;% vom gesuchten Level.</p>
