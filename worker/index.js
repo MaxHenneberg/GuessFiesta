@@ -1,6 +1,5 @@
-import { readResultLink, solvedLabel } from '../src/result-link.js';
+import { readResultLink, shareCardRevision, solvedLabel } from '../src/result-link.js';
 import { resultMarkup } from '../src/result-markup.js';
-import { previewLines } from '../src/social-share.js';
 import { previewHeight, previewWidth, renderPreviewImage } from './preview-image.js';
 
 const game = 'https://maxhenneberg.github.io/GuessFiesta/';
@@ -16,18 +15,15 @@ function gameLink(url) {
 }
 
 function socialMetadata(url, result) {
-  const score = solvedLabel(result.rows.length);
-  const description = [score, ...previewLines(result.rows, 11)].join('&#10;');
-  const alt = [socialTitle, score, ...previewLines(result.rows, 7)].join(' ');
+  const alt = socialTitle + '. ' + solvedLabel(result.rows.length) +
+    ' Grüne Felder zeigen Treffer, rote Felder Abweichungen.';
   const image = new URL('/preview.png', url.origin);
   image.searchParams.set('r', url.searchParams.get('r'));
-  image.searchParams.set('card', '2');
+  image.searchParams.set('card', shareCardRevision);
   const imageUrl = image.href.replaceAll('&', '&amp;');
 
   return `<meta property="og:type" content="rich">
-  <meta property="og:site_name" content="GuessFiesta">
   <meta property="og:title" content="${socialTitle}">
-  <meta property="og:description" content="${description}">
   <meta property="og:image" content="${imageUrl}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="${previewWidth}">
@@ -35,7 +31,6 @@ function socialMetadata(url, result) {
   <meta property="og:image:alt" content="${alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${socialTitle}">
-  <meta name="twitter:description" content="${score}">
   <meta name="twitter:image" content="${imageUrl}">
   <meta name="twitter:image:alt" content="${alt}">`;
 }

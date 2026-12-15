@@ -284,7 +284,7 @@ p, h1, h2 { margin: 0; }
 
 .option-name { font-weight: 640; }
 .variant-field { margin-top: 12px; }
-.variant-field select, .share-fallback textarea {
+.variant-field select, .share-fallback input {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -388,7 +388,7 @@ p, h1, h2 { margin: 0; }
 .share-actions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  max-width: 41rem;
+  max-width: 28rem;
   gap: 8px;
 }
 .result-action {
@@ -413,11 +413,9 @@ p, h1, h2 { margin: 0; }
 .share-status, .share-fallback { color: var(--muted); font-size: .84rem; }
 .share-status:not(:empty) { margin-top: 8px; }
 .share-fallback { display: block; margin-top: 12px; }
-.share-fallback textarea {
+.share-fallback input {
   display: block;
   margin-top: 5px;
-  resize: vertical;
-  font: inherit;
 }
 
 .result-shell { max-width: 584px; padding-block-end: 28px; }
