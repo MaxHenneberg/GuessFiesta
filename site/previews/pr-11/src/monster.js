@@ -118,7 +118,9 @@ const kingdomQuests = new Set([
 ]);
 
 export function createMonsterPuzzle(records, day) {
-  const regular = records.filter(monster => !monster.locations.some(location => kingdomQuests.has(location)));
+  const regular = records.filter(monster => !monster.locations.some(location => kingdomQuests.has(location)))
+    .filter(monster => !monster.levels.length || monster.levels.some(level => level <= 100))
+    .map(monster => ({ ...monster, levels: monster.levels.filter(level => level <= 100) }));
   const { monsters: entries, byId } = createMonsterCatalog(regular);
   // Keep the existing daily sequence wherever the scheduled variant is still playable.
   const scheduled = dailyAnswer(records, day);

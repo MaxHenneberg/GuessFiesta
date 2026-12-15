@@ -15,12 +15,13 @@ export function createSkillCatalog(text) {
       (kind === 'Aktiv' ? !/^\d+(\.\d+)?$/.test(seconds) : seconds !== '')) {
       throw new Error('Ungültiger oder doppelter Skill ' + id);
     }
+    if (kind === 'Passiv') continue;
     const urls = links.split('|').map(link => link.trim()).filter(Boolean);
     if (urls.some(link => !skillImages.has(link))) {
       throw new Error('Fehlende Bildzuordnung für ' + name + '. Bitte scripts/skill-images.mjs ausführen.');
     }
     byId.set(id, {
-      id, name, alias, kind,
+      id, name, alias, kind, letters: name.match(/\p{L}/gu).length,
       classes: groups.split('|').map(group => group.trim()),
       level: Number(level),
       cooldown: seconds ? Number(seconds) : null,
@@ -34,7 +35,7 @@ export function createSkillCatalog(text) {
 export function compareSkill(guess, target) {
   return {
     classes: compareSets(guess.classes, target.classes),
-    kind: guess.kind === target.kind ? 'match' : 'different',
+    letters: compareLevels([guess.letters], [target.letters]),
     level: compareLevels([guess.level], [target.level]),
     cooldown: guess.cooldown === null || target.cooldown === null
       ? (guess.cooldown === target.cooldown ? 'match' : 'different')
@@ -49,7 +50,7 @@ export const skillCategory = {
   catalog(text, day) {
     const { entries, byId } = createSkillCatalog(text);
     const scheduled = dailyAnswer(entries, day, 'skill');
-    // Keep scheduled answers with icons. All CSV rows remain valid guesses.
+    // Keep scheduled answers with icons. All active skills remain valid guesses.
     const answer = scheduled.image ? scheduled : dailyAnswer(entries.filter(entry => entry.image), day, 'skill');
     if (!answer) throw new Error('Keine Skills mit Bild verfügbar.');
     return { entries, byId, answer };
@@ -58,7 +59,7 @@ export const skillCategory = {
   compare: compareSkill,
   fields: [
     { key: 'classes', label: 'Klasse', value: entry => entry.classes.join(' · ') },
-    { key: 'kind', label: 'Art', value: entry => entry.kind },
+    { key: 'letters', label: 'Buchstaben', value: entry => entry.letters },
     { key: 'level', label: 'Lernlevel', value: entry => entry.level },
     { key: 'cooldown', label: 'Abklingzeit', value: entry =>
       entry.cooldown === null ? 'Keine' : seconds.format(entry.cooldown) + ' s' },
@@ -96,7 +97,7 @@ function createClue(frame, answer) {
   };
   icon.onerror = () => {
     document.getElementById('description').textContent =
-      'Das Skill-Symbol ist gerade nicht verfügbar. Vergleiche Klasse, Art, Lernlevel und Abklingzeit.';
+      'Das Skill-Symbol ist gerade nicht verfügbar. Vergleiche Klasse, Buchstaben, Lernlevel und Abklingzeit.';
   };
   icon.src = answer.image;
   return (attempts, solved) => {

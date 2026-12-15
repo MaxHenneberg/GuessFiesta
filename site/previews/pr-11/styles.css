@@ -492,9 +492,10 @@ button:active:enabled, .result-action:active { filter: brightness(.84); transfor
 .result-table { margin: 1rem auto 0; max-width: 33rem; }
 .result-table th { padding: .3125rem 1px; color: var(--muted); font-size: .78rem; }
 .result-table thead th:first-child { width: 15%; }
-.result-table[data-category="skill"] thead th:nth-child(2) { width: 20%; }
-.result-table[data-category="skill"] thead th:nth-child(3) { width: 12%; }
-.result-table[data-category="skill"] thead th:nth-child(4) { width: 24%; }
+.result-table[data-category="skill"] thead th:nth-child(2) { width: 17%; }
+.result-table[data-category="skill"] thead th:nth-child(3) { width: 24%; }
+.result-table[data-category="skill"] thead th:nth-child(4) { width: 20%; }
+.result-table[data-category="skill"] thead th { overflow-wrap: anywhere; hyphens: auto; }
 .result-table .result-cell { padding: .375rem 0; background: #0a1130aa; font-size: 1.15rem; }
 
 .rules {
