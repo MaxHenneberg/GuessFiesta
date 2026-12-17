@@ -1,4 +1,4 @@
-import { resultCategories, resultCube, solvedLabel } from './result-link.js';
+import { resultCategories, resultCube, resultLabel } from './result-link.js';
 
 const shareDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeZone: 'UTC' });
 
@@ -11,10 +11,11 @@ function previewLines(rows, visibleAttempts) {
   return previewRows(rows, visibleAttempts).map(row => row ? row.map(resultCube).join('') : '…');
 }
 
-function shareText({ date, rows }, visibleAttempts, category) {
+function shareText(result, visibleAttempts, category) {
+  const { date, rows } = result;
   const puzzle = resultCategories[category].label;
   const title = 'GuessFiesta · ' + puzzle + ' · ' + shareDate.format(new Date(date + 'T12:00:00Z'));
-  return [title, solvedLabel(rows.length), '', ...previewLines(rows, visibleAttempts)].join('\n');
+  return [title, resultLabel(result), '', ...previewLines(rows, visibleAttempts)].join('\n');
 }
 
 export function twitterIntent(result, link, category = 'monster') {

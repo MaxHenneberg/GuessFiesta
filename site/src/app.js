@@ -1,6 +1,7 @@
-import { compareMonster, createMonsterPuzzle, dailyAnswer, dayKey, parseMonsters, searchKey } from './monster.js';
-import { commonMonsters, compareArea, createAreaCatalog } from './area.js';
-import { createResultLink, maxSharedAttempts, readResultLink, solvedLabel } from './result-link.js';
+import { compareMonster, dayKey, searchKey } from './monster.js';
+import { commonMonsters, compareArea } from './area.js';
+import { createResultLink, maxAttempts, readResultLink, resultCategories, solvedLabel } from './result-link.js';
+import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses, variantDetail } from './round.js';
 import { shareEndpoint } from './result-config.js';
 import { twitterIntent } from './social-share.js';
 
@@ -8,7 +9,6 @@ const categories = {
   monster: {
     noun: 'Monster',
     icon: monster => portrait(monster, 'Porträt von '),
-    catalog: createMonsterPuzzle,
     compare: compareMonster,
     fields: [
       { key: 'rank', label: 'Klasse', value: monster => monster.rank },
@@ -20,7 +20,6 @@ const categories = {
   gebiete: {
     noun: 'Gebiet',
     icon: area => portrait(area, 'Ladebildschirm von ', 'load-screen'),
-    catalog: createAreaCatalog,
     compare: compareArea,
     fields: [
       { key: 'type', label: 'Gebietstyp', value: area => area.type },
@@ -92,18 +91,6 @@ function sharedPopulation(guess, answer) {
   return details;
 }
 
-function storedGuesses(key, entriesById) {
-  try {
-    const guesses = JSON.parse(localStorage.getItem(key) ?? '[]');
-    if (Array.isArray(guesses)) {
-      return [...new Set(guesses.map(id => entriesById.get(id)?.id).filter(Boolean))];
-    }
-  } catch {
-    // The game remains playable when browser storage is unavailable.
-  }
-  return [];
-}
-
 function saveGuesses(key, guesses) {
   try {
     localStorage.setItem(key, JSON.stringify(guesses));
@@ -146,8 +133,7 @@ const isArea = requested === 'gebiete';
 const isSkill = requested === 'skill';
 const categoryKey = isArea || isSkill ? requested : 'monster';
 const date = dayKey();
-const preview = location.pathname.match(/\/previews\/pr-\d+(?=\/|$)/)?.[0] ?? '';
-const storageKey = 'guessfiesta:v1' + preview + ':' + categoryKey + ':' + date;
+const storageKey = roundKey(categoryKey, date);
 const dateLabel = byId('puzzle-date');
 dateLabel.dateTime = date;
 dateLabel.textContent = new Intl.DateTimeFormat('de-DE', {
@@ -233,9 +219,38 @@ function showMessage(text, isError = false) {
   else input.removeAttribute('aria-invalid');
 }
 
-function attemptLabel(count) {
-  return count + (count === 1 ? ' Versuch' : ' Versuche');
+function showCategoryStatus(key, status) {
+  const tab = byId(key);
+  tab.replaceChildren(resultCategories[key].label);
+  if (status) {
+    tab.append(element('span', 'category-status ' + status, status === 'solved' ? 'Gelöst' : 'Gescheitert'));
+  }
 }
+
+async function restoreCategoryStatus(key) {
+  const saved = storedGuesses(roundKey(key, date));
+  if (!saved.length) return showCategoryStatus(key, null);
+  try {
+    const puzzle = await loadPuzzle(key, date);
+    showCategoryStatus(key, outcome(restoreGuesses(saved, puzzle), puzzle.answer));
+  } catch {
+    // An unavailable category should not block the active game.
+    showCategoryStatus(key, null);
+  }
+}
+
+for (const key of Object.keys(resultCategories)) {
+  if (key !== categoryKey) restoreCategoryStatus(key);
+}
+window.addEventListener('pageshow', event => {
+  if (event.persisted) location.reload();
+});
+window.addEventListener('storage', event => {
+  if (event.key === storageKey || event.key === null) location.reload();
+  else for (const key of Object.keys(resultCategories)) {
+    if (event.key === roundKey(key, date)) restoreCategoryStatus(key);
+  }
+});
 
 async function start() {
   const category = isSkill
@@ -243,12 +258,8 @@ async function start() {
     : categories[categoryKey];
   const duplicate = `${isSkill ? 'Diesen' : 'Dieses'} ${category.noun} hast du bereits geraten.`;
   const missing = `${isSkill ? 'Kein passender' : 'Kein passendes'} ${category.noun} gefunden.`;
-  const source = isSkill ? '../data/skills.csv' : '../data/monster.csv';
-  const response = await fetch(new URL(source, import.meta.url));
-  if (!response.ok) throw new Error('Daten konnten nicht geladen werden.');
-  const text = await response.text();
-  const records = isSkill ? text : parseMonsters(text);
-  const { entries, byId: entriesById, answer = dailyAnswer(entries, date, categoryKey) } = category.catalog(records, date);
+  const puzzle = await loadPuzzle(categoryKey, date);
+  const { entries, byId: entriesById, answer } = puzzle;
   if (!entries.length) throw new Error('Keine Einträge für ' + categoryKey);
 
   const grouped = new Map();
@@ -265,7 +276,7 @@ async function start() {
     searchable.push({ key, name: entry.alias, variants: [entry] });
   }
   const collator = new Intl.Collator('de', { numeric: true, sensitivity: 'base' });
-  const guesses = storedGuesses(storageKey, entriesById);
+  const guesses = restoreGuesses(storedGuesses(storageKey), puzzle);
   const revealClue = category.createClue?.(byId('skill-clue'), answer);
   let matching = [];
   let activeIndex = -1;
@@ -280,36 +291,38 @@ async function start() {
   function showBoard() {
     table.hidden = guesses.length === 0;
     emptyBoard.hidden = guesses.length > 0;
-    attemptCount.textContent = attemptLabel(guesses.length);
+    attemptCount.textContent = guesses.length + ' / ' + maxAttempts;
 
-    const solved = guesses.includes(answer.id);
+    const status = outcome(guesses, answer);
+    const solved = status === 'solved';
+    showCategoryStatus(categoryKey, status);
     if (isSkill) {
-      revealClue(guesses.length, solved);
+      revealClue(guesses.length, Boolean(status));
       const last = entriesById.get(guesses.at(-1));
-      byId('same-hints').hidden = solved || !last ||
+      byId('same-hints').hidden = Boolean(status) || !last ||
         !Object.values(category.compare(last, answer)).every(value => value === 'match');
     }
-    if (solved) {
+    if (status) {
       closeOptions();
       form.hidden = true;
+      win.classList.toggle('failed', !solved);
       const result = element('div');
       result.append(
-        element('h2', null, 'Richtig geraten!'),
+        element('h2', null, solved ? 'Richtig geraten!' : 'Nicht gelöst'),
         element('p', 'answer', answer.name),
-        element('p', 'win-detail', solvedLabel(guesses.length)),
       );
+      const variants = grouped.get(searchKey(answer.name));
+      if (variants.length > 1) result.append(element('p', 'win-detail', variantDetail(answer, variants.indexOf(answer))));
+      result.append(element('p', 'win-detail', solved ? solvedLabel(guesses.length) : 'Alle ' + maxAttempts + ' Versuche verbraucht.'));
       byId('win-summary').replaceChildren(category.icon(answer), result);
       const hints = guesses.map(id => {
         const comparison = category.compare(entriesById.get(id), answer);
         return category.fields.map(field => comparison[field.key]);
       });
-      byId('share-result').hidden = hints.length > maxSharedAttempts;
-      if (hints.length <= maxSharedAttempts) {
-        const resultLink = createResultLink(new URL('../', import.meta.url), date, hints, shareEndpoint, categoryKey);
-        fallbackLink.value = resultLink;
-        const sharedResult = readResultLink(new URL(resultLink));
-        byId('share-twitter').href = twitterIntent(sharedResult, resultLink, categoryKey);
-      }
+      const resultLink = createResultLink(new URL('../', import.meta.url), date, hints, shareEndpoint, categoryKey, { guesses, solved });
+      fallbackLink.value = resultLink;
+      const sharedResult = readResultLink(new URL(resultLink));
+      byId('share-twitter').href = twitterIntent(sharedResult, resultLink, categoryKey);
       win.hidden = false;
     }
   }
@@ -332,13 +345,6 @@ async function start() {
 
   function availableVariants(variants) {
     return variants.filter(monster => !guesses.includes(monster.id));
-  }
-
-  function variantDetail(monster, index) {
-    if (isSkill) return monster.classes.join(' · ') + ' · Lernlevel ' + monster.level;
-    const level = monster.levels.length ? 'Level ' + monster.levels.join(', ') : '';
-    return [level, monster.locations.join(' · '), monster.rank, monster.type]
-      .filter(Boolean).join(' · ') || 'Variante ' + (index + 1);
   }
 
   function closeVariants() {
@@ -459,7 +465,7 @@ async function start() {
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (guesses.includes(answer.id) || !searchKey(input.value)) return;
+    if (outcome(guesses, answer) || !searchKey(input.value)) return;
 
     let entry = entriesById.get(selected);
     if (!entry) {
@@ -494,11 +500,11 @@ async function start() {
     showMessage('');
     showBoard();
 
-    if (entry.id === answer.id) {
+    if (outcome(guesses, answer)) {
       win.tabIndex = -1;
       win.focus();
     } else {
-      gameStatus.textContent = entry.name + ' wurde eingetragen. ' + attemptLabel(guesses.length) + '.';
+      gameStatus.textContent = entry.name + ' wurde eingetragen. Versuch ' + guesses.length + ' von ' + maxAttempts + '.';
       input.focus();
     }
   });
