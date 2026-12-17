@@ -24,7 +24,7 @@ test('skill search, images, passive exclusion and daily persistence', async ({ p
   await expect(icon).toBeVisible();
   await expect(icon).toHaveAttribute('src', /Dreifachschlag_%2801%29\.png/);
   const last = page.locator('#guess-rows tr').first();
-  await expect(last.locator('.cell-value')).toHaveText(['Krieger', '14', '3', '5 s']);
+  await expect(last.locator('.cell-value')).toHaveText(['Krieger', 'Einzelziel', '3', '5 s']);
   await search.fill('Knochenhobel');
   await search.press('Enter');
   await expect(last.locator('.guess-name')).toHaveText('Knochenhobel');
@@ -41,7 +41,7 @@ test('skill search, images, passive exclusion and daily persistence', async ({ p
   await expect(page.locator('#search-message')).toHaveText('Kein passender Skill gefunden.');
   await search.fill('Legels Segen');
   await search.press('Enter');
-  await expect(last.locator('.cell-value')).toHaveText(['Priester', '11', '135', '180 s']);
+  await expect(last.locator('.cell-value')).toHaveText(['Priester', 'Gruppe', '135', '180 s']);
   await expect(last.getByRole('img', { name: 'Kein Bild verfügbar' })).toBeVisible();
   await page.getByRole('link', { name: 'Monster', exact: true }).click();
   await expect(page.getByPlaceholder('Monstername')).toBeEnabled();
@@ -79,7 +79,7 @@ test('a different skill with equal values does not win and the result page retai
   expect(url).toBe(await page.locator('#share-fallback-link').inputValue());
   expect(url).toContain('ergebnis/skill.html?r=v1.2026-05-05.ff');
   await page.goto(url);
-  await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Buchstaben', 'Lernlevel', 'Abklingzeit']);
+  await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Zielart', 'Lernlevel', 'Abklingzeit']);
   await expect(page.locator('body')).not.toContainText('Säuberung');
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
   await expect(page.locator('#win-summary')).toContainText('Säuberung');
@@ -152,11 +152,45 @@ test('a failed hint image leaves the same skill playable', async ({ page }) => {
   await page.route(/Befehl_des_Killers_.*\.png/, route => route.abort());
   await page.goto('./?kategorie=skill');
   await expect(page.locator('#description')).toContainText('nicht verfügbar');
+  await expect(page.locator('#description')).toContainText('Zielart');
   await expect(page.locator('#skill-clue')).toBeHidden();
   const search = page.getByPlaceholder('Skillname');
   await search.fill('Befehl des Killers');
   await search.press('Enter');
   await expect(page.locator('#win-summary')).toContainText('Befehl des Killers');
+});
+
+test('target types match without arrows and newly shared games keep this hint on Pages', async ({ page }) => {
+  await page.goto('./?kategorie=skill');
+  await page.getByRole('button', { name: 'Hinweise anzeigen' }).click();
+  await expect(page.locator('#skill-rules')).toContainText('Zielart');
+  await page.locator('#rules summary').click();
+  const search = page.getByPlaceholder('Skillname');
+  for (const [name, type, message] of [
+    ['Brutaler Hieb', 'Fläche', 'Abweichend'],
+    ['Schnelligkeit der Natur', 'Selbst', 'Abweichend'],
+    ['Legels Segen', 'Gruppe', 'Abweichend'],
+    ['Beschwören', 'Beschwörung', 'Abweichend'],
+    ['Dreifachschlag', 'Einzelziel', 'Stimmt'],
+    ['Befehl des Killers', 'Einzelziel', 'Stimmt'],
+  ]) {
+    await search.fill(name);
+    await search.press('Enter');
+    const cell = page.locator('#guess-rows tr').first().locator('td').nth(1);
+    await expect(cell.locator('.cell-label')).toHaveText('Zielart');
+    await expect(cell.locator('.cell-value')).toHaveText(type);
+    await expect(cell.locator('.cell-hint')).toContainText(message);
+    await expect(cell).not.toContainText(/[↑↓]/);
+  }
+  const link = new URL(await page.locator('#share-fallback-link').inputValue());
+  expect(link.origin).toBe(new URL(page.url()).origin);
+  expect(link.searchParams.get('hinweis')).toBe('zielart');
+  await page.goto(link.href);
+  await expect(page.locator('.result-table thead th').nth(2)).toHaveText('Zielart');
+  const hints = page.locator('.result-table tbody tr td:nth-child(3) .sr-only');
+  await expect(hints).toHaveText(['Abweichend', 'Abweichend', 'Abweichend', 'Abweichend', 'Stimmt', 'Stimmt']);
+  await page.goto('ergebnis/skill.html?r=v1.2026-12-15.0f');
+  await expect(page.locator('.result-table thead th').nth(2)).toHaveText('Buchstaben');
 });
 
 test('unavailable skill data does not silently start a monster round', async ({ page }) => {
