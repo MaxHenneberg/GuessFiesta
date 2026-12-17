@@ -54,7 +54,7 @@ test('real CSV guesses include both inclusive level boundaries, arrows and win p
   expect(await image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
 
   await page.reload();
-  await expect(page.getByText('5 Versuche', { exact: true })).toBeVisible();
+  await expect(page.locator('#attempt-count')).toHaveText('5 / 6');
   await exactGuess(page, 'Schnecke');
   await expect(page.getByRole('heading', { name: 'Richtig geraten!' })).toBeVisible();
   await expect(page.getByRole('combobox')).toBeHidden();
@@ -62,6 +62,64 @@ test('real CSV guesses include both inclusive level boundaries, arrows and win p
   await expect(page.getByText('Gelöst in 6 Versuchen.')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('six misses lock the round and unlock the other player’s guesses across tabs', async ({ page }) => {
+  await page.route('**/src/result-config.js', route =>
+    route.fulfill({ contentType: 'text/javascript', body: 'export const shareEndpoint = "";' }));
+  await page.reload();
+  await exactGuess(page, 'Orkjäger');
+  await selectVariant(page, /Level 69.*Kristallschloss/);
+  await page.getByRole('button', { name: 'Raten' }).click();
+  for (const name of ['Magmaton', 'Rhinofürst', 'Flammenmaulwurf', 'Riesiger Kaiman']) {
+    await exactGuess(page, name);
+  }
+  for (const name of ['Magmaton', 'unbekannt']) {
+    await exactGuess(page, name);
+    await expect(page.locator('#attempt-count')).toHaveText('5 / 6');
+    await expect(page.locator('#win')).toBeHidden();
+  }
+  await exactGuess(page, 'Schatten');
+  await expect(page.locator('#win')).toBeFocused();
+  await expect(page.locator('#win-summary')).toContainText('Nicht gelöst');
+  await expect(page.locator('#win-summary .answer')).toHaveText('Schnecke');
+  await expect(page.locator('#guess-form')).toBeHidden();
+  await expect(page.locator('#attempt-count')).toHaveText('6 / 6');
+  const tweet = new URL(await page.locator('#share-twitter').getAttribute('href'));
+  expect(tweet.searchParams.get('text')).toContain('Nicht gelöst nach 6 Versuchen.');
+  const link = tweet.searchParams.get('url');
+  expect(link).toContain('ergebnis/monster-l.html?r=v2.2026-04-06.l');
+  await page.reload();
+  await expect(page.locator('#win-summary')).toContainText('Schnecke');
+  await page.locator('#gebiete').click();
+  await expect(page.locator('#monster')).toHaveAccessibleName('Monster Gescheitert');
+  await expect(page.locator('#attempt-count')).toHaveText('0 / 6');
+
+  const result = await page.context().newPage();
+  await result.goto(link);
+  const list = result.locator('#shared-guesses li');
+  await expect(list).toHaveCount(6);
+  await expect(list.first()).toContainText(/Orkjäger.*Level 69.*Kristallschloss/);
+  await expect(list.last()).toHaveText('Schatten');
+  await expect(result.locator('.result-score')).toHaveText('Nicht gelöst nach 6 Versuchen.');
+  expect(await result.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  // Simulate a different viewer playing in the same browser, leaving the link open.
+  await page.evaluate(() => localStorage.removeItem('guessfiesta:v1/previews/pr-1:monster:2026-04-06'));
+  await expect(list).toHaveCount(0);
+  await page.locator('#monster').click();
+  await exactGuess(page, 'Magmaton');
+  await expect(result.locator('#shared-guesses')).toContainText('sobald du');
+  await exactGuess(page, 'Schnecke');
+  await expect(page.locator('#monster')).toHaveAccessibleName('Monster Gelöst');
+  await expect(list).toHaveCount(6);
+  await expect(list.last()).toHaveText('Schatten');
+  await result.goto(link.replace('2026-04-06', '2026-04-05'));
+  await expect(list).toHaveCount(0);
+  await result.goto(new URL('ergebnis/monster.html?r=v1.2026-04-06.8f', page.url()).href);
+  await expect(result.locator('.result-score')).toHaveText('Gelöst in 2 Versuchen.');
+  await expect(list).toHaveCount(0);
+  await result.close();
 });
 
 test('name-only suggestions lead to a separate keyboard-accessible variant choice', async ({ page }) => {
@@ -156,7 +214,7 @@ test('a saved result can be copied and opened in a clean browser with only its U
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   await expect(page.getByText('Discord-Link kopiert.')).toBeVisible();
   const copied = new URL(await page.evaluate(() => navigator.clipboard.readText()));
-  expect(copied.searchParams.get('r')).toBe('v1.2026-04-06.8f');
+  expect(copied.searchParams.get('r')).toBe('v2.2026-04-06.w8f.1s3i5p9.1aj5378');
   expect(copied.href).not.toMatch(/Magmaton|Schnecke|Level|Brennender/i);
 
   const guest = await browser.newContext({ viewport: page.viewportSize() });
@@ -169,10 +227,11 @@ test('a saved result can be copied and opened in a clean browser with only its U
         const response = worker.fetch(new Request(route.request().url()));
         await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() });
       });
-      await result.route('https://maxhenneberg.github.io/**/styles.css', async route => {
-        await route.fulfill({ contentType: 'text/css', body: await readFile(new URL('../dist/styles.css', import.meta.url)) });
+      const base = 'https://maxhenneberg.github.io/GuessFiesta/previews/pr-1/';
+      await result.route(base + '**', async route => {
+        const response = await result.request.get(route.request().url().replace(base, page.url()));
+        await route.fulfill({ response });
       });
-      await result.route('https://maxhenneberg.github.io/**/favicon.png', route => route.abort());
     }
 
     await result.goto(copied.href);
@@ -206,7 +265,7 @@ test('sharing offers a selected manual link when clipboard access fails', async 
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   const fallback = page.getByRole('textbox', { name: 'Discord-Link' });
   await expect(fallback).toBeFocused();
-  await expect(fallback).toHaveValue(/\?[^#]*r=v1\.2026-04-06\.f/);
+  await expect(fallback).toHaveValue(/\?[^#]*r=v2\.2026-04-06\.wf\.1aj5378/);
   expect(await fallback.evaluate(node => [node.selectionStart, node.selectionEnd])).toEqual([0, (await fallback.inputValue()).length]);
 
   expect(await fallback.inputValue()).toBe(new URL(await fallback.inputValue()).href);
@@ -229,7 +288,7 @@ test('Discord copies only the link and Twitter keeps its prefilled text', async 
   const resultUrl = new URL(link);
   expect(link).toBe(resultUrl.href);
   expect(link).not.toMatch(/\s|🟥|🟩|Schnecke|Magmaton/u);
-  expect(resultUrl.searchParams.get('r')).toBe('v1.2026-04-06.8f');
+  expect(resultUrl.searchParams.get('r')).toBe('v2.2026-04-06.w8f.1s3i5p9.1aj5378');
   if (resultUrl.origin !== new URL(page.url()).origin) expect(resultUrl.searchParams.get('card')).toBe('4');
 
   await page.context().route(/^https:\/\/x\.com\/intent\/tweet\?/, route =>

@@ -1,4 +1,4 @@
-import { gameSuffix, readResultLink, resultCategories, shareCardRevision, solvedLabel } from '../src/result-link.js';
+import { gameSuffix, readResultLink, resultCategories, resultLabel, shareCardRevision } from '../src/result-link.js';
 import { resultMarkup } from '../src/result-markup.js';
 import { previewHeight, previewWidth, renderPreviewImage } from './preview-image.js';
 
@@ -15,7 +15,7 @@ function gameLink(url) {
 
 function socialMetadata(url, result, label) {
   const socialTitle = 'GuessFiesta · ' + label;
-  const alt = socialTitle + '. ' + solvedLabel(result.rows.length) +
+  const alt = socialTitle + '. ' + resultLabel(result) +
     ' Grüne Felder zeigen Treffer, rote Felder Abweichungen.';
   const image = new URL('/preview.png', url.origin);
   image.searchParams.set('r', url.searchParams.get('r'));
@@ -39,6 +39,8 @@ function documentFor(url, result, category) {
   const home = gameLink(url);
   const { label } = resultCategories[category];
   const play = home + gameSuffix(category);
+  // Only the Pages origin can read the viewer's saved round. Keep legacy results standalone.
+  const details = result?.codes ? home + 'ergebnis/' + category + '.html?r=' + encodeURIComponent(url.searchParams.get('r')) : '';
   const title = result ? 'Geteiltes ' + label + '-Ergebnis' : 'Ungültiger Ergebnislink';
   return `<!doctype html>
 <html lang="de">
@@ -48,6 +50,7 @@ function documentFor(url, result, category) {
   <meta name="theme-color" content="#080e27">
   <meta name="robots" content="noindex">
   ${result ? socialMetadata(url, result, label) : ''}
+  ${details ? '<meta http-equiv="refresh" content="0;url=' + details + '">' : ''}
   <title>${title} · GuessFiesta</title>
   <link rel="icon" href="${home}favicon.png" type="image/png">
   <link rel="stylesheet" href="${home}styles.css">
@@ -64,7 +67,7 @@ function documentFor(url, result, category) {
       <p class="category">${label}</p>
       <h1 id="result-title">Geteiltes Ergebnis</h1>
       ${result ? resultMarkup(result, category) : '<p id="invalid-result">' + invalidLink + '</p>'}
-      <a class="result-action" href="${play}">Selbst spielen <span aria-hidden="true">→</span></a>
+      <a class="result-action" href="${details || play}">${details ? 'Ergebnis öffnen' : 'Selbst spielen'} <span aria-hidden="true">→</span></a>
     </section>
   </main>
 </body>

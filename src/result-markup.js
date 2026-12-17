@@ -1,8 +1,9 @@
-import { resultCategories, resultCube, solvedLabel } from './result-link.js';
+import { resultCategories, resultCube, resultLabel } from './result-link.js';
 
 const formatDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long', timeZone: 'Europe/Berlin' });
 
-export function resultMarkup({ date, rows }, category = 'monster') {
+export function resultMarkup(result, category = 'monster') {
+  const { date, rows } = result;
   const { columns } = resultCategories[category];
   const prettyDate = formatDate.format(new Date(date + 'T12:00:00Z'));
   const markup = rows.map((hints, index) => {
@@ -12,7 +13,7 @@ export function resultMarkup({ date, rows }, category = 'monster') {
     return '<tr><th scope="row">' + (index + 1) + '</th>' + cells + '</tr>';
   }).join('');
 
-  return `<p class="result-score">${solvedLabel(rows.length)}</p>
+  return `<p class="result-score${result.solved === false ? ' failed' : ''}">${resultLabel(result)}</p>
     <time datetime="${date}">${prettyDate}</time>
     <table class="result-table" data-category="${category}" aria-label="Hinweismuster">
       <thead><tr><th scope="col">Tipp</th>${columns.map(label => '<th scope="col">' + label + '</th>').join('')}</tr></thead>

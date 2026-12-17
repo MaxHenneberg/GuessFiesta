@@ -6,7 +6,10 @@
   <meta name="theme-color" content="#080e27">
   <meta name="robots" content="noindex">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="GuessFiesta · {{label}}">
+  <meta property="og:title" content="GuessFiesta · {{label}}{{score}}">
+  <meta property="og:image" content="{{home}}result-card.png">
+  <meta property="og:image:alt" content="GuessFiesta">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:description" content="Geteiltes {{label}}-Ergebnis">
   <title>Geteiltes {{label}}-Ergebnis · GuessFiesta</title>
   <link rel="icon" href="../favicon.png" type="image/png">
@@ -26,6 +29,7 @@
       <p class="category">{{label}}</p>
       <h1 id="result-title">Geteiltes Ergebnis</h1>
       <div id="shared-result" hidden></div>
+      <div id="shared-guesses" aria-live="polite"></div>
       <p id="invalid-result" role="status" hidden>Dieser Ergebnislink ist ungültig oder unvollständig.</p>
       <noscript><p>Aktiviere JavaScript, um das geteilte Hinweismuster anzuzeigen.</p></noscript>
       <a class="result-action" href="{{game}}">Selbst spielen <span aria-hidden="true">→</span></a>

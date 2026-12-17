@@ -101,7 +101,7 @@ body::before {
   display: grid;
   place-items: center;
   width: clamp(9rem, 16%, 12rem);
-  min-height: 2.35rem;
+  min-height: 2.5rem;
   border: 1px solid #898d9d;
   border-bottom: 0;
   border-radius: 3px 12px 0 0;
@@ -114,6 +114,16 @@ body::before {
   font-size: .95rem;
 }
 .categories a:hover { filter: brightness(1.25); }
+.categories a:has(.category-status) {
+  align-content: center;
+  line-height: 1.15;
+  padding-block: 4px 2px;
+}
+.category-status {
+  font-size: .73rem;
+  color: var(--match);
+}
+.category-status.failed, .win.failed h2, .result-score.failed { color: var(--error); }
 .categories [aria-current] {
   background: var(--button);
   border-color: #ffda7c;
@@ -497,6 +507,12 @@ button:active:enabled, .result-action:active { filter: brightness(.84); transfor
 .result-table[data-category="skill"] thead th:nth-child(4) { width: 20%; }
 .result-table[data-category="skill"] thead th { overflow-wrap: anywhere; hyphens: auto; }
 .result-table .result-cell { padding: .375rem 0; background: #0a1130aa; font-size: 1.15rem; }
+#shared-guesses:not(:empty) { max-width: 33rem; margin: 1rem auto 0; color: var(--muted); font-size: .9rem; }
+#shared-guesses h2 { font-size: 1rem; color: var(--accent); }
+#shared-guesses ol { text-align: left; padding-left: 2rem; margin: .5rem 0 0; }
+#shared-guesses li { color: var(--text); padding: .3rem .5rem; }
+#shared-guesses li::marker { color: var(--accent); }
+#shared-guesses small { display: block; color: var(--muted); font-size: .8rem; }
 
 .rules {
   border-top: 1px solid var(--line);

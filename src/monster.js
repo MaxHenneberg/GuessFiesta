@@ -148,12 +148,16 @@ export function dayKey(date = new Date()) {
   return dateFormatter.format(date);
 }
 
-export function dailyAnswer(entries, day, category = 'monster') {
+export function hashText(text) {
   let hash = 2166136261;
-  for (const character of category + ':' + day) {
+  for (const character of text) {
     hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
   }
-  return entries[(hash >>> 0) % entries.length];
+  return hash >>> 0;
+}
+
+export function dailyAnswer(entries, day, category = 'monster') {
+  return entries[hashText(category + ':' + day) % entries.length];
 }
 
 function compareText(guess, target) {
