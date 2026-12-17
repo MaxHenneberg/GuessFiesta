@@ -48,6 +48,10 @@ async function loadTable(name) {
 }
 
 export async function loadPuzzle(category, date) {
+  if (category === 'npc') {
+    const { dailyNpcs, parseNpcs } = await import('./npc.js');
+    return { rounds: dailyNpcs(parseNpcs(await loadTable('npc')), date) };
+  }
   if (category === 'skill') {
     const { skillCategory } = await import('./skill.js');
     return skillCategory.catalog(await loadTable('skills'), date);
