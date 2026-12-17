@@ -2,15 +2,19 @@
 
 GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Unter **Gebiete** (`?kategorie=gebiete`) errätst du eine Karte. Unter **Skill** (`?kategorie=skill`) suchst du eine aktive Klassenfähigkeit. Um Mitternacht Berliner Zeit beginnt für jede Kategorie ein neues Rätsel. Versuche werden lokal im Browser getrennt nach Kategorie, Tag und Vorschau gespeichert.
 
+Jede Kategorie hat sechs Versuche. Ungültige und wiederholte Tipps zählen nicht. Nach einem Treffer oder sechs Fehlversuchen zeigt das Spiel die Lösung und markiert die Kategorie als „Gelöst“ oder „Gescheitert“. Die erste gültige Lösung innerhalb der ersten sechs unterschiedlichen Tipps zählt auch beim Einlesen alter Spielstände.
+
 ## Monster
 
 Im Monsterrätsel entfallen Varianten mit einem Fundort aus der [Liste der Kingdom Quests](https://fiesta-online.fandom.com/de/wiki/Kingdom_Quests). Gleichnamige reguläre Monster und Einträge ohne bekannten Fundort bleiben spielbar. Die 738 CSV-Zeilen ergeben nach Ausschluss von Questmonstern und Leveln über 100 sowie Zusammenfassung eines Duplikats 446 auswählbare Varianten. Die Gebietsauswertung verwendet weiterhin die vollständige CSV.
 
 Für Tage mit einer ausgeschlossenen Lösung bestimmt derselbe Tagescode ein Ersatzmonster aus den 446 Varianten. Alle anderen Tageslösungen und gespeicherten regulären Tipps bleiben erhalten.
 
+Beim Einlesen der Monster entfernt das Spiel Kartenkoordinaten aus den Fundorten. „Lodernde Mine F6/7“ und „Lodernde Mine G1/2“ zählen beide als „Lodernde Mine“. Etagen und Schwierigkeitsgrade bleiben erhalten. Die ursprünglichen CSV-Werte bestimmen weiterhin die IDs gespeicherter Tipps.
+
 ## Gebiete
 
-Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte, entfernt Koordinaten und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.
+Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.
 
 Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Monstertypen und die gemeinsamen Monster. Pro Monster zählt der Median seiner Level, pro Gebiet der gerundete Median dieser Werte. Das ist kein Zugangslevel. Gemeinsame Monster sind dieselben Einträge aus dem Monsterkatalog, nicht nur gleichnamige Varianten. Über die Anzahl lassen sich die Namen aufklappen. Selbst wenn zwei Gebiete dieselben Monster haben, zählt nur das gesuchte Gebiet als Lösung.
 
@@ -60,14 +64,14 @@ Die GitHub-Pages-Veröffentlichung verwendet das getestete Build-Artefakt. Die P
 
 ## Geteilte Ergebnisse
 
-Ein Ergebnislink enthält die Formatversion, das Rätseldatum und eine Hexziffer pro Versuch. Jede Hexziffer steht für vier rote oder grüne Felder. Monsternamen, Porträts, Werte und Pfeilrichtungen verlassen das Spiel dabei nicht. Die Ergebnisseite liest den Link direkt und benötigt weder die Monstertabelle noch einen gespeicherten Spielstand.
+Neue Ergebnislinks (v2) enthalten das Rätseldatum, den Ausgang, das rot-grüne Hinweismuster und eine kompakte Kennung pro Tipp. Erst wenn das gleiche Rätsel (Kategorie, Datum und Vorschau) in diesem Browser gelöst oder gescheitert ist, zeigt die Ergebnisseite die Tipps in Spielreihenfolge samt Varianten. Ohne lokalen Abschluss bleibt das Muster anonym. Das ist ein Spoilerschutz in der Oberfläche. Die Kennungen sind nicht verschlüsselt. Alte v1-Links enthalten keine Tippkennungen und zeigen weiterhin nur das Muster.
 
-Nach dem Lösen kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
+Nach dem Abschluss kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
 
-Alle drei Kategorien verwenden denselben Ergebnisdienst. Der Parameter `kategorie=gebiete` kennzeichnet Gebietsrätsel, `kategorie=skill` die Skill-Rätsel. Ohne Kategorie zeigt der Dienst wie bisher ein Monster-Ergebnis. Der optionale Parameter `p` führt beim Klick auf „Selbst spielen“ zurück zur jeweiligen PR-Vorschau.
+Der Build erzeugt pro Kategorie die alte statische Ergebnisseite sowie je eine Variante pro Ausgang unter `ergebnis/`. So enthalten die Linkkarten auf GitHub Pages die Kategorie, den Punktestand und das GuessFiesta-Logo, ohne Tipps zu verraten.
 
 Der Fetch-Handler unter worker/index.js erzeugt die Ergebnisseite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png zeigt das GuessFiesta-Logo und die roten und grünen Felder aus dem Ergebnislink. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
 Nach Änderungen an `favicon.png` mit installiertem Playwright-Chromium einmal `node scripts/build-preview-brand.mjs` ausführen. Das Skript erzeugt `worker/preview-brand.js` mit dem Icon und dem Schriftzug. Für neue Link- und Bildadressen danach `shareCardRevision` in `src/result-link.js` erhöhen. Bereits verschickte Links zum Ergebnisdienst funktionieren weiterhin.
 
-Die GitHub-Actions-Repositoryvariable RESULT_SHARE_ENDPOINT verweist auf den öffentlich bereitgestellten Handler. Bei Änderungen am Handler zuerst den Worker aktualisieren, anschließend den Build veröffentlichen. Ohne diese Einstellung erzeugt der Build Links zu den statischen Seiten `ergebnis/monster.html`, `ergebnis/gebiete.html` und `ergebnis/skill.html`. Alte statische Links bleiben aufrufbar. Für eine dynamische Bildkarte in Discord das Ergebnis mit dem neuen Link erneut teilen.
+Für dynamische Karten zuerst den aktualisierten Worker veröffentlichen. Danach die GitHub-Actions-Repositoryvariable `RESULT_SHARE_V2_ENDPOINT` auf dessen HTTPS-Adresse setzen und die Seite neu bauen. Der frühere `RESULT_SHARE_ENDPOINT` unterstützt nur v1 und wird für neue Links nicht verwendet. Bei v2 leitet der Worker Browser auf die zugehörige Ergebnisseite auf GitHub Pages weiter, damit sie den lokalen Spielstand prüfen kann. Der optionale Parameter `p` wählt dabei die PR-Vorschau. Bestehende v1-Karten und -Ergebnisse funktionieren weiterhin direkt beim Worker.

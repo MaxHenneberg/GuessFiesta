@@ -24,6 +24,43 @@ test('the Crawler snapshot retains duplicates, multiple levels and source portra
   assert.equal(searchKey('SKELETTBOGENSCHÜTZE'), searchKey('Skelettbogenschuetze'));
 });
 
+test('location hints use map names while saved IDs retain the source coordinates', () => {
+  const { answer, byId } = createMonsterPuzzle(monsters, '2026-12-17');
+  const oldId = JSON.stringify([JSON.stringify([
+    'Verfluchter Ritter', '92', 'Lodernde Mine F6/7', 'Gewöhnliches Monster', 'Elementar Monster',
+  ]), 1]);
+  assert.equal(byId.get(oldId), answer);
+  assert.deepEqual(answer.locations, ['Lodernde Mine']);
+  const find = name => monsters.find(monster => monster.name === name);
+  for (const name of ['Lavavivi', 'Verfluchter Ritterfürst']) {
+    assert.equal(compareMonster(find(name), answer).location, 'match');
+  }
+  assert.deepEqual(find('Schildieritter').locations, ['Nebelwald', 'Bucht der Gier']);
+  assert.deepEqual(find('Riesiger Findling').locations, ['Verborgenes Gefängnis 2. Etage', 'Schlummerwald']);
+  assert.deepEqual(find('Lavagargoyle').locations, ['Brennende Höhle', 'Brennender Fels', 'Sumpf der Dämmerung']);
+  assert.deepEqual(find('Mechaniker der Arkroute').locations, ['Arkroute', 'Kahal Schneefelder']);
+  for (const location of monsters.flatMap(monster => monster.locations)) {
+    assert.doesNotMatch(location, /[A-J]\s*\d|,$/);
+  }
+});
+
+test('locations deduplicate after stripping grids and preserve distinct floors and modes', () => {
+  const [mine, multiple, missing, floors] = parseMonsters([
+    'Name,Klasse,Typ,Level,Fundort,Bildlink',
+    'A,,,1,Lodernde Mine F6/7 | Lodernde Mine G1/2 | Lodernde Mine,',
+    'B,,,1,"Lodernde Mine (D3, E4) | Schlummerwald C 3/4/5",',
+    'C,,,1,A5 & D5 | F/G 3/4,',
+    'D,,,1,Verborgenes Gefängnis 1. Etage I7 | Verborgenes Gefängnis 2. Etage | Helgas Grab (Hölle),',
+  ].join('\n'));
+  assert.deepEqual(mine.locations, ['Lodernde Mine']);
+  assert.deepEqual(multiple.locations, ['Lodernde Mine', 'Schlummerwald']);
+  assert.deepEqual(missing.locations, []);
+  assert.deepEqual(floors.locations, ['Verborgenes Gefängnis 1. Etage', 'Verborgenes Gefängnis 2. Etage', 'Helgas Grab (Hölle)']);
+  assert.equal(compareMonster(mine, multiple).location, 'partial');
+  assert.equal(compareMonster(mine, missing).location, 'unknown');
+  assert.equal(compareMonster(mine, floors).location, 'different');
+});
+
 test('only the monster puzzle excludes Kingdom Quest variants from choices and saved IDs', () => {
   const { entries, byId } = createMonsterPuzzle(monsters, '2026-04-06');
   assert.equal(byId.size, 447);

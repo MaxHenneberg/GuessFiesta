@@ -45,9 +45,9 @@ test('skill search, images, passive exclusion and daily persistence', async ({ p
   await expect(last.getByRole('img', { name: 'Kein Bild verfügbar' })).toBeVisible();
   await page.getByRole('link', { name: 'Monster', exact: true }).click();
   await expect(page.getByPlaceholder('Monstername')).toBeEnabled();
-  await expect(page.locator('#attempt-count')).toHaveText('0 Versuche');
+  await expect(page.locator('#attempt-count')).toHaveText('0 / 6');
   await page.getByRole('link', { name: 'Skill', exact: true }).click();
-  await expect(page.locator('#attempt-count')).toHaveText('4 Versuche');
+  await expect(page.locator('#attempt-count')).toHaveText('4 / 6');
   await search.fill('Befehl des Killers');
   await search.press('Enter');
   await expect(page.locator('#win-summary img')).toBeVisible();
@@ -56,7 +56,7 @@ test('skill search, images, passive exclusion and daily persistence', async ({ p
   await page.clock.setFixedTime(new Date('2026-12-15T23:00:00Z'));
   await page.reload();
   await expect(search).toBeEnabled();
-  await expect(page.locator('#attempt-count')).toHaveText('0 Versuche');
+  await expect(page.locator('#attempt-count')).toHaveText('0 / 6');
 });
 
 test('a different skill with equal values does not win and the result page retains the category', async ({ page }) => {
@@ -77,10 +77,10 @@ test('a different skill with equal values does not win and the result page retai
   expect(share.searchParams.get('text')).toContain('GuessFiesta · Skill');
   const url = share.searchParams.get('url');
   expect(url).toBe(await page.locator('#share-fallback-link').inputValue());
-  expect(url).toContain('ergebnis/skill.html?r=v1.2026-05-05.ff');
+  expect(url).toContain('ergebnis/skill-w2.html?r=v2.2026-05-05.wff.11judaw.1sg429f');
   await page.goto(url);
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Zielart', 'Lernlevel', 'Abklingzeit']);
-  await expect(page.locator('body')).not.toContainText('Säuberung');
+  await expect(page.locator('#shared-guesses li')).toHaveText(['Läuterung', 'Säuberung']);
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
   await expect(page.locator('#win-summary')).toContainText('Säuberung');
 });
@@ -97,7 +97,7 @@ test('Discord and X share the same Skill result on the configured service', asyn
   await search.press('Enter');
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   const link = await page.evaluate(() => window.copiedShare);
-  expect(link).toBe('https://result.example.test/?p=1&kategorie=skill&r=v1.2026-12-15.f&card=4');
+  expect(link).toBe('https://result.example.test/?p=1&kategorie=skill&r=v2.2026-12-15.wf.yn8nk4&card=4');
   const share = new URL(await page.locator('#share-twitter').getAttribute('href'));
   expect(share.searchParams.get('text')).toContain('GuessFiesta · Skill');
   expect(share.searchParams.get('url')).toBe(link);
@@ -136,10 +136,14 @@ test('the actual icon gets sharper only on new guesses and resets on the next Be
   }
   await expect(clue).toHaveAccessibleName('Skill-Symbol vollständig aufgedeckt');
   await expect(clue).toHaveCSS('image-rendering', 'auto');
+  await expect(page.locator('#win-summary')).toContainText('Befehl des Killers');
+  await expect(page.locator('#skill')).toContainText('Gescheitert');
+  await expect(search).toBeHidden();
   await page.clock.setFixedTime(new Date('2026-12-15T23:00:00Z'));
   await page.reload();
   await expect(clue).toHaveAccessibleName('Verpixeltes Skill-Symbol, Stufe 1 von 6');
   await expect(clue).toHaveAttribute('width', '4');
+  await expect(page.locator('#skill')).toHaveText('Skill');
   await search.fill('Dipper');
   await search.press('Enter');
   await expect(clue).toHaveAttribute('width', '34');

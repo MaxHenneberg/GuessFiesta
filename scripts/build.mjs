@@ -1,7 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createSkillCatalog } from '../src/skill.js';
 import { parseMonsters } from '../src/monster.js';
-import { gameSuffix, resultCategories } from '../src/result-link.js';
+import { gameSuffix, maxAttempts, resultCategories } from '../src/result-link.js';
+import { renderPreviewImage } from '../worker/preview-image.js';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
@@ -13,11 +14,11 @@ const { entries: skills } = createSkillCatalog(await readFile(new URL('data/skil
 
 const sha = process.env.BUILD_SHA ?? 'local';
 if (!/^(?:local|[0-9a-f]{40})$/.test(sha)) throw new Error('Invalid build commit SHA.');
-const shareEndpoint = process.env.RESULT_SHARE_ENDPOINT || '';
+const shareEndpoint = process.env.RESULT_SHARE_V2_ENDPOINT || '';
 if (shareEndpoint) {
   const url = new URL(shareEndpoint);
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
-    throw new Error('RESULT_SHARE_ENDPOINT must be an HTTPS URL without credentials, query or fragment.');
+    throw new Error('RESULT_SHARE_V2_ENDPOINT must be an HTTPS URL without credentials, query or fragment.');
   }
 }
 
@@ -37,11 +38,19 @@ for (const category of Object.keys(resultCategories)) {
 }
 
 await mkdir(new URL('ergebnis/', dist), { recursive: true });
-const template = await readFile(new URL('result.template.html', root), 'utf8');
+await writeFile(new URL('result-card.png', dist), new Uint8Array(await (await renderPreviewImage([])).arrayBuffer()));
+const preview = /^[1-9]\d*$/.test(process.env.PR_NUMBER) ? 'previews/pr-' + process.env.PR_NUMBER + '/' : '';
+const home = 'https://maxhenneberg.github.io/GuessFiesta/' + preview;
+const template = (await readFile(new URL('result.template.html', root), 'utf8')).replaceAll('{{home}}', home);
+// Social crawlers cannot read the query string from static HTML. Publish one title per score.
+const scores = new Map([['', ''], ['-l', ' · Nicht gelöst']]);
+for (let n = 1; n <= maxAttempts; n++) scores.set('-w' + n, ' · ' + n + '/' + maxAttempts);
 for (const [category, { label }] of Object.entries(resultCategories)) {
   const game = '../' + gameSuffix(category);
   const page = template.replaceAll('{{label}}', label).replaceAll('{{category}}', category).replaceAll('{{game}}', game);
-  await writeFile(new URL('ergebnis/' + category + '.html', dist), page);
+  for (const [suffix, score] of scores) {
+    await writeFile(new URL('ergebnis/' + category + suffix + '.html', dist), page.replaceAll('{{score}}', score));
+  }
 }
 await writeFile(new URL('src/result-config.js', dist),
   // The existing share service labels the second Skill clue as a letter count.

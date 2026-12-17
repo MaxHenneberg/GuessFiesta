@@ -60,6 +60,10 @@ function renderRows(rows) {
   const pixels = new Uint8Array(stride * previewHeight);
   drawRect(pixels, 44, 27, 1112, 546, 35, colors.frame);
   drawRect(pixels, 47, 30, 1106, 540, 32, colors.surface);
+  if (!pattern.length) {
+    drawBrand(pixels, Math.floor((previewWidth - brandWidth) / 2), Math.floor((previewHeight - brandHeight) / 2));
+    return pixels;
+  }
   drawRect(pixels, 586, 66, 2, 468, 0, colors.frame);
   drawBrand(pixels, 123, Math.floor((previewHeight - brandHeight) / 2));
 
