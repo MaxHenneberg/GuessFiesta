@@ -1,5 +1,6 @@
 import { compareLevels, compareSets, dailyAnswer, parseCsv } from './monster.js';
 import { skillImages } from './skill-images.js';
+import { skillTargets } from './skill-targets.js';
 
 export function createSkillCatalog(text) {
   const [header, ...rows] = parseCsv(text.replace(/^\uFEFF/, ''));
@@ -20,8 +21,10 @@ export function createSkillCatalog(text) {
     if (urls.some(link => !skillImages.has(link))) {
       throw new Error('Fehlende Bildzuordnung für ' + name + '. Bitte scripts/skill-images.mjs ausführen.');
     }
+    const targetType = skillTargets.get(id);
+    if (!targetType) throw new Error('Fehlende Zielart für ' + id);
     byId.set(id, {
-      id, name, alias, kind, letters: name.match(/\p{L}/gu).length,
+      id, name, alias, kind, targetType,
       classes: groups.split('|').map(group => group.trim()),
       level: Number(level),
       cooldown: seconds ? Number(seconds) : null,
@@ -35,7 +38,7 @@ export function createSkillCatalog(text) {
 export function compareSkill(guess, target) {
   return {
     classes: compareSets(guess.classes, target.classes),
-    letters: compareLevels([guess.letters], [target.letters]),
+    targetType: guess.targetType === target.targetType ? 'match' : 'different',
     level: compareLevels([guess.level], [target.level]),
     cooldown: guess.cooldown === null || target.cooldown === null
       ? (guess.cooldown === target.cooldown ? 'match' : 'different')
@@ -59,7 +62,7 @@ export const skillCategory = {
   compare: compareSkill,
   fields: [
     { key: 'classes', label: 'Klasse', value: entry => entry.classes.join(' · ') },
-    { key: 'letters', label: 'Buchstaben', value: entry => entry.letters },
+    { key: 'targetType', label: 'Zielart', value: entry => entry.targetType },
     { key: 'level', label: 'Lernlevel', value: entry => entry.level },
     { key: 'cooldown', label: 'Abklingzeit', value: entry =>
       entry.cooldown === null ? 'Keine' : seconds.format(entry.cooldown) + ' s' },
@@ -97,7 +100,7 @@ function createClue(frame, answer) {
   };
   icon.onerror = () => {
     document.getElementById('description').textContent =
-      'Das Skill-Symbol ist gerade nicht verfügbar. Vergleiche Klasse, Buchstaben, Lernlevel und Abklingzeit.';
+      'Das Skill-Symbol ist gerade nicht verfügbar. Vergleiche Klasse, Zielart, Lernlevel und Abklingzeit.';
   };
   icon.src = answer.image;
   return (attempts, solved) => {

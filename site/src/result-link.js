@@ -7,7 +7,7 @@ export const shareCardRevision = '4';
 export const resultCategories = {
   monster: { label: 'Monster', columns: ['Klasse', 'Typ', 'Level', 'Fundort'] },
   gebiete: { label: 'Gebiete', columns: ['Typ', 'Level', 'Arten', 'Monster'] },
-  skill: { label: 'Skill', columns: ['Klasse', 'Buchstaben', 'Lernlevel', 'Abklingzeit'] },
+  skill: { label: 'Skill', columns: ['Klasse', 'Zielart', 'Lernlevel', 'Abklingzeit'] },
 };
 
 export function gameSuffix(category) {
@@ -47,10 +47,17 @@ export function createResultLink(base, date, rows, endpoint, category = 'monster
     : 'v1.' + date + '.' + pattern;
   link.searchParams.set('r', token);
   if (endpoint) link.searchParams.set('card', shareCardRevision);
+  else if (page === 'skill') link.searchParams.set('hinweis', 'zielart');
   return link.href;
 }
 
 export function readResultLink(url) {
+  const result = readPattern(url);
+  if (result && url.searchParams.get('hinweis') === 'zielart') result.skillTarget = true;
+  return result;
+}
+
+function readPattern(url) {
   const values = url.searchParams.getAll('r');
   if (values.length !== 1 || values[0].length > maxSharedAttempts + 14) return null;
   const [version, date, score, ...codes] = values[0].split('.');
