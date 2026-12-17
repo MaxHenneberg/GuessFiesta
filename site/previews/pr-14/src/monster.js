@@ -40,8 +40,16 @@ function clean(value) {
   return trimmed === '-' || trimmed === 'Bitte eintragen !' ? '' : trimmed;
 }
 
-function values(field) {
-  return [...new Set(field.split('|').map(clean).filter(Boolean))];
+function values(field, normalize = clean) {
+  return [...new Set(field.split('|').map(normalize).filter(Boolean))];
+}
+
+// Grid references can follow a map or occupy their own pipe-separated field.
+// Require a grid letter and a number so floor names and difficulty labels survive.
+const gridSuffix = /(?:^|[\s,])\(?(?:zwischen\s+)?[A-J](?:\/[A-J])?\s*\d(?:[\dA-J,\s/+&-]|und)*\)?,?$/;
+
+function cleanLocation(value) {
+  return clean(value).replace(gridSuffix, '').replace(/,$/, '').trimEnd();
 }
 
 function portraitUrl(link) {
@@ -77,7 +85,7 @@ export function parseMonsters(text) {
       rank,
       type,
       levels: values(levels).filter(level => /^\d+$/.test(level)).map(Number),
-      locations: values(locations),
+      locations: values(locations, cleanLocation),
       image: portraitUrl(image),
     };
   });
@@ -148,12 +156,16 @@ export function dayKey(date = new Date()) {
   return dateFormatter.format(date);
 }
 
-export function dailyAnswer(entries, day, category = 'monster') {
+export function hashText(text) {
   let hash = 2166136261;
-  for (const character of category + ':' + day) {
+  for (const character of text) {
     hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
   }
-  return entries[(hash >>> 0) % entries.length];
+  return hash >>> 0;
+}
+
+export function dailyAnswer(entries, day, category = 'monster') {
+  return entries[hashText(category + ':' + day) % entries.length];
 }
 
 function compareText(guess, target) {
