@@ -22,7 +22,9 @@ Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Mon
 
 Im dritten Reiter **NPCs** (`?kategorie=npc`) platzierst du täglich drei verschiedene NPCs auf den Stadtplänen. Die Zeilen laufen von A bis J und die Spalten von 0 bis 9. Klicke ein Feld an oder verwende die Pfeiltasten und die Leertaste. Nach „Tipp abgeben“ siehst du die Manhattan-Distanz zum Ziel, also die Summe der horizontalen und vertikalen Schritte. Bei mehreren Zielfeldern zählt das nächstgelegene. Das Ergebnis ist die Summe der drei Distanzen. Null ist perfekt.
 
-Für Aktualisierungen `Crawler/output/npc.csv` unverändert nach `data/npc.csv` kopieren. Die 142 Einträge aus sechs Städten verwenden die Spalte `Koordinaten`, auch wenn der Artikel abweicht. Die Stadtpläne (`<Stadt> Map.png` im Fiesta-Wiki) und NPC-Bilder (`Bildlink`, sonst `Iconlink`) werden direkt vom Fandom-CDN geladen. Das beschriftete Raster bleibt bei Bildausfällen spielbar.
+Für Aktualisierungen `Crawler/output/npc.csv` unverändert nach `data/npc.csv` kopieren. Die 142 Einträge aus sechs Städten verwenden die Spalte `Koordinaten`, auch wenn der Artikel abweicht. NPC-Bilder (`Bildlink`, sonst `Iconlink`) werden direkt vom Fandom-CDN geladen.
+
+Für Roumen, Elderine, Uruga, Adelia und Bera sind die Stadtpläne ohne NPC-Symbole von [Core Fiesta](https://corefiesta.to/Database/Maps) verlinkt. In Valtara zeigt das Raster zunächst eine vereinfachte CSS-Skizze der Wege. Erst nach der Abgabe wird der [Wiki-Stadtplan](https://fiesta-online.fandom.com/de/wiki/Valtara) mit eingebetteten NPC-Symbolen geladen. Bei Bildausfällen bleibt das beschriftete Raster spielbar.
 
 ## Skill
 

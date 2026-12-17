@@ -180,7 +180,12 @@ if (isNpc) {
   document.querySelector('#rules summary').textContent = 'Wie platziere ich die NPCs?';
   const source = document.querySelector('.site-footer a');
   source.href = 'https://fiesta-online.fandom.com/de/wiki/Stadt';
-  source.textContent = 'NPCs und Karten im Fiesta-Wiki ↗';
+  source.textContent = 'NPCs im Fiesta-Wiki ↗';
+  const maps = element('a', null, 'Karten von Core Fiesta ↗');
+  maps.href = 'https://corefiesta.to/Database/Maps';
+  maps.target = '_blank';
+  maps.rel = 'noopener noreferrer';
+  source.after(maps);
 } else if (isSkill) {
   document.title = 'GuessFiesta – Skill';
   byId('category').textContent = 'Skill';
