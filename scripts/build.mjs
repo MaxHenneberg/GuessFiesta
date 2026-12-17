@@ -53,7 +53,9 @@ for (const [category, { label }] of Object.entries(resultCategories)) {
   }
 }
 await writeFile(new URL('src/result-config.js', dist),
-  'export const shareEndpoint = ' + JSON.stringify(shareEndpoint) + ';\n');
+  // The existing share service labels the second Skill clue as a letter count.
+  "export const shareEndpoint = new URLSearchParams(location.search).get('kategorie') === 'skill' ? '' : " +
+  JSON.stringify(shareEndpoint) + ';\n');
 
 await writeFile(new URL('commit.txt', dist), sha + '\n');
 console.log('Built ' + monsters.length + ' monster and ' + skills.length + ' skill records.');

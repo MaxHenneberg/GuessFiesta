@@ -20,7 +20,17 @@ Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Mon
 
 ## Skill
 
-Die 178 aktiven Fähigkeiten aus `data/skills.csv` werden nach Klasse, Buchstabenzahl, Lernlevel und Abklingzeit verglichen. Auch identische Hinweise können zu unterschiedlichen Skills gehören. Nur die gesuchte CSV-ID gewinnt. Leerzeichen und Satzzeichen zählen nicht zur Buchstabenzahl.
+Die 178 aktiven Fähigkeiten aus `data/skills.csv` werden nach Klasse, Zielart, Lernlevel und Abklingzeit verglichen. Auch identische Hinweise können zu unterschiedlichen Skills gehören. Nur die gesuchte CSV-ID gewinnt.
+
+Die Zielart in `src/skill-targets.js` beschreibt die Hauptwirkung auf Rang 1. Zum Abgleich mit dem deutschen Client 9.7.7 für jede aktive CSV-ID den Eintrag mit `InxName` gleich ID plus `01` und `Step = 1` in `ActiveSkill.shn` suchen. `Area` und `TargetNumber` zusammen mit `Descript` und `Function` desselben Eintrags in `ActiveSkillView.shn` prüfen. Neue aktive IDs benötigen vor dem Build eine Zuordnung.
+
+- **Einzelziel** umfasst auch gezielte Heilung und Angriffe mit späteren Ketten- oder Explosionseffekten.
+- **Fläche** trifft mehrere Ziele im Wirkungsbereich, auch um den eigenen Charakter herum. Dazu zählen die Aura Zorneshitze und die Verringerung der Aggro mehrerer Gegner durch Schutz der Natur.
+- **Selbst** wirkt auf den eigenen Charakter, einschließlich Bewegung.
+- **Gruppe** betrifft das eigene Team, auch bei begrenztem Radius.
+- **Beschwörung** ruft Kreaturen herbei.
+
+Neue Skill-Ergebnisse nutzen die lokale Pages-Ergebnisseite mit `hinweis=zielart`. Alte Links ohne Kennzeichnung behalten die Spalte „Buchstaben“. Der bisherige externe Ergebnisdienst kennt nur das alte Hinweisschema.
 
 Der Bildhinweis zeigt das Wiki-Symbol des gesuchten Skills mit zunächst 4 × 4 Pixeln. Nach jedem neuen Fehlversuch wächst die Auflösung über 6, 9, 14 und 21 auf 34 Pixel pro Seite. Beim Lösen ist sofort das vollständige Bild sichtbar. Beim Neuladen bestimmen die gespeicherten Tipps den Fortschritt. Fällt die reguläre Tageswahl auf einen Skill ohne Bild, wird für diesen Tag deterministisch ein Skill mit Bild ausgewählt. Ein CDN-Ausfall ändert die Lösung nicht.
 

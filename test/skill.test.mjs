@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { sectionFiles } from '../scripts/skill-images.mjs';
 import { createSkillCatalog, compareSkill, skillCategory } from '../src/skill.js';
 import { skillImages } from '../src/skill-images.js';
+import { skillTargets } from '../src/skill-targets.js';
 import { createResultLink } from '../src/result-link.js';
 
 const csv = await readFile(new URL('../data/skills.csv', import.meta.url), 'utf8');
@@ -36,6 +37,7 @@ test('only scheduled skills without icons are replaced and they remain guessable
 
 test('missing or stale CSV inputs fail the build', () => {
   assert.throws(() => createSkillCatalog(''), /Format/);
+  assert.throws(() => createSkillCatalog(csv.replace('TripleHit,', 'Unknown,')), /Fehlende Zielart/);
   assert.throws(() => createSkillCatalog(csv.replace('SeverBone,', 'TripleHit,')), /doppelter/);
   assert.throws(() => createSkillCatalog(csv.replace('#Dreifachschlag', '#Unbekannt')), /Bildzuordnung/);
   assert.throws(() => createSkillCatalog(csv.replace(',3,5,,', ',3,,,')), /Ungültiger/);
@@ -52,19 +54,31 @@ test('rank one is resolved inside the requested section only', () => {
   assert.equal(files.get('C'), undefined);
 });
 
-test('skill hints handle shared classes, fractional seconds and letter counts', () => {
+test('skill hints handle shared classes, fractional seconds and target types', () => {
   const warrior = byId.get('TripleHit');
   assert.deepEqual(compareSkill(byId.get('Deeper'), warrior), {
-    classes: 'partial', letters: 'higher', level: 'lower', cooldown: 'lower',
+    classes: 'partial', targetType: 'match', level: 'lower', cooldown: 'lower',
   });
   assert.equal(byId.get('MagicMissile').cooldown, 1.8);
   assert.equal(compareSkill(byId.get('MagicMissile'), warrior).cooldown, 'higher');
-  assert.equal(byId.get('Judge').letters, 16);
-  assert.equal(byId.get('LightArmor').letters, 12);
+  assert.equal(compareSkill(byId.get('LightArmor'), warrior).targetType, 'different');
+});
+
+test('all active IDs have one explicit rank-one target including exceptions to simple radius checks', () => {
+  assert.deepEqual(new Set(skillTargets.keys()), new Set(byId.keys()));
+  for (const [type, ids] of Object.entries({
+    Einzelziel: ['TripleHit', 'Judge', 'Heal', 'LightningWave', 'BombShot', 'Blind'],
+    Fläche: ['MagicBurst', 'WeaponBlast', 'BurnPain', 'WolfClaw'],
+    Selbst: ['Hide', 'Blink', 'LightArmor', 'NatureCasting'],
+    Gruppe: ['LegelsBlessing', 'Blessing', 'WindCharge', 'SilverLining'],
+    Beschwörung: ['Summon'],
+  })) {
+    for (const id of ids) assert.equal(byId.get(id).targetType, type, id);
+  }
 });
 
 test('skill shares stay in their own preview when no external worker is configured', () => {
   const home = 'https://example.org/GuessFiesta/previews/pr-123/';
   const link = createResultLink(home, '2026-12-10', [Array(4).fill('match')], '', 'skill');
-  assert.equal(link, home + 'ergebnis/skill.html?r=v1.2026-12-10.f');
+  assert.equal(link, home + 'ergebnis/skill.html?r=v1.2026-12-10.f&hinweis=zielart');
 });
