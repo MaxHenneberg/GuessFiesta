@@ -29,6 +29,37 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole('combobox')).toBeEnabled();
 });
 
+test('different grid references on the same map show a matching Fundort after reload', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-17T12:00:00Z'));
+  await page.reload();
+  for (const name of ['Lavavivi', 'Verfluchter Ritterfürst', 'Verfluchter Ritter']) {
+    await exactGuess(page, name);
+  }
+  await expect(page.locator('#win-summary')).toContainText('Verfluchter Ritter');
+  await page.reload();
+  const locations = page.locator('#guess-rows td:last-child');
+  await expect(locations.locator('.cell-value')).toHaveText(Array(3).fill('Lodernde Mine'));
+  await expect(locations.locator('.cell-hint')).toHaveText(Array(3).fill('✓Stimmt'));
+});
+
+test('variant labels show only the map and retain the selected floor', async ({ page }) => {
+  await page.route('**/data/monster.csv', route => route.fulfill({
+    contentType: 'text/csv; charset=utf-8',
+    body: [
+      'Name,Klasse,Typ,Level,Fundort,Bildlink',
+      'Ritter,,,10,Lodernde Mine F6/7,',
+      'Ritter,,,20,Verborgenes Gefängnis 1. Etage I7,',
+    ].join('\n'),
+  }));
+  await page.reload();
+  await exactGuess(page, 'Ritter');
+  await expect(page.locator('#monster-variant option:not(:disabled)')).toHaveText([
+    'Level 10 · Lodernde Mine', 'Level 20 · Verborgenes Gefängnis 1. Etage',
+  ]);
+  await selectVariant(page, /Level 20/);
+  await expect(page.locator('#selected-variant')).toHaveText('Level 20 · Verborgenes Gefängnis 1. Etage');
+});
+
 test('real CSV guesses include both inclusive level boundaries, arrows and win persistence', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

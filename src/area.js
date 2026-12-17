@@ -38,10 +38,9 @@ const aliases = new Map([
 ]);
 
 function areaName(location) {
-  const name = location.replace(/,$/, '')
+  const name = location
     .replace(/ \[Hölle\]$/, ' (Hölle)')
-    .replace(/ \(\d+\. Ebene\)$/, '')
-    .replace(/ \(?[A-J]\s*\d[\dA-J, /+]*\)?$/, '');
+    .replace(/ \(\d+\. Ebene\)$/, '');
   return aliases.get(name) ?? name;
 }
 

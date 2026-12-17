@@ -10,9 +10,11 @@ Im Monsterrätsel entfallen Varianten mit einem Fundort aus der [Liste der Kingd
 
 Für Tage mit einer ausgeschlossenen Lösung bestimmt derselbe Tagescode ein Ersatzmonster aus den 446 Varianten. Alle anderen Tageslösungen und gespeicherten regulären Tipps bleiben erhalten.
 
+Beim Einlesen der Monster entfernt das Spiel Kartenkoordinaten aus den Fundorten. „Lodernde Mine F6/7“ und „Lodernde Mine G1/2“ zählen beide als „Lodernde Mine“. Etagen und Schwierigkeitsgrade bleiben erhalten. Die ursprünglichen CSV-Werte bestimmen weiterhin die IDs gespeicherter Tipps.
+
 ## Gebiete
 
-Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte, entfernt Koordinaten und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.
+Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.
 
 Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Monstertypen und die gemeinsamen Monster. Pro Monster zählt der Median seiner Level, pro Gebiet der gerundete Median dieser Werte. Das ist kein Zugangslevel. Gemeinsame Monster sind dieselben Einträge aus dem Monsterkatalog, nicht nur gleichnamige Varianten. Über die Anzahl lassen sich die Namen aufklappen. Selbst wenn zwei Gebiete dieselben Monster haben, zählt nur das gesuchte Gebiet als Lösung.
 
