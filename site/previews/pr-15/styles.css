@@ -676,8 +676,32 @@ button:active:enabled, .result-action:active { filter: brightness(.84); transfor
   overflow: hidden;
   background: radial-gradient(circle, #314d97, #131c44);
 }
-/* Crop the maps' tiny embedded axis labels. */
-.npc-map img { position: absolute; inset: -3%; width: 106%; height: 106%; }
+.npc-map img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Valtara has no marker-free image. Sketch its central pool, plaza and paths
+   under the grid until the solution is revealed. Only the Wiki map has axes. */
+.npc-map.valtara {
+  --path: #9dd5ed;
+  --edge: #224b83;
+  background:
+    radial-gradient(ellipse 18% 10% at 48% 21%, #539bd2 42%, var(--edge) 45%, var(--path) 48% 92%, transparent 97%),
+    linear-gradient(90deg, transparent 24%, var(--edge) 24% 25%, var(--path) 25% 31%, var(--edge) 31% 32%,
+      transparent 32% 74%, var(--edge) 74% 75%, var(--path) 75% 81%, var(--edge) 81% 82%, transparent 82%) 0 70% / 100% 78% no-repeat,
+    linear-gradient(transparent 25%, var(--edge) 25% 26%, var(--path) 26% 32%, var(--edge) 32% 33%,
+      transparent 33% 49%, var(--edge) 49% 50%, var(--path) 50% 56%, var(--edge) 56% 57%, transparent 57%) right / 87% 100% no-repeat,
+    linear-gradient(transparent 70%, var(--edge) 70% 71%, var(--path) 71% 77%, var(--edge) 77% 78%, transparent 78%) 13% 0 / 20% 100% no-repeat,
+    linear-gradient(transparent 88%, var(--edge) 88% 89%, var(--path) 89% 95%, var(--edge) 95% 96%, transparent 96%) 64% 0 / 55% 100% no-repeat,
+    radial-gradient(ellipse, #518ed1, #2d548a 75%, #193460);
+}
+.npc-map.valtara::before {
+  content: '';
+  position: absolute;
+  inset: 36% 31% 9% 38%;
+  border: 3px double #143971;
+  border-radius: 3% 3% 40% 40%;
+  box-shadow: inset 0 0 0 5px #b5eef6;
+  background: linear-gradient(165deg, #70dbe7, #3985c5);
+}
+.npc-map.valtara img { inset: -3%; width: 106%; height: 106%; }
 #npc-grid button {
   position: relative;
   padding: 0;

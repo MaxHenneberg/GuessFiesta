@@ -1,13 +1,8 @@
 import { columns, rows, distance } from './npc.js';
 
-const maps = {
-  Roumen: 'd/d9/Roumen_Map.png/revision/latest?cb=20200924133245',
-  Elderine: '2/24/Elderine_Map.png/revision/latest?cb=20180330224606',
-  Uruga: '5/52/Uruga_Map.png/revision/latest?cb=20180330224710',
-  Adelia: '4/4e/Adelia_Map.png/revision/latest?cb=20180330224718',
-  Bera: 'a/a9/Bera_Map.png/revision/latest?cb=20180330224727',
-  Valtara: '0/09/Valtara_Map.png/revision/latest?cb=20261021190523',
-};
+// Only these marker-free backgrounds are safe to show while guessing.
+const backgrounds = { Roumen: 'rou', Elderine: 'eld', Uruga: 'urg', Adelia: 'adl', Bera: 'bera' };
+const valtaraSolution = 'https://static.wikia.nocookie.net/monsterag/images/0/09/Valtara_Map.png/revision/latest?cb=20261021190523&path-prefix=de';
 
 const byId = id => document.getElementById(id);
 const steps = n => n + (n === 1 ? ' Schritt' : ' Schritte');
@@ -17,13 +12,17 @@ function createGrid(npc, guess, select) {
   const map = document.createElement('div');
   map.className = 'npc-map';
   grid.replaceChildren(map);
-  if (maps[npc.city]) {
+  const valtara = npc.city === 'Valtara';
+  byId('npc-sketch').hidden = !valtara || Boolean(guess);
+  if (valtara) map.classList.add('valtara');
+  if (Object.hasOwn(backgrounds, npc.city) || (valtara && guess)) {
     const image = new Image();
     image.alt = 'Stadtplan von ' + npc.city;
     image.referrerPolicy = 'origin';
     image.onerror = () => image.remove();
     map.append(image);
-    image.src = 'https://static.wikia.nocookie.net/monsterag/images/' + maps[npc.city] + '&path-prefix=de';
+    image.src = valtara ? valtaraSolution :
+      'https://corefiesta.to/Database/img/a7af8c4c16e9/map/' + backgrounds[npc.city] + '.webp';
   }
 
   function label(value) {
