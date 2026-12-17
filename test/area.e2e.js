@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
 import worker from '../worker/index.js';
 
 test.beforeEach(async ({ page }) => {
@@ -45,17 +44,17 @@ test('areas support keyboard guesses, corrections, overlap details and separate 
 
   await page.getByRole('link', { name: 'Monster', exact: true }).click();
   await expect(page.getByPlaceholder('Monstername')).toBeEnabled();
-  await expect(page.locator('#attempt-count')).toHaveText('0 Versuche');
+  await expect(page.locator('#attempt-count')).toHaveText('0 / 6');
   await page.getByRole('link', { name: 'Gebiete' }).click();
-  await expect(page.locator('#attempt-count')).toHaveText('2 Versuche');
+  await expect(page.locator('#attempt-count')).toHaveText('2 / 6');
   await page.clock.setFixedTime(new Date('2026-12-08T23:00:00Z'));
   await page.reload();
   await expect(input).toBeEnabled();
-  await expect(page.locator('#attempt-count')).toHaveText('0 Versuche');
+  await expect(page.locator('#attempt-count')).toHaveText('0 / 6');
 });
 
-test('winning, restoring and sharing an area round keeps category and hides the solution', async ({ page }) => {
-  // Keep the static fallback covered even when CI builds with RESULT_SHARE_ENDPOINT.
+test('winning, restoring and sharing an area round keeps category and shows the completed player the actual guesses', async ({ page }) => {
+  // Keep the static fallback covered even when CI builds with RESULT_SHARE_V2_ENDPOINT.
   await page.route('**/src/result-config.js', route =>
     route.fulfill({ contentType: 'text/javascript', body: 'export const shareEndpoint = "";' }));
   await page.reload();
@@ -70,10 +69,11 @@ test('winning, restoring and sharing an area round keeps category and hides the 
   const intent = new URL(await page.getByRole('link', { name: 'Auf Twitter/X teilen' }).getAttribute('href'));
   expect(intent.searchParams.get('text')).toContain('GuessFiesta · Gebiete');
   const link = intent.searchParams.get('url');
-  expect(link).toBe(new URL('ergebnis/gebiete.html?r=v1.2026-12-08.af', page.url()).href);
+  expect(link).toBe(new URL('ergebnis/gebiete-w2.html?r=v2.2026-12-08.waf.1lab2an.2k5fcv', page.url()).href);
   await page.goto(link);
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
-  await expect(page.getByText(/Sandbucht|Nebelwald/)).toHaveCount(0);
+  await expect(page.locator('#shared-guesses li')).toHaveText(['Sandbucht', 'Nebelwald']);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'GuessFiesta · Gebiete · 2/6');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
   await expect(page.getByText('Gelöst in 2 Versuchen.')).toBeVisible();
@@ -94,27 +94,30 @@ test('Discord and X share the same area card and link back to the area puzzle', 
   await page.reload();
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   const link = await page.evaluate(() => window.copiedShare);
-  expect(link).toBe('https://result.example.test/?p=1&kategorie=gebiete&r=v1.2026-12-08.af&card=4');
+  const token = 'v2.2026-12-08.waf.1lab2an.2k5fcv';
+  expect(link).toBe('https://result.example.test/?p=1&kategorie=gebiete&r=' + token + '&card=4');
   const intent = new URL(await page.getByRole('link', { name: 'Auf Twitter/X teilen' }).getAttribute('href'));
   expect(intent.searchParams.get('url')).toBe(link);
   expect(intent.searchParams.get('text')).toContain('GuessFiesta · Gebiete');
 
-  await page.route(link, async route => {
-    const response = worker.fetch(new Request(route.request().url()));
-    await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() });
-  });
+  const response = worker.fetch(new Request(link));
+  const html = await response.text();
+  expect(html).toContain('property="og:title" content="GuessFiesta · Gebiete"');
+  expect(html).toContain('https://result.example.test/preview.png?r=' + token + '&amp;card=4');
+  expect(html).not.toMatch(/Sandbucht|Nebelwald/);
+  await page.route(link, route => route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: html }));
   const base = 'https://maxhenneberg.github.io/GuessFiesta/previews/pr-1/';
-  await page.route(base + 'styles.css', async route =>
-    route.fulfill({ contentType: 'text/css', body: await readFile(new URL('../dist/styles.css', import.meta.url)) }));
-  await page.route(base + 'favicon.png', route => route.abort());
+  const local = new URL('./', page.url()).href;
+  await page.route(base + '**', async route => {
+    const response = await page.request.get(route.request().url().replace(base, local));
+    await route.fulfill({ response });
+  });
   await page.goto(link);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'GuessFiesta · Gebiete');
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',
-    'https://result.example.test/preview.png?r=v1.2026-12-08.af&card=4');
+  await expect(page).toHaveURL(base + 'ergebnis/gebiete.html?r=' + token);
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
   await expect(page.getByText('Gelöst in 2 Versuchen.')).toBeVisible();
   await expect(page.getByText(/Sandbucht|Nebelwald/)).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Selbst spielen' })).toHaveAttribute('href', base + '?kategorie=gebiete');
+  await expect(page.getByRole('link', { name: 'Selbst spielen' })).toHaveJSProperty('href', base + '?kategorie=gebiete');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
