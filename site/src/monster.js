@@ -52,7 +52,7 @@ function cleanLocation(value) {
   return clean(value).replace(gridSuffix, '').replace(/,$/, '').trimEnd();
 }
 
-function portraitUrl(link) {
+export function portraitUrl(link) {
   try {
     const url = new URL(link);
     if (url.protocol === 'https:' && url.hostname === 'static.wikia.nocookie.net') return url.href;
