@@ -2,7 +2,7 @@
 
 GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Monster vergleichst du Klasse, Typ, Level und Fundort mit dem gesuchten Monster. Unter **Gebiete** (`?kategorie=gebiete`) errätst du eine Karte. Unter **Skill** (`?kategorie=skill`) suchst du eine aktive Klassenfähigkeit. Um Mitternacht Berliner Zeit beginnt für jede Kategorie ein neues Rätsel. Versuche werden lokal im Browser getrennt nach Kategorie, Tag und Vorschau gespeichert.
 
-Jede Kategorie hat sechs Versuche. Ungültige und wiederholte Tipps zählen nicht. Nach einem Treffer oder sechs Fehlversuchen zeigt das Spiel die Lösung und markiert die Kategorie als „Gelöst“ oder „Gescheitert“. Die erste gültige Lösung innerhalb der ersten sechs unterschiedlichen Tipps zählt auch beim Einlesen alter Spielstände.
+Monster, Gebiete und Skills haben jeweils sechs Versuche. Ungültige und wiederholte Tipps zählen nicht. Nach einem Treffer oder sechs Fehlversuchen zeigt das Spiel die Lösung und markiert die Kategorie als „Gelöst“ oder „Gescheitert“. Die erste gültige Lösung innerhalb der ersten sechs unterschiedlichen Tipps zählt auch beim Einlesen alter Spielstände.
 
 ## Monster
 
@@ -17,6 +17,12 @@ Beim Einlesen der Monster entfernt das Spiel Kartenkoordinaten aus den Fundorten
 Die Auswahl verwendet die Gebietstypen der [Wiki-Weltkarte](https://fiesta-online.fandom.com/de/wiki/Weltkarte) und die Monster aus der vorhandenen CSV. `src/area.js` vereinheitlicht Fundorte und ordnet Varianten wie „Düsterer Durchgang 2“ der richtigen Karte zu. Zur Auswahl stehen aktuell 54 Gebiete mit mindestens drei unterschiedlichen Monstereinträgen mit Level und mindestens einem bekannten Monstertyp. Kingdom Quests und Jobwechselhinweise sind keine eigenen Karten im Rätsel.
 
 Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Monstertypen und die gemeinsamen Monster. Pro Monster zählt der Median seiner Level, pro Gebiet der gerundete Median dieser Werte. Das ist kein Zugangslevel. Gemeinsame Monster sind dieselben Einträge aus dem Monsterkatalog, nicht nur gleichnamige Varianten. Über die Anzahl lassen sich die Namen aufklappen. Selbst wenn zwei Gebiete dieselben Monster haben, zählt nur das gesuchte Gebiet als Lösung.
+
+## NPCs
+
+Im dritten Reiter **NPCs** (`?kategorie=npc`) platzierst du täglich drei verschiedene NPCs auf den Stadtplänen. Die Zeilen laufen von A bis J und die Spalten von 0 bis 9. Klicke ein Feld an oder verwende die Pfeiltasten und die Leertaste. Nach „Tipp abgeben“ siehst du die Manhattan-Distanz zum Ziel, also die Summe der horizontalen und vertikalen Schritte. Bei mehreren Zielfeldern zählt das nächstgelegene. Das Ergebnis ist die Summe der drei Distanzen. Null ist perfekt.
+
+Für Aktualisierungen `Crawler/output/npc.csv` unverändert nach `data/npc.csv` kopieren. Die 142 Einträge aus sechs Städten verwenden die Spalte `Koordinaten`, auch wenn der Artikel abweicht. Die Stadtpläne (`<Stadt> Map.png` im Fiesta-Wiki) und NPC-Bilder (`Bildlink`, sonst `Iconlink`) werden direkt vom Fandom-CDN geladen. Das beschriftete Raster bleibt bei Bildausfällen spielbar.
 
 ## Skill
 

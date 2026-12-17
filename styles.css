@@ -625,3 +625,106 @@ button:active:enabled, .result-action:active { filter: brightness(.84); transfor
   #monster-search { padding-left: 8px; }
   .magnifier { display: none; }
 }
+
+/* NPC city maps have numbers across the top and letters down the side. */
+#npc-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(51%, clamp(375px, 64vh, 37rem));
+  grid-template-rows: auto auto auto auto;
+  align-content: center;
+  gap: 1.15rem 2rem;
+  padding: clamp(16px, 2.5vw, 2rem);
+  background: radial-gradient(ellipse at 12% 0, #243e94, transparent 62%), #0b1230;
+}
+#npc-play { display: contents; }
+#npc-header { align-self: end; }
+#npc-title { margin-bottom: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.npc-profile { display: flex; align-items: center; gap: 1rem; }
+#npc-portrait .portrait {
+  width: clamp(76px, 11vw, 8rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  background: radial-gradient(circle, #354987, #0b143e) padding-box, var(--gold) border-box;
+  border-radius: .55rem;
+}
+#npc-portrait .npc-icon img { width: min(60%, 52px); height: min(60%, 52px); image-rendering: pixelated; }
+#npc-round { font-size: .86rem; color: var(--muted); }
+#npc-name { font-size: 1.38rem; line-height: 1.18; margin-block: .2rem; }
+#npc-city { color: var(--accent); font-weight: bold; }
+#npc-grid {
+  --axis: clamp(20px, 2.4vw, 1.55rem);
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--axis) repeat(10, minmax(0, 1fr));
+  grid-template-rows: var(--axis) repeat(10, minmax(0, 1fr));
+  aspect-ratio: 1;
+  width: 100%;
+  background: #070e29;
+  border: 1px solid #bc9d67;
+  box-shadow: 0 0 0 2px #03061a, 0 4px 10px #020415;
+  font-size: .85rem;
+  font-weight: bold;
+}
+#npc-grid span { place-self: center; color: #ffe599; }
+.npc-map {
+  position: absolute;
+  inset: var(--axis) 0 0 var(--axis);
+  overflow: hidden;
+  background: radial-gradient(circle, #314d97, #131c44);
+}
+/* Crop the maps' tiny embedded axis labels. */
+.npc-map img { position: absolute; inset: -3%; width: 106%; height: 106%; }
+#npc-grid button {
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #0e173362, inset 0 0 0 2px #fff9d82b;
+  font-weight: bold;
+  line-height: 1;
+  color: white;
+  text-shadow: 0 1px 2px black;
+  touch-action: manipulation;
+}
+#npc-grid button:enabled:hover { background: #fff7ad52; box-shadow: inset 0 0 0 2px #fff6ad; }
+#npc-grid button:focus-visible { outline: 3px solid white; outline-offset: -4px; background: #21419bc4; }
+#npc-grid button[aria-pressed=true] {
+  background: #192f99d9;
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+#npc-grid button[aria-pressed=true]:enabled::before { content: '●'; }
+#npc-grid button.npc-target {
+  background: #045434dd;
+  box-shadow: inset 0 0 0 3px var(--match);
+  font-size: 1.15rem;
+}
+.npc-actions { display: grid; gap: .75rem; align-content: center; justify-items: start; }
+.npc-actions button:disabled { filter: grayscale(.85); opacity: .78; }
+#npc-feedback { color: #e6ecff; }
+#npc-summary { border-top: 1px solid var(--line); padding-top: .75rem; }
+#npc-total { font-size: 1.12rem; color: var(--accent); }
+#npc-results { padding: 0; margin: .25rem 0 0; font-size: .88rem; }
+#npc-results li { display: flex; justify-content: space-between; gap: .5rem; padding-block: .18rem; }
+#npc-results span { white-space: nowrap; color: var(--muted); }
+
+@media (max-width: 760px) {
+  #npc-game { grid-template-columns: minmax(0, 1fr); gap: .85rem; padding: 13px; }
+  #npc-grid { grid-column: 1; grid-row: auto; max-width: 480px; justify-self: center; }
+  #npc-date .date-label { font-size: .78rem; }
+  #npc-title { font-size: 1.35rem; margin-top: .15rem; }
+  #npc-name { font-size: 1.07rem; }
+  #npc-portrait .portrait { width: 74px; }
+  #npc-feedback { font-size: .9rem; }
+  .npc-actions { justify-items: center; gap: .5rem; text-align: center; }
+  .npc-actions button { padding-inline: .85rem; }
+}
+@media (max-width: 360px) {
+  .categories a { font-size: .83rem; }
+  .category-status { font-size: .65rem; }
+  #npc-game { padding: 9px; }
+  #npc-results li { flex-wrap: wrap; gap: .2rem; }
+}

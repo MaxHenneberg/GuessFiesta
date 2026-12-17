@@ -4,6 +4,7 @@ import { createResultLink, maxAttempts, readResultLink, resultCategories, solved
 import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses, variantDetail } from './round.js';
 import { shareEndpoint } from './result-config.js';
 import { twitterIntent } from './social-share.js';
+import { restorePlacements, roundCount } from './npc.js';
 
 const categories = {
   monster: {
@@ -131,7 +132,9 @@ function createGuessRow(category, entry, answer) {
 const requested = new URL(location.href).searchParams.get('kategorie');
 const isArea = requested === 'gebiete';
 const isSkill = requested === 'skill';
-const categoryKey = isArea || isSkill ? requested : 'monster';
+const isNpc = requested === 'npc';
+const categoryKey = isArea || isSkill || isNpc ? requested : 'monster';
+const tabs = [...Object.keys(resultCategories), 'npc'];
 const date = dayKey();
 const storageKey = roundKey(categoryKey, date);
 const dateLabel = byId('puzzle-date');
@@ -160,13 +163,25 @@ const shareFallback = byId('share-fallback');
 const fallbackLink = byId('share-fallback-link');
 
 byId(categoryKey).setAttribute('aria-current', 'page');
-byId('static-emblem').srcset = new URL('./' + categoryKey + '-static.svg', import.meta.url).href;
-byId('category-emblem').src = new URL('./' + categoryKey + '.svg', import.meta.url).href;
-for (const [key, id] of Object.entries({ monster: 'monster-rules', gebiete: 'area-rules', skill: 'skill-rules' })) {
+if (!isNpc) {
+  byId('static-emblem').srcset = new URL('./' + categoryKey + '-static.svg', import.meta.url).href;
+  byId('category-emblem').src = new URL('./' + categoryKey + '.svg', import.meta.url).href;
+}
+for (const [key, id] of Object.entries({ monster: 'monster-rules', gebiete: 'area-rules', skill: 'skill-rules', npc: 'npc-rules' })) {
   if (key !== categoryKey) byId(id).remove();
   else byId(id).hidden = false;
 }
-if (isSkill) {
+if (isNpc) {
+  document.title = 'GuessFiesta – NPCs';
+  document.querySelector('.intro').hidden = byId('play').hidden = document.querySelector('.board').hidden = true;
+  byId('npc-date').append(document.querySelector('.date-label'));
+  byId('npc-game').hidden = false;
+  byId('guess-rules').hidden = true;
+  document.querySelector('#rules summary').textContent = 'Wie platziere ich die NPCs?';
+  const source = document.querySelector('.site-footer a');
+  source.href = 'https://fiesta-online.fandom.com/de/wiki/Stadt';
+  source.textContent = 'NPCs und Karten im Fiesta-Wiki ↗';
+} else if (isSkill) {
   document.title = 'GuessFiesta – Skill';
   byId('category').textContent = 'Skill';
   byId('page-title').replaceChildren('Der Skill ', element('br'), 'des Tages');
@@ -221,9 +236,10 @@ function showMessage(text, isError = false) {
 
 function showCategoryStatus(key, status) {
   const tab = byId(key);
-  tab.replaceChildren(resultCategories[key].label);
+  tab.replaceChildren(key === 'npc' ? 'NPCs' : resultCategories[key].label);
   if (status) {
-    tab.append(element('span', 'category-status ' + status, status === 'solved' ? 'Gelöst' : 'Gescheitert'));
+    const labels = { solved: 'Gelöst', failed: 'Gescheitert', completed: 'Beendet' };
+    tab.append(element('span', 'category-status ' + status, labels[status]));
   }
 }
 
@@ -232,6 +248,10 @@ async function restoreCategoryStatus(key) {
   if (!saved.length) return showCategoryStatus(key, null);
   try {
     const puzzle = await loadPuzzle(key, date);
+    if (key === 'npc') {
+      const done = restorePlacements(saved, puzzle.rounds).length === roundCount;
+      return showCategoryStatus(key, done ? 'completed' : null);
+    }
     showCategoryStatus(key, outcome(restoreGuesses(saved, puzzle), puzzle.answer));
   } catch {
     // An unavailable category should not block the active game.
@@ -239,7 +259,7 @@ async function restoreCategoryStatus(key) {
   }
 }
 
-for (const key of Object.keys(resultCategories)) {
+for (const key of tabs) {
   if (key !== categoryKey) restoreCategoryStatus(key);
 }
 window.addEventListener('pageshow', event => {
@@ -247,12 +267,21 @@ window.addEventListener('pageshow', event => {
 });
 window.addEventListener('storage', event => {
   if (event.key === storageKey || event.key === null) location.reload();
-  else for (const key of Object.keys(resultCategories)) {
+  else for (const key of tabs) {
     if (event.key === roundKey(key, date)) restoreCategoryStatus(key);
   }
 });
 
 async function start() {
+  if (isNpc) {
+    const { playNpcs } = await import('./npc-game.js');
+    const { rounds } = await loadPuzzle(categoryKey, date);
+    return playNpcs(rounds, restorePlacements(storedGuesses(storageKey), rounds), {
+      portrait,
+      save: placements => saveGuesses(storageKey, placements),
+      complete: () => showCategoryStatus('npc', 'completed'),
+    });
+  }
   const category = isSkill
     ? { ...(await import('./skill.js')).skillCategory, icon: entry => portrait(entry, 'Symbol von ', 'skill-icon') }
     : categories[categoryKey];
@@ -512,6 +541,10 @@ async function start() {
 
 start().catch(error => {
   console.error(error);
+  if (isNpc) {
+    byId('npc-loading').textContent = 'NPC-Daten konnten nicht geladen werden. Lade die Seite erneut.';
+    return;
+  }
   const source = isSkill ? 'Skilldaten' : isArea ? 'Gebietsdaten' : 'Monsterdaten';
   showMessage(source + ' konnten nicht geladen werden. Lade die Seite erneut.', true);
   emptyBoard.textContent = 'Das Tagesrätsel ist gerade nicht verfügbar.';

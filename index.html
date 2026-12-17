@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080e27">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Errate jeden Tag ein Monster, ein Gebiet und einen Skill aus Fiesta Online.">
+  <meta name="description" content="Errate täglich Monster, Gebiete und Skills aus Fiesta Online und platziere NPCs in ihren Städten.">
   <title>GuessFiesta – Monster</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
@@ -19,12 +19,41 @@
       <nav class="categories" aria-label="Tagesrätsel">
         <a id="monster" href="./">Monster</a>
         <a id="gebiete" href="?kategorie=gebiete">Gebiete</a>
+        <a id="npc" href="?kategorie=npc">NPCs</a>
         <a id="skill" href="?kategorie=skill">Skill</a>
       </nav>
     </div>
   </header>
 
   <main class="shell content">
+    <section id="npc-game" aria-labelledby="npc-title" hidden>
+      <header id="npc-header">
+        <div id="npc-date"></div>
+        <h1 id="npc-title">Wo steht der NPC?</h1>
+      </header>
+      <p id="npc-loading" role="status">NPCs werden geladen …</p>
+      <div id="npc-play" hidden>
+        <div class="npc-profile">
+          <div id="npc-portrait"></div>
+          <div>
+            <p id="npc-round"></p>
+            <h2 id="npc-name" tabindex="-1"></h2>
+            <p id="npc-city"></p>
+          </div>
+        </div>
+        <div id="npc-grid" role="group" aria-labelledby="npc-city" aria-describedby="npc-controls"></div>
+        <div class="npc-actions">
+          <p id="npc-feedback" role="status" tabindex="-1"></p>
+          <button type="button" class="result-action" id="npc-submit" disabled>Tipp abgeben</button>
+          <button type="button" class="result-action" id="npc-next" hidden>Nächste Runde</button>
+        </div>
+        <section id="npc-summary" aria-label="Rundenergebnisse" hidden>
+          <h2 id="npc-total"></h2>
+          <ol id="npc-results"></ol>
+        </section>
+      </div>
+    </section>
+
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
         <p class="sr-only" id="category">Monster</p>
@@ -102,7 +131,12 @@
 
     <details class="rules" id="rules">
       <summary>Wie lese ich die Hinweise?</summary>
-      <p>Du hast täglich sechs Versuche pro Kategorie. Nach dem letzten Versuch siehst du die Lösung. Erst wenn du eine Kategorie beendet hast, zeigen dir Ergebnislinks für dieses Rätsel auch die einzelnen Tipps.</p>
+      <p id="guess-rules">Für Monster, Gebiete und Skills hast du täglich je sechs Versuche. Nach dem letzten Versuch siehst du die Lösung. Erst wenn du eine Kategorie beendet hast, zeigen dir Ergebnislinks für dieses Rätsel auch die einzelnen Tipps.</p>
+      <div id="npc-rules" hidden>
+        <p>Platziere täglich drei NPCs in ihrer jeweiligen Stadt. Je kleiner die Summe deiner drei Abstände, desto besser. Null ist perfekt!</p>
+        <p id="npc-controls">Wähle ein Feld per Klick oder mit Pfeiltasten und Leertaste. Du kannst dein Feld ändern, bis du den Tipp abgibst.</p>
+        <p>Die Manhattan-Distanz zählt waagerechte und senkrechte Schritte. Von B3 nach E5 sind es zwei nach rechts und drei nach unten, also fünf. Bei mehreren Zielfeldern zählt das nächstgelegene.</p>
+      </div>
       <div id="monster-rules">
         <p>Du suchst Monster bis einschließlich Level 100. Beim Level zeigen die Pfeile, ob das gesuchte Monster ein höheres oder niedrigeres Level hat. „Leicht“ bedeutet eine Abweichung von höchstens 10&nbsp;% vom gesuchten Level.</p>
         <p>Bei mehreren Leveln werden zuerst gemeinsame Werte und danach die nächstliegenden Werte verglichen. Überlappende Level oder Fundorte sind als „Teiltreffer“ gekennzeichnet.</p>

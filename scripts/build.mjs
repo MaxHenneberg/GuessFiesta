@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createSkillCatalog } from '../src/skill.js';
 import { parseMonsters } from '../src/monster.js';
+import { dailyNpcs, parseNpcs } from '../src/npc.js';
 import { gameSuffix, maxAttempts, resultCategories } from '../src/result-link.js';
 import { renderPreviewImage } from '../worker/preview-image.js';
 
@@ -11,6 +12,8 @@ const monsters = parseMonsters(await readFile(new URL('data/monster.csv', root),
 if (!monsters.length) throw new Error('Monster data must contain at least one entry.');
 
 const { entries: skills } = createSkillCatalog(await readFile(new URL('data/skills.csv', root), 'utf8'));
+const npcs = parseNpcs(await readFile(new URL('data/npc.csv', root), 'utf8'));
+dailyNpcs(npcs, 'build');
 
 const sha = process.env.BUILD_SHA ?? 'local';
 if (!/^(?:local|[0-9a-f]{40})$/.test(sha)) throw new Error('Invalid build commit SHA.');
@@ -58,4 +61,4 @@ await writeFile(new URL('src/result-config.js', dist),
   JSON.stringify(shareEndpoint) + ';\n');
 
 await writeFile(new URL('commit.txt', dist), sha + '\n');
-console.log('Built ' + monsters.length + ' monster and ' + skills.length + ' skill records.');
+console.log('Built ' + monsters.length + ' monster, ' + skills.length + ' skill and ' + npcs.length + ' NPC records.');
