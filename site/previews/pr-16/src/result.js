@@ -80,36 +80,39 @@ function resultRow(key, result) {
       }
     }
     if (result.codes) {
-      const details = document.createElement('div');
-      details.className = 'shared-guesses';
-      details.setAttribute('aria-live', 'polite');
-      panel.append(details);
-      watchGuesses(key, result, details);
+      const status = document.createElement('p');
+      status.className = 'guess-status';
+      status.setAttribute('role', 'status');
+      panel.append(status);
+      watchGuesses(key, result, panel.querySelector('table'), status);
     }
   }
   return row;
 }
 
-function watchGuesses(category, result, details) {
+function watchGuesses(category, result, table, status) {
+  const headers = table.querySelectorAll('tbody th');
   const key = roundKey(category, result.date);
   let revision = 0;
   const locked = 'Die Tipps siehst du, sobald du dieses Tagesrätsel selbst beendet hast.';
 
   async function showGuesses() {
     const current = ++revision;
-    details.textContent = locked;
+    table.classList.remove('named-guesses');
+    headers.forEach((header, i) => { header.textContent = i + 1; });
+    status.textContent = locked;
     if (!storedGuesses(key).length) return;
-    details.textContent = 'Tipps werden geladen …';
+    status.textContent = 'Tipps werden geladen …';
     try {
       const puzzle = await loadPuzzle(category, result.date);
       if (current !== revision) return;
-      details.textContent = locked;
+      status.textContent = locked;
       const own = restoreGuesses(storedGuesses(key), puzzle);
       if (!outcome(own, puzzle.answer)) return;
-      const list = document.createElement('ol');
-      for (const code of result.codes) {
+      const names = result.codes.map(code => {
         const matches = puzzle.entries.filter(entry => guessCode(entry.id) === code);
-        const item = document.createElement('li');
+        const item = document.createElement('span');
+        item.className = 'shared-guess';
         if (matches.length === 1) {
           const entry = matches[0];
           item.textContent = entry.name;
@@ -120,13 +123,13 @@ function watchGuesses(category, result, details) {
             item.append(info);
           }
         } else item.textContent = 'Tipp nicht mehr verfügbar';
-        list.append(item);
-      }
-      const heading = document.createElement('h2');
-      heading.textContent = 'Geteilte Tipps';
-      details.replaceChildren(heading, list);
+        return item;
+      });
+      headers.forEach((header, i) => header.replaceChildren(names[i]));
+      table.classList.add('named-guesses');
+      status.textContent = '';
     } catch {
-      if (current === revision) details.textContent = 'Die Tipps konnten nicht geladen werden. Lade die Seite erneut.';
+      if (current === revision) status.textContent = 'Die Tipps konnten nicht geladen werden. Lade die Seite erneut.';
     }
   }
 

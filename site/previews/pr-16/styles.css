@@ -614,15 +614,36 @@ summary.result-heading:hover, summary.result-heading:focus-visible { background:
   .result-detail { padding: .55rem .25rem; }
   .result-detail .result-table th { padding-inline: 0; }
   .result-detail .result-table[data-category="skill"] thead th { hyphens: manual; }
-  .result-detail .shared-guesses { padding-inline: .5rem; }
+  .result-detail .guess-status { padding-inline: .5rem; }
 }
 
-.shared-guesses:not(:empty) { max-width: 33rem; margin: 1rem auto 0; color: var(--muted); font-size: .9rem; }
-.shared-guesses h2 { font-size: 1rem; color: var(--accent); }
-.shared-guesses ol { text-align: left; padding-left: 2rem; margin: .5rem 0 0; }
-.shared-guesses li { color: var(--text); padding: .3rem .5rem; }
-.shared-guesses li::marker { color: var(--accent); }
-.shared-guesses small { display: block; color: var(--muted); font-size: .8rem; }
+.guess-status:not(:empty) { max-width: 33rem; margin: .75rem auto 0; color: var(--muted); font-size: .9rem; }
+.result-table.named-guesses thead th:nth-child(n) { width: auto; }
+.result-table.named-guesses thead th:first-child { width: 42%; }
+.named-guesses tbody { counter-reset: attempt; }
+.named-guesses tbody th {
+  counter-increment: attempt;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  padding: .5rem;
+  text-align: left;
+  background: #172349;
+  color: var(--text);
+  font-size: .85rem;
+}
+.named-guesses tbody th::before { content: counter(attempt) '. '; color: var(--accent); }
+.shared-guess small { display: block; color: var(--muted); font-size: .78rem; font-weight: normal; }
+
+@media (max-width: 600px) {
+  /* Keep each name inside its row, above its four aligned hint cells. */
+  .result-table.named-guesses,
+  .named-guesses thead,
+  .named-guesses tbody { display: block; }
+  .named-guesses tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .named-guesses thead th { display: grid; align-content: center; }
+  .named-guesses thead th:first-child { position: absolute; clip-path: inset(50%); }
+  .result-detail .named-guesses tbody th { grid-column: 1 / -1; padding: .35rem .5rem; }
+}
 
 .rules {
   border-top: 1px solid var(--line);
