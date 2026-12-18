@@ -14,7 +14,7 @@ export function gameSuffix(category) {
   return category === 'monster' ? '' : '?kategorie=' + category;
 }
 
-function validDate(date) {
+export function validDate(date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const parsed = new Date(date + 'T00:00:00Z');
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
@@ -38,17 +38,20 @@ export function createResultLink(base, date, rows, endpoint, category = 'monster
   const preview = home.pathname.match(/\/previews\/pr-([1-9]\d{0,8})\/$/);
   if (endpoint && preview) link.searchParams.set('p', preview[1]);
   if (endpoint && page !== 'monster') link.searchParams.set('kategorie', page);
+  link.searchParams.set('r', resultToken(date, rows, round));
+  if (endpoint) link.searchParams.set('card', shareCardRevision);
+  else if (page === 'skill') link.searchParams.set('hinweis', 'zielart');
+  return link.href;
+}
+
+export function resultToken(date, rows, round) {
   const pattern = rows.map((row, index) => {
     if (index === rows.length - 1 && (!round || round.solved)) return 'f';
     return row.reduce((bits, hint, field) => bits | (hint === 'match' ? 1 << (3 - field) : 0), 0).toString(16);
   }).join('');
-  const token = round
+  return round
     ? ['v2', date, (round.solved ? 'w' : 'l') + pattern, ...round.guesses.map(guessCode)].join('.')
     : 'v1.' + date + '.' + pattern;
-  link.searchParams.set('r', token);
-  if (endpoint) link.searchParams.set('card', shareCardRevision);
-  else if (page === 'skill') link.searchParams.set('hinweis', 'zielart');
-  return link.href;
 }
 
 export function readResultLink(url) {
@@ -60,7 +63,11 @@ export function readResultLink(url) {
 function readPattern(url) {
   const values = url.searchParams.getAll('r');
   if (values.length !== 1 || values[0].length > maxSharedAttempts + 14) return null;
-  const [version, date, score, ...codes] = values[0].split('.');
+  return readToken(values[0]);
+}
+
+export function readToken(token) {
+  const [version, date, score, ...codes] = token.split('.');
   if (!validDate(date) || !score) return null;
   const pattern = version === 'v2' ? score.slice(1) : score;
   if (version === 'v1') {

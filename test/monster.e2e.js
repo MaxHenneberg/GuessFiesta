@@ -128,7 +128,8 @@ test('six misses lock the round and unlock the other player’s guesses across t
 
   const result = await page.context().newPage();
   await result.goto(link);
-  const list = result.locator('#shared-guesses li');
+  await result.locator('summary').click();
+  const list = result.locator('.shared-guesses li');
   await expect(list).toHaveCount(6);
   await expect(list.first()).toContainText(/Orkjäger.*Level 69.*Kristallschloss/);
   await expect(list.last()).toHaveText('Schatten');
@@ -140,7 +141,7 @@ test('six misses lock the round and unlock the other player’s guesses across t
   await expect(list).toHaveCount(0);
   await page.locator('#monster').click();
   await exactGuess(page, 'Magmaton');
-  await expect(result.locator('#shared-guesses')).toContainText('sobald du');
+  await expect(result.locator('.shared-guesses')).toContainText('sobald du');
   await exactGuess(page, 'Schnecke');
   await expect(page.locator('#monster')).toHaveAccessibleName('Monster Gelöst');
   await expect(list).toHaveCount(6);
@@ -269,6 +270,8 @@ test('a saved result can be copied and opened in a clean browser with only its U
     await expect(result.getByRole('heading', { name: 'Geteiltes Ergebnis' })).toBeVisible();
     await expect(result.getByText('Gelöst in 2 Versuchen.')).toBeVisible();
     await expect(result.getByText('6. April 2026')).toBeVisible();
+    await expect(result.locator('.result-table')).toBeHidden();
+    await result.locator('summary').click();
     const pattern = result.getByRole('table', { name: 'Hinweismuster' });
     await expect(pattern.getByRole('row')).toHaveCount(3);
     await expect(pattern.locator('tbody tr').first()).toContainText(/🟩.*🟥.*🟥.*🟥/);

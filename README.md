@@ -72,7 +72,11 @@ Die GitHub-Pages-Veröffentlichung verwendet das getestete Build-Artefakt. Die P
 
 ## Geteilte Ergebnisse
 
-Neue Ergebnislinks (v2) enthalten das Rätseldatum, den Ausgang, das rot-grüne Hinweismuster und eine kompakte Kennung pro Tipp. Erst wenn das gleiche Rätsel (Kategorie, Datum und Vorschau) in diesem Browser gelöst oder gescheitert ist, zeigt die Ergebnisseite die Tipps in Spielreihenfolge samt Varianten. Ohne lokalen Abschluss bleibt das Muster anonym. Das ist ein Spoilerschutz in der Oberfläche. Die Kennungen sind nicht verschlüsselt. Alte v1-Links enthalten keine Tippkennungen und zeigen weiterhin nur das Muster.
+Nach einer abgeschlossenen Runde lässt sich das Ergebnis direkt ansehen oder über Discord und X teilen. Die Übersicht zeigt für alle vier Kategorien das geteilte Ergebnis oder „Nicht geteilt“. Jede geteilte Kategorie lässt sich unabhängig aufklappen. Die Spielstände des Empfängers dienen ausschließlich zum Freischalten der Tipps für die jeweilige Kategorie.
+
+Bei mehreren abgeschlossenen Kategorien oder einem NPC-Ergebnis enthält der Link zu `ergebnis/tag.html` den Stand dieses Tages beim Teilen. Er nutzt die kompakten v2-Muster und Tippkennungen sowie für NPCs nur die drei Abstände, ohne Namen oder Koordinaten. Diese Links öffnen GitHub Pages direkt mit einer allgemeinen Linkkarte, da der bisherige Ergebnisdienst nur ein einzelnes Rätsel weiterleitet. Die Kategorie, aus der geteilt wurde, bestimmt das Ziel von „Selbst spielen“.
+
+Einzelne Ergebnislinks (v2) enthalten das Rätseldatum, den Ausgang, das rot-grüne Hinweismuster und eine kompakte Kennung pro Tipp. Erst wenn das gleiche Rätsel (Kategorie, Datum und Vorschau) in diesem Browser gelöst oder gescheitert ist, zeigt die Ergebnisseite die Tipps in Spielreihenfolge samt Varianten. Ohne lokalen Abschluss bleibt das Muster anonym. Das ist ein Spoilerschutz in der Oberfläche. Die Kennungen sind nicht verschlüsselt. Alte v1-Links enthalten keine Tippkennungen und zeigen weiterhin nur das Muster.
 
 Nach dem Abschluss kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
 

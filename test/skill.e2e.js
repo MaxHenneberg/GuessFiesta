@@ -79,8 +79,9 @@ test('a different skill with equal values does not win and the result page retai
   expect(url).toBe(await page.locator('#share-fallback-link').inputValue());
   expect(url).toContain('ergebnis/skill-w2.html?r=v2.2026-05-05.wff.11judaw.1sg429f');
   await page.goto(url);
+  await page.locator('.result-heading').filter({ hasText: 'Details' }).click();
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Zielart', 'Lernlevel', 'Abklingzeit']);
-  await expect(page.locator('#shared-guesses li')).toHaveText(['Läuterung', 'Säuberung']);
+  await expect(page.locator('.shared-guesses li')).toHaveText(['Läuterung', 'Säuberung']);
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
   await expect(page.locator('#win-summary')).toContainText('Säuberung');
 });

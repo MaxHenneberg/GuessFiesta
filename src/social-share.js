@@ -1,3 +1,4 @@
+import { categoryLabel, steps } from './day-result.js';
 import { resultCategories, resultCube, resultLabel } from './result-link.js';
 
 const shareDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -18,9 +19,24 @@ function shareText(result, visibleAttempts, category) {
   return [title, resultLabel(result), '', ...previewLines(rows, visibleAttempts)].join('\n');
 }
 
+export function dayIntent(day, link) {
+  if (day.results.size === 1 && day.source !== 'npc') {
+    return twitterIntent(day.results.get(day.source), link, day.source);
+  }
+  const lines = ['GuessFiesta · ' + shareDate.format(new Date(day.date + 'T12:00:00Z'))];
+  for (const [key, result] of day.results) {
+    lines.push(categoryLabel(key) + ' · ' + (key === 'npc' ? steps(result.total) : resultLabel(result)));
+  }
+  return intent(lines.join('\n'), link);
+}
+
 export function twitterIntent(result, link, category = 'monster') {
+  return intent(shareText(result, 8, category), link);
+}
+
+function intent(text, link) {
   const composer = new URL('https://x.com/intent/tweet');
-  composer.searchParams.set('text', shareText(result, 8, category));
+  composer.searchParams.set('text', text);
   composer.searchParams.set('url', link);
   return composer.href;
 }

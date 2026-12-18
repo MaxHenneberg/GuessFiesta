@@ -71,8 +71,9 @@ test('winning, restoring and sharing an area round keeps category and shows the 
   const link = intent.searchParams.get('url');
   expect(link).toBe(new URL('ergebnis/gebiete-w2.html?r=v2.2026-12-08.waf.1lab2an.2k5fcv', page.url()).href);
   await page.goto(link);
+  await page.locator('.result-heading').filter({ hasText: 'Details' }).click();
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
-  await expect(page.locator('#shared-guesses li')).toHaveText(['Sandbucht', 'Nebelwald']);
+  await expect(page.locator('.shared-guesses li')).toHaveText(['Sandbucht', 'Nebelwald']);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'GuessFiesta · Gebiete · 2/6');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
@@ -114,6 +115,7 @@ test('Discord and X share the same area card and link back to the area puzzle', 
   });
   await page.goto(link);
   await expect(page).toHaveURL(base + 'ergebnis/gebiete.html?r=' + token);
+  await page.locator('.result-heading').filter({ hasText: 'Details' }).click();
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
   await expect(page.getByText('Gelöst in 2 Versuchen.')).toBeVisible();
   await expect(page.getByText(/Sandbucht|Nebelwald/)).toHaveCount(0);
