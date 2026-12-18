@@ -15,6 +15,21 @@
   <header class="site-header">
     <div class="shell header-layout">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
+      <button id="streak" aria-haspopup="dialog" aria-controls="streak-dialog" aria-label="Tages-Serie anzeigen" type="button">
+        <svg viewBox="0 0 32 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="fire" x2="0" y2="1">
+              <stop stop-color="#fff28a"/><stop offset=".46" stop-color="#ffac29"/><stop offset="1" stop-color="#ff5535"/>
+            </linearGradient>
+            <g id="flame">
+              <path class="outer" d="M16 39C5 39-2 29 3 19Q7 24 9 23C4 11 19 10 15 1Q27 7 23 19Q28 16 28 12C37 31 25 39 16 39Z"/>
+              <path class="inner" d="M16 38C9 38 7 30 12 26Q11 29 14 29Q19 25 17 18C28 29 22 38 16 38Z"/>
+            </g>
+          </defs>
+          <use href="#flame"/>
+        </svg>
+        <span id="streak-count">0</span>
+      </button>
       <button id="show-rules" aria-label="Hinweise anzeigen" aria-controls="rules" type="button">?</button>
       <nav class="categories" aria-label="Tagesrätsel">
         <a id="monster" href="./">Monster</a>
@@ -24,6 +39,25 @@
       </nav>
     </div>
   </header>
+
+  <dialog id="streak-dialog" aria-labelledby="streak-title">
+    <h2 id="streak-title">Deine Tages-Serie</h2>
+    <form method="dialog"><button type="submit" aria-label="Schließen" autofocus>×</button></form>
+    <div class="streak-body">
+      <svg viewBox="0 0 32 40" aria-hidden="true"><use href="#flame"/></svg>
+      <strong id="streak-current"></strong>
+      <p id="streak-best"></p>
+      <ol id="streak-week" aria-label="Die letzten sieben Tage"></ol>
+      <p id="streak-bridge" hidden>Die Schneeflocke markiert einen geschützten Tag.</p>
+      <p id="streak-today"></p>
+      <p>Schließe täglich eine Kategorie ab. Auch sechs Fehlversuche oder drei platzierte NPCs zählen. Um Mitternacht in Berlin beginnt ein neuer Tag.</p>
+      <div class="streak-protection">
+        <strong id="streak-freeze"></strong>
+        <p>Alle sieben Spieltage deiner Serie erhältst du einen Schutz. Du kannst einen auf Vorrat haben. Er überbrückt automatisch einen verpassten Tag, ohne ihn mitzuzählen. Ohne Schutz endet die Serie.</p>
+      </div>
+      <p id="streak-storage">Nur in diesem Browser gespeichert.</p>
+    </div>
+  </dialog>
 
   <main class="shell content">
     <section id="npc-game" aria-labelledby="npc-title" hidden>
@@ -102,6 +136,7 @@
       <div class="win" id="win" hidden>
         <div class="win-summary" id="win-summary"></div>
         <div class="share-result" id="share-result" hidden>
+          <p id="streak-reward" role="status"></p>
           <a id="share-preview"></a>
           <div class="share-actions" role="group" aria-label="Ergebnis teilen">
             <button type="button" class="result-action" id="copy-discord">Discord-Link kopieren</button>
