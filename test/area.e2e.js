@@ -73,7 +73,7 @@ test('winning, restoring and sharing an area round keeps category and shows the 
   await page.goto(link);
   await page.locator('.result-heading').filter({ hasText: 'Details' }).click();
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
-  await expect(page.locator('.shared-guesses li')).toHaveText(['Sandbucht', 'Nebelwald']);
+  await expect(page.locator('.result-table tbody th .shared-guess')).toHaveText(['Sandbucht', 'Nebelwald']);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'GuessFiesta · Gebiete · 2/6');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: 'Selbst spielen' }).click();

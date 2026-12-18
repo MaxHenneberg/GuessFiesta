@@ -81,7 +81,7 @@ test('a different skill with equal values does not win and the result page retai
   await page.goto(url);
   await page.locator('.result-heading').filter({ hasText: 'Details' }).click();
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Klasse', 'Zielart', 'Lernlevel', 'Abklingzeit']);
-  await expect(page.locator('.shared-guesses li')).toHaveText(['Läuterung', 'Säuberung']);
+  await expect(page.locator('.result-table tbody th .shared-guess')).toHaveText(['Läuterung', 'Säuberung']);
   await page.getByRole('link', { name: 'Selbst spielen' }).click();
   await expect(page.locator('#win-summary')).toContainText('Säuberung');
 });

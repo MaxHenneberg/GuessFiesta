@@ -48,7 +48,7 @@ test('the shared snapshot follows completed rounds across tabs and protects each
   const summaries = other.locator('summary');
   await summaries.first().focus();
   await other.keyboard.press('Enter');
-  await expect(other.locator('.shared-guesses li')).toHaveText([answer]);
+  await expect(other.locator('.result-table tbody th .shared-guess')).toHaveText([answer]);
   await summaries.nth(1).click();
   await summaries.nth(2).click();
   await summaries.last().click();
@@ -58,8 +58,18 @@ test('the shared snapshot follows completed rounds across tabs and protects each
   await expect(other.getByText('Zielart')).toBeVisible();
   await summaries.first().press('Space');
   await expect(other.locator('details[open]')).toHaveCount(3);
-  await expect(other.locator('.shared-guesses li')).toBeHidden();
+  await expect(other.locator('.result-table tbody th .shared-guess')).toBeHidden();
   await other.setViewportSize({ width: 320, height: 800 });
+  await summaries.first().click();
+  const row = other.locator('.named-guesses tbody tr').first();
+  await expect(row.getByRole('rowheader')).toHaveText(answer);
+  await expect(row.getByRole('cell')).toHaveCount(4);
+  await expect(other.locator('.result-table[data-category=gebiete] tbody th')).toHaveText(['1', '2', '3', '4', '5', '6']);
   expect(await other.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await other.route('**/data/monster.csv', route => route.fulfill({ status: 503 }));
+  await other.reload();
+  await summaries.first().click();
+  await expect(other.getByText(/Tipps konnten nicht geladen/)).toBeVisible();
+  await expect(other.locator('.result-table[data-category=monster] tbody th')).toHaveText(['1']);
   await expect(other.getByRole('link', { name: 'Selbst spielen' })).toHaveJSProperty('href', page.url());
 });
