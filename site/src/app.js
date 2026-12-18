@@ -1,10 +1,11 @@
 import { compareMonster, dayKey, searchKey } from './monster.js';
 import { commonMonsters, compareArea } from './area.js';
-import { createResultLink, maxAttempts, readResultLink, resultCategories, solvedLabel } from './result-link.js';
+import { maxAttempts, solvedLabel } from './result-link.js';
 import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses, variantDetail } from './round.js';
 import { shareEndpoint } from './result-config.js';
-import { twitterIntent } from './social-share.js';
-import { restorePlacements, roundCount } from './npc.js';
+import { categories as tabs, categoryLabel, dayLink, readDay } from './day-result.js';
+import { dayIntent } from './social-share.js';
+import { distance, restorePlacements, roundCount } from './npc.js';
 
 const categories = {
   monster: {
@@ -134,7 +135,8 @@ const isArea = requested === 'gebiete';
 const isSkill = requested === 'skill';
 const isNpc = requested === 'npc';
 const categoryKey = isArea || isSkill || isNpc ? requested : 'monster';
-const tabs = [...Object.keys(resultCategories), 'npc'];
+const finished = new Map();
+const restoring = new Map();
 const date = dayKey();
 const storageKey = roundKey(categoryKey, date);
 const dateLabel = byId('puzzle-date');
@@ -176,6 +178,7 @@ if (isNpc) {
   document.querySelector('.intro').hidden = byId('play').hidden = document.querySelector('.board').hidden = true;
   byId('npc-date').append(document.querySelector('.date-label'));
   byId('npc-game').hidden = false;
+  byId('npc-summary').append(byId('share-result'));
   byId('guess-rules').hidden = true;
   document.querySelector('#rules summary').textContent = 'Wie platziere ich die NPCs?';
   const source = document.querySelector('.site-footer a');
@@ -241,26 +244,77 @@ function showMessage(text, isError = false) {
 
 function showCategoryStatus(key, status) {
   const tab = byId(key);
-  tab.replaceChildren(key === 'npc' ? 'NPCs' : resultCategories[key].label);
+  tab.replaceChildren(categoryLabel(key));
   if (status) {
     const labels = { solved: 'Gelöst', failed: 'Gescheitert', completed: 'Beendet' };
     tab.append(element('span', 'category-status ' + status, labels[status]));
   }
 }
 
+function updateShare() {
+  const ready = finished.has(categoryKey) && !restoring.size;
+  byId('share-result').hidden = !ready;
+  shareFallback.hidden = true;
+  shareStatus.textContent = '';
+  if (!ready) return;
+  const link = dayLink(new URL('../', import.meta.url), date, categoryKey, finished, shareEndpoint);
+  fallbackLink.value = link;
+  const day = readDay(new URL(link), finished.size === 1 && !isNpc ? categoryKey : 'tag');
+  byId('share-twitter').href = dayIntent(day, link);
+  byId('share-preview').href = link;
+  byId('share-preview').textContent = finished.size === 1
+    ? 'Ergebnis ansehen' : 'Tagesübersicht ansehen (' + finished.size + ' Kategorien)';
+}
+
+function recordRound(key, puzzle, guesses, category) {
+  if (key === 'npc') {
+    const distances = guesses.map(({ cell }, i) => distance(cell, puzzle.rounds[i].targets));
+    finished.set(key, { distances });
+    showCategoryStatus(key, 'completed');
+  } else {
+    const status = outcome(guesses, puzzle.answer);
+    const rows = guesses.map(id => {
+      const comparison = category.compare(puzzle.byId.get(id), puzzle.answer);
+      return category.fields.map(field => comparison[field.key]);
+    });
+    finished.set(key, { guesses, solved: status === 'solved', rows });
+    showCategoryStatus(key, status);
+  }
+  updateShare();
+}
+
 async function restoreCategoryStatus(key) {
   const saved = storedGuesses(roundKey(key, date));
-  if (!saved.length) return showCategoryStatus(key, null);
+  const request = loadSavedRound();
+  restoring.set(key, request);
+  finished.delete(key);
+  showCategoryStatus(key, null);
+  updateShare();
   try {
-    const puzzle = await loadPuzzle(key, date);
-    if (key === 'npc') {
-      const done = restorePlacements(saved, puzzle.rounds).length === roundCount;
-      return showCategoryStatus(key, done ? 'completed' : null);
-    }
-    showCategoryStatus(key, outcome(restoreGuesses(saved, puzzle), puzzle.answer));
+    const round = await request;
+    if (restoring.get(key) === request && round) recordRound(key, ...round);
   } catch {
     // An unavailable category should not block the active game.
-    showCategoryStatus(key, null);
+  } finally {
+    if (restoring.get(key) === request) {
+      restoring.delete(key);
+      updateShare();
+    }
+  }
+
+  async function loadSavedRound() {
+    if (!saved.length) return;
+    const puzzle = await loadPuzzle(key, date);
+    if (key === 'npc') {
+      const placements = restorePlacements(saved, puzzle.rounds);
+      if (placements.length === roundCount) return [puzzle, placements];
+    } else {
+      const guesses = restoreGuesses(saved, puzzle);
+      if (outcome(guesses, puzzle.answer)) {
+        const category = key === 'skill' ? (await import('./skill.js')).skillCategory : categories[key];
+        return [puzzle, guesses, category];
+      }
+    }
   }
 }
 
@@ -284,7 +338,7 @@ async function start() {
     return playNpcs(rounds, restorePlacements(storedGuesses(storageKey), rounds), {
       portrait,
       save: placements => saveGuesses(storageKey, placements),
-      complete: () => showCategoryStatus('npc', 'completed'),
+      complete: placements => recordRound('npc', { rounds }, placements),
     });
   }
   const category = isSkill
@@ -349,14 +403,7 @@ async function start() {
       if (variants.length > 1) result.append(element('p', 'win-detail', variantDetail(answer, variants.indexOf(answer))));
       result.append(element('p', 'win-detail', solved ? solvedLabel(guesses.length) : 'Alle ' + maxAttempts + ' Versuche verbraucht.'));
       byId('win-summary').replaceChildren(category.icon(answer), result);
-      const hints = guesses.map(id => {
-        const comparison = category.compare(entriesById.get(id), answer);
-        return category.fields.map(field => comparison[field.key]);
-      });
-      const resultLink = createResultLink(new URL('../', import.meta.url), date, hints, shareEndpoint, categoryKey, { guesses, solved });
-      fallbackLink.value = resultLink;
-      const sharedResult = readResultLink(new URL(resultLink));
-      byId('share-twitter').href = twitterIntent(sharedResult, resultLink, categoryKey);
+      recordRound(categoryKey, puzzle, guesses, category);
       win.hidden = false;
     }
   }

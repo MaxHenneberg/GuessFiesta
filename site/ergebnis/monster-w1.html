@@ -20,16 +20,14 @@
   <header class="site-header">
     <div class="shell header-layout">
       <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
-      <span class="header-label">Das Fiesta-Online-Rätsel</span>
     </div>
   </header>
 
-  <main class="shell content result-shell">
-    <section class="play result-panel" aria-labelledby="result-title">
-      <p class="category">Monster</p>
+  <main class="shell content result-shell overview">
+    <section class="result-panel" aria-labelledby="result-title">
+      <time id="result-date" hidden></time>
       <h1 id="result-title">Geteiltes Ergebnis</h1>
       <div id="shared-result" hidden></div>
-      <div id="shared-guesses" aria-live="polite"></div>
       <p id="invalid-result" role="status" hidden>Dieser Ergebnislink ist ungültig oder unvollständig.</p>
       <noscript><p>Aktiviere JavaScript, um das geteilte Hinweismuster anzuzeigen.</p></noscript>
       <a class="result-action" href="../">Selbst spielen <span aria-hidden="true">→</span></a>

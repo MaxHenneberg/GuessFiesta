@@ -1,3 +1,4 @@
+import { steps } from './day-result.js';
 import { columns, rows, distance } from './npc.js';
 
 // Only these marker-free backgrounds are safe to show while guessing.
@@ -5,7 +6,6 @@ const backgrounds = { Roumen: 'rou', Elderine: 'eld', Uruga: 'urg', Adelia: 'adl
 const valtaraSolution = 'https://static.wikia.nocookie.net/monsterag/images/0/09/Valtara_Map.png/revision/latest?cb=20261021190523&path-prefix=de';
 
 const byId = id => document.getElementById(id);
-const steps = n => n + (n === 1 ? ' Schritt' : ' Schritte');
 
 function createGrid(npc, guess, select) {
   const grid = byId('npc-grid');
@@ -132,7 +132,7 @@ export function playNpcs(rounds, placements, { portrait, save, complete }) {
     }
     byId('npc-total').textContent = (finished ? 'Ergebnis: ' : 'Zwischenstand: ') + steps(total)
       + (finished && total === 0 ? ' · Perfekt!' : '');
-    if (finished) complete();
+    if (finished) complete(placements);
 
     submit.onclick = () => {
       if (!selected || reveal) return;
