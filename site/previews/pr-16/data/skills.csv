@@ -1,0 +1,211 @@
+﻿ID,Skill,Klasse,Art,Lernlevel,Abklingzeit_Sekunden,Alternativname,WikiLink
+TripleHit,Dreifachschlag,Krieger,Aktiv,3,5,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Dreifachschlag
+SeverBone,Knochenhobel,Krieger,Aktiv,5,15,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Knochenhobel
+RedSlash,Todeshieb,Krieger,Aktiv,7,15,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Todeshieb
+BattleBlow,Erschütternder Angriff,Krieger,Aktiv,11,20,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Ersch%C3%BCtternder_Angriff
+SnearKick,Spöttischer Tritt,Krieger,Aktiv,9,5,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Sp%C3%B6ttischer_Tritt
+MightySoul,Vitalität,Krieger,Aktiv,20,180,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Vitalit%C3%A4t
+PowerHit,Kraftschlag,Krieger,Aktiv,20,6,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Kraftschlag
+MoraleDecrease,Demoralisierender Schrei,Krieger,Aktiv,20,10,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Demoralisierender_Schrei
+SpeedShield,Zähigkeit,Krieger,Aktiv,27,60,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Z%C3%A4higkeit
+HarmDefect,Lähmen,Krieger,Aktiv,35,8,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#L%C3%A4hmen
+GreatSwing,Verwüsten,Krieger,Aktiv,43,20,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Verw%C3%BCsten
+PowerDrain,Vampirstoß,Krieger,Aktiv,51,60,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Vampirsto%C3%9F
+BashStrike,Präziser Stoß,Krieger,Aktiv,60,30,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Pr%C3%A4ziser_Sto%C3%9F
+SnearShout,Spöttischer Ruf,Krieger,Aktiv,20,20,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Sp%C3%B6ttischer_Ruf
+CrushStrike,Genauer Angriff,Krieger,Aktiv,60,50,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Genauer_Angriff
+WindyRaid,Wirbelwind,Krieger,Aktiv,60,60,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Wirbelwind
+TomaHawk,Tomahawk,Krieger,Aktiv,100,60,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Tomahawk
+DegroSlash,Degro-Schlag,Krieger,Aktiv,95,10,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Degro-Schlag
+Deeper,Dipper,Krieger | Jäger,Aktiv,95,8,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Dipper | https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Dipper
+Release,Freigeben,Krieger | Jäger,Aktiv,95,1,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Freigeben | https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Freigeben
+Volley,Hagel,Krieger,Aktiv,100,60,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Hagel
+Neglect,Vernachlässigen,Krieger,Aktiv,100,180,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Vernachl%C3%A4ssigen
+Dash,Sausen,Krieger,Aktiv,100,60,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Sausen
+Violence,Gewalt,Krieger,Aktiv,100,120,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Gewalt
+Buckler,Beschützer,Krieger,Aktiv,100,20,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Besch%C3%BCtzer
+CrossCounter,Kreuzender Konter,Krieger,Aktiv,100,15,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Kreuzender_Konter
+Flourish,Schwingen,Krieger,Aktiv,100,130,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Schwingen
+Discharge,Entladung,Krieger,Aktiv,100,15,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Entladung
+FatalShout,Tödlicher Ruf,Krieger,Aktiv,100,20,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#T%C3%B6dlicher_Ruf
+Wield,Doppelschlag,Priester,Aktiv,5,4,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Doppelschlag
+Heal,Heilung,Priester,Aktiv,3,4,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Heilung
+Blessing,Segnung,Priester,Aktiv,11,3,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Segnung
+SafeProtection,Standhaftigkeit,Priester,Aktiv,47,3,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Standhaftigkeit
+PsychicBlunt,Seelenhammer,Priester,Aktiv,40,10,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Seelenhammer
+Revival,Wiederbelebung,Priester,Aktiv,20,30,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Wiederbelebung
+PsychicChop,Bluten,Priester,Aktiv,40,8,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Bluten
+GreatCure,Kurieren,Priester,Aktiv,20,3,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Kurieren
+DarknessProtection,Widerstand,Priester,Aktiv,31,3,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Widerstand
+Restore,Wiederherstellung,Priester,Aktiv,25,5,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Wiederherstellung
+HitProtection,Steinhaut,Priester,Aktiv,37,3,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Steinhaut
+GreatHeal,Verjüngung,Priester,Aktiv,41,10,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Verj%C3%BCngung
+MentalShout,Standhalten,Priester,Aktiv,17,6,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Standhalten
+SilverLining,Genesung,Priester,Aktiv,60,24,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Genesung
+DivineShield,Unverwundbarkeit,Priester,Aktiv,20,90,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Unverwundbarkeit
+Sacrifice,Aufopferung,Priester,Aktiv,60,60,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Aufopferung
+CrossCasting,Beschleunigen,Priester,Aktiv,67,240,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Beschleunigen
+HolySmite,Abhärten,Priester,Aktiv,79,30,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Abh%C3%A4rten
+ExplosionNova,Erwecken,Priester,Aktiv,85,12,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Erwecken
+ReverseOrder,Stille,Priester,Aktiv,95,30,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Stille
+HorrorForce,Auslöschung,Priester,Aktiv,100,8,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Ausl%C3%B6schung
+MightyChop,Mächtiger Hieb,Priester,Aktiv,95,18,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#M%C3%A4chtiger_Hieb
+MightyPunch,Mächtige Faust,Priester,Aktiv,95,30,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#M%C3%A4chtige_Faust
+Rebirth,Wiedergeburt,Priester,Aktiv,100,80,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Wiedergeburt
+DispelField,Verfluchen,Priester,Aktiv,100,70,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Verfluchen
+Purification,Reinigung,Priester,Aktiv,100,120,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Reinigung
+DispelPillar,Läuterung,Priester,Aktiv,100,180,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#L%C3%A4uterung
+DispelPurge,Säuberung,Priester,Aktiv,100,180,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#S%C3%A4uberung
+DeadlyBlessing,Tödlicher Segen,Priester,Aktiv,100,60,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#T%C3%B6dlicher_Segen
+Benediction,Weihe,Priester,Aktiv,100,80,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Weihe
+AimingShot,Gezielter Schuss,Jäger,Aktiv,3,10,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Gezielter_Schuss
+PowerShot,Kraftschuss,Jäger,Aktiv,5,9,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Kraftschuss
+PuryImpact,Giftiger Schuss,Jäger,Aktiv,11,15,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Giftiger_Schuss
+WindCharge,Ziel der Natur,Jäger,Aktiv,20,300,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Ziel_der_Natur
+BoneArrow,Knochenschuss,Jäger,Aktiv,15,15,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Knochenschuss
+PoisonShot,Giftpfeil,Jäger,Aktiv,40,15,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Giftpfeil
+SpiritFog,Nebel der Natur,Jäger,Aktiv,51,6,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Nebel_der_Natur
+WolfClaw,Schutz der Natur,Jäger,Aktiv,20,30,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Schutz_der_Natur
+HawkTalon,Geschwindigkeit der Natur,Jäger,Aktiv,60,360,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Geschwindigkeit_der_Natur
+MultiShot,Mehrfachschuss,Jäger,Aktiv,20,10,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Mehrfachschuss
+NatureCasting,Schnelligkeit der Natur,Jäger,Aktiv,60,240,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Schnelligkeit_der_Natur
+PiercingGuard,Durchbohrender Schuss,Jäger,Aktiv,75,6,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Durchbohrender_Schuss
+MultiBloodShot,Mehrfach-Blutschuss,Jäger,Aktiv,95,6,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Mehrfach-Blutschuss
+Detect,Entdecken,Jäger,Aktiv,100,10,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Entdecken
+Hide,Verstecken,Jäger,Aktiv,100,60,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Verstecken
+Blind,Blendschuss,Jäger,Aktiv,100,105,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Blendschuss
+Binding,Binden,Jäger,Aktiv,100,80,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Binden
+Entrap,Einfangen,Jäger,Aktiv,100,40,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Einfangen
+Distant,Distanzschuss,Jäger,Aktiv,100,30,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Distanzschuss
+UtmostArrow,Höchster Pfeil,Jäger,Aktiv,100,60,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#H%C3%B6chster_Pfeil
+Neutralization,Neutralisieren,Jäger,Aktiv,100,50,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Neutralisieren
+SlowShot,Langsamer Schuss,Jäger,Aktiv,100,50,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Langsamer_Schuss
+MagicMissile,Magiegeschoss,Magier,Aktiv,1,1.8,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Magiegeschoss
+IceBolt,Eisblitz,Magier,Aktiv,3,15,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Eisblitz
+FireBolt,Feuerblitz,Magier,Aktiv,5,5,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Feuerblitz
+LightningBolt,Blitzschlag,Magier,Aktiv,7,15,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Blitzschlag
+VitalConversion,Aderlass,Magier,Aktiv,20,40,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Aderlass
+MagicBurst,Magieexplosion,Magier,Aktiv,20,5,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Magieexplosion
+DispelTrick,Vertreiben,Magier,Aktiv,25,30,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Vertreiben
+ManaBurn,Manabrand,Magier,Aktiv,31,180,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Manabrand
+Bleach,Plündern,Magier,Aktiv,37,120,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Pl%C3%BCndern
+MagicBall,Magiedetonation,Magier,Aktiv,49,4,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Magiedetonation
+IceBlast,Eisdetonation,Magier,Aktiv,51,15,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Eisdetonation
+FireBall,Feuerball,Magier,Aktiv,53,17,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Feuerball
+ChainLightning,Kugelblitz,Magier,Aktiv,57,15,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Kugelblitz
+DrainMind,Geistentzug,Magier,Aktiv,60,90,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Geistentzug
+ChainCasting,Kettenzaubern,Magier,Aktiv,60,240,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Kettenzaubern
+Inferno,Inferno,Magier,Aktiv,67,40,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Inferno
+CurseMagic,Drosseln,Magier,Aktiv,73,60,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Drosseln
+StealEnchant,Raubzug,Magier,Aktiv,79,120,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Raubzug
+DispelMagic,Vertreibung,Magier,Aktiv,95,10,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Vertreibung
+FrostNova,Frostnova,Magier,Aktiv,60,15,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Frostnova
+ThunderBolt,Donnerpfeil,Magier,Aktiv,100,15,,
+Blink,Zwinkern,Magier,Aktiv,100,30,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Zwinkern
+Mesmerize,Hypnotisieren,Magier,Aktiv,100,45,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Hypnotisieren
+Metamorphosis,Metamorphose,Magier,Aktiv,100,60,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Metamorphose
+Summon,Beschwören,Magier,Aktiv,100,180,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Beschw%C3%B6ren
+FirePole,Flammenwanderer,Magier,Aktiv,100,240,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Flammenwanderer
+IceField,Eisfeld,Magier,Aktiv,100,140,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Eisfeld
+ElectricShock,Elektroschock,Magier,Aktiv,100,120,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Elektroschock
+BenTear,Klauenschlag,Joker,Aktiv,3,6,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Klauenschlag
+NorthTear,Zerreißen,Joker,Aktiv,5,8,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Zerrei%C3%9Fen
+PowerBenTear,Rasiermesserklaue,Joker,Aktiv,7,12,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Rasiermesserklaue
+PowerNorthTear,Klauensprung,Joker,Aktiv,9,16,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Klauensprung
+FitBlood,Schwächung,Joker,Aktiv,11,20,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Schw%C3%A4chung
+NorthBreeze,Einschüchterung,Joker,Aktiv,20,7,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Einsch%C3%BCchterung
+PowerNorthBreeze,Flammenschnitt,Joker,Aktiv,35,14,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Flammenschnitt
+PerfectBody,Wendige Verteidigung,Joker,Aktiv,20,420,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Wendige_Verteidigung
+FitPoison,Giftschlag,Joker,Aktiv,43,6,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Giftschlag
+FragranceOfPoison,Infektion,Joker,Aktiv,51,15,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Infektion
+WeaponBlast,Brutaler Hieb,Joker,Aktiv,60,20,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Brutaler_Hieb
+PowerWeaponBlast,Seelenfalle,Joker,Aktiv,75,35,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Seelenfalle
+ResistPoison,Entgiftung,Joker,Aktiv,60,15,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Entgiftung
+ResistBlood,Blutstillung,Joker,Aktiv,87,15,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Blutstillung
+DeepFire,Flächenbrand,Joker,Aktiv,95,6,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Fl%C3%A4chenbrand
+Burden,Konsumieren,Joker,Aktiv,95,6,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Konsumieren
+BodyForce,Kraft-Schlag,Joker,Aktiv,101,25,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Kraft-Schlag
+ContinueBlade,Masterplan,Joker,Aktiv,100,120,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Masterplan
+SwordForce,Seelen-Schlag,Joker,Aktiv,100,45,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Seelen-Schlag
+FinalSwordForce,Tödlicher Angriff,Joker,Aktiv,100,240,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#T%C3%B6dlicher_Angriff
+NobleFrgrance,Belastbarkeit,Joker,Aktiv,100,240,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Belastbarkeit
+ResistCurse,Mindern,Joker,Aktiv,100,30,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Mindern
+FinalDynastBlood,Grausame Klaue,Joker,Aktiv,100,30,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Grausame_Klaue
+DynastyCombo,Unglaubliche Konzentration,Joker,Aktiv,100,240,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Unglaubliche_Konzentration
+FatalShadow,Bindender Hieb,Joker,Aktiv,100,120,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Bindender_Hieb
+ShockEnemy,Schleichangriff,Joker,Aktiv,100,30,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Schleichangriff
+FatalCondition,Erschöpfung,Joker,Aktiv,100,180,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Ersch%C3%B6pfung
+BurnPain,Zorneshitze,Krieger,Aktiv,110,5,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Zorneshitze
+GroundStrike,Erdangriff,Krieger,Aktiv,110,24,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Erdangriff
+LightShot,Himmelspfeil,Jäger,Aktiv,110,30,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Himmelspfeil
+BombShot,Bombenpfeil,Jäger,Aktiv,110,20,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Bombenpfeil
+BombDispel,Bombenentfernung,Jäger,Aktiv,110,3,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Bombenentfernung
+CrossDrop,Gottes Segen,Priester,Aktiv,110,35,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Gottes_Segen
+MultiProtect,Schutz des Heiligen,Priester,Aktiv,110,30,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Schutz_des_Heiligen
+LightningWave,Blitzkette,Magier,Aktiv,110,18,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Blitzkette
+Meteor,Meteorbeschwörung,Magier,Aktiv,110,28,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Meteorbeschw%C3%B6rung
+Judge,Befehl des Killers,Joker,Aktiv,110,22,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Befehl_des_Killers
+FatalBlow,Himmelsklinge,Joker,Aktiv,110,27,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Himmelsklinge
+HeroStrike,Heroischer Schlag,Kreuzritter,Aktiv,60,2.5,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Heroischer_Schlag
+Advent,Erscheinen,Kreuzritter,Aktiv,60,20,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Erscheinen
+LightStrike,Lichtschlag,Kreuzritter,Aktiv,70,5,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lichtschlag
+FinalLight,Finales Licht,Kreuzritter,Aktiv,90,120,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Finales_Licht
+LightWind,Lichtwind,Kreuzritter,Aktiv,100,12,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lichtwind
+LightBlast,Lichtdetonation,Kreuzritter,Aktiv,60,6,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lichtdetonation
+LightJump,Lichtsprung,Kreuzritter,Aktiv,60,30,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lichtsprung
+LightExplosion,Lichtexplosion,Kreuzritter,Aktiv,90,15,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lichtexplosion
+LightOrb,Lichtkugel,Kreuzritter,Aktiv,100,40,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lichtkugel
+ImpactLight,Lichteinwirkung,Kreuzritter,Aktiv,100,90,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lichteinwirkung
+LightBurst,Aufstieg,Kreuzritter,Aktiv,110,30,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Aufstieg
+Recoup,Lebenslinie,Kreuzritter,Aktiv,60,6,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lebenslinie
+LightTouch,Berührung durch das Licht,Kreuzritter,Aktiv,70,30,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Ber%C3%BChrung_durch_das_Licht
+Treat,Erleuchtete Heilung,Kreuzritter,Aktiv,90,15,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Erleuchtete_Heilung
+LightMark,Lichtmal,Kreuzritter,Aktiv,100,3,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Lichtmal
+LightShield,Solides Licht-Schild,Kreuzritter,Aktiv,60,180,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Solides_Licht-Schild
+LightField,Strahlende Erde,Kreuzritter,Aktiv,100,120,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Strahlende_Erde
+MoonLight,Mondlicht,Kreuzritter,Aktiv,60,180,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Mondlicht
+SunLight,Sonnenlicht,Kreuzritter,Aktiv,60,180,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Sonnenlicht
+ChainOfRedemption,Kette der Erlösung,Krieger,Aktiv,135,60,,
+FatalJump,Todessprung,Krieger,Aktiv,135,180,,
+LegelsBlessing,Legels Segen,Priester,Aktiv,135,180,,
+BattleCry,Schlachtruf,Priester,Aktiv,135,180,,
+ChainArrow,Kettenpfeil,Jäger,Aktiv,135,60,,
+SpiralArrow,Spiralpfeil,Jäger,Aktiv,135,40,,
+ExpandingPower,Wachsende Macht,Magier,Aktiv,135,120,,
+MagicalSphere,Magische Sphäre,Magier,Aktiv,135,180,,
+BackStab,Dolchstoß,Joker,Aktiv,135,40,,
+SuddenSlash,Plötzlicher Hieb,Joker,Aktiv,135,60,,
+LightArmor,Licht-Rüstung,Kreuzritter,Aktiv,135,180,,
+DaemonArrow,Dämonen Pfeil,Jäger,Aktiv,60,27,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#D%C3%A4monen_Pfeil
+BraveMastery,Tapferkeit,Krieger,Passiv,13,,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Tapferkeit
+OHSwdMastery,Einhand-Meisterschaft,Krieger,Passiv,7,,Training: Einhandwaffen,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Einhand-Meisterschaft
+THSwdMastery,Zweihand-Meisterschaft,Krieger,Passiv,20,,Training: Zweihandwaffen,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Zweihand-Meisterschaft
+THAxeMastery,Axtkampf-Meisterschaft,Krieger,Passiv,20,,Training: Axtkampf,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Axtkampf-Meisterschaft
+MaceMastery,Training: Streitkolben,Priester,Passiv,7,,Beherrschung Streitkolben,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Training:_Streitkolben
+HammerMastery,Training: Hämmer,Priester,Passiv,20,,Beherrschung Hämmer,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Training:_H%C3%A4mmer
+HolySpirit,Göttliches Wissen,Priester,Passiv,13,,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#G%C3%B6ttliches_Wissen
+BowMastery,Training: Bogenschießen,Jäger,Passiv,7,,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Training:_Bogenschie%C3%9Fen
+CBowMastery,Training: Armbrustschießen,Jäger,Passiv,20,,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Training:_Armbrustschie%C3%9Fen
+DodgeMastery,Flinkheit,Jäger,Passiv,13,,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Flinkheit
+StaffMastery,Training: Stabkampf,Magier,Passiv,7,,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Training:_Stabkampf
+WandMastery,Training: Zepter,Magier,Passiv,20,,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Training:_Zepter
+WisdomMastery,Weisheit,Magier,Passiv,13,,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Weisheit
+ClawMastery,Training: Klauen,Joker,Passiv,7,,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Training:_Klauen
+DSwordMastery,Training: Doppelschwert,Joker,Passiv,20,,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Training:_Doppelschwert
+CleaveMastery,Einfallsreichtum,Joker,Passiv,13,,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Einfallsreichtum
+StrongFury,Großer Zorn,Krieger,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Gro%C3%9Fer_Zorn
+StrongEndure,Große Ausdauer,Krieger,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#Gro%C3%9Fe_Ausdauer
+MoveEvasion,Schnelles Tempo,Jäger,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Schnelles_Tempo
+PointAttack,Vitaler Angriff,Jäger,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/J%C3%A4ger_Skills#Vitaler_Angriff
+HealReinforce,Verstärkte Heilung,Priester,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Verst%C3%A4rkte_Heilung
+BiffTimeIncrease,Mauer,Priester,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Priester_Skills#Mauer
+MagicDance,Magische Bewegung,Magier,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Magische_Bewegung
+DeepFear,Tiefsitzende Angst,Magier,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Magier_Skills#Tiefsitzende_Angst
+LimitFatal,Extremer krit. Treffer,Joker,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Extremer_krit._Treffer
+Shame,Scham,Joker,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Joker_Skills#Scham
+WCMastery,Training: Klingenkampf,Kreuzritter,Passiv,60,,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Training:_Klingenkampf
+MAMastery,Training: Magie,Kreuzritter,Passiv,60,,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Training:_Magie
+LightMastery,Licht des Erretters,Kreuzritter,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#Licht_des_Erretters
+BackgroundDefenseG,Rückendeckung,Krieger,Passiv,100,,,https://fiesta-online.fandom.com/de/wiki/Krieger_Skills#R%C3%BCckendeckung
+BackgroundDefenseJ,Rückendeckung,Joker,Passiv,20,,,
+BackgroundDefenseS,Rückendeckung,Kreuzritter,Passiv,60,,,https://fiesta-online.fandom.com/de/wiki/Kreuzritter_Skills#R%C3%BCckendeckung

@@ -1,0 +1,63 @@
+import { createMonsterPuzzle, dailyAnswer, parseMonsters } from './monster.js';
+import { createAreaCatalog } from './area.js';
+import { maxAttempts } from './result-link.js';
+
+export function variantDetail(entry, index) {
+  if (entry.classes) return entry.classes.join(' · ') + ' · Lernlevel ' + entry.level;
+  const level = entry.levels.length ? 'Level ' + entry.levels.join(', ') : '';
+  return [level, entry.locations.join(' · '), entry.rank, entry.type]
+    .filter(Boolean).join(' · ') || 'Variante ' + (index + 1);
+}
+
+export function roundKey(category, date) {
+  const preview = location.pathname.match(/\/previews\/pr-\d+(?=\/|$)/)?.[0] ?? '';
+  return 'guessfiesta:v1' + preview + ':' + category + ':' + date;
+}
+
+export function storedGuesses(key) {
+  try {
+    const guesses = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (Array.isArray(guesses)) return guesses;
+  } catch {
+    // The game remains playable when browser storage is unavailable.
+  }
+  return [];
+}
+
+export function restoreGuesses(saved, { byId, answer }) {
+  const guesses = [];
+  for (const id of saved) {
+    const entry = byId.get(id);
+    if (!entry || guesses.includes(entry.id)) continue;
+    guesses.push(entry.id);
+    if (entry.id === answer.id || guesses.length === maxAttempts) break;
+  }
+  return guesses;
+}
+
+export function outcome(guesses, answer) {
+  if (guesses.includes(answer.id)) return 'solved';
+  return guesses.length >= maxAttempts ? 'failed' : null;
+}
+
+let monsters;
+async function loadTable(name) {
+  const response = await fetch(new URL('../data/' + name + '.csv', import.meta.url));
+  if (!response.ok) throw new Error('Daten konnten nicht geladen werden.');
+  return response.text();
+}
+
+export async function loadPuzzle(category, date) {
+  if (category === 'npc') {
+    const { dailyNpcs, parseNpcs } = await import('./npc.js');
+    return { rounds: dailyNpcs(parseNpcs(await loadTable('npc')), date) };
+  }
+  if (category === 'skill') {
+    const { skillCategory } = await import('./skill.js');
+    return skillCategory.catalog(await loadTable('skills'), date);
+  }
+  monsters ??= loadTable('monster').then(parseMonsters);
+  if (category === 'monster') return createMonsterPuzzle(await monsters, date);
+  const catalog = createAreaCatalog(await monsters);
+  return { ...catalog, answer: dailyAnswer(catalog.entries, date, category) };
+}
