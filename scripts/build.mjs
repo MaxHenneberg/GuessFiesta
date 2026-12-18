@@ -55,6 +55,10 @@ for (const [category, { label }] of Object.entries(resultCategories)) {
     await writeFile(new URL('ergebnis/' + category + suffix + '.html', dist), page.replaceAll('{{score}}', score));
   }
 }
+await writeFile(new URL('ergebnis/tag.html', dist), template
+  .replaceAll('Geteiltes {{label}}-Ergebnis', 'Geteilte Tagesübersicht')
+  .replaceAll('{{label}}', 'Tagesübersicht').replaceAll('{{score}}', '')
+  .replaceAll('{{category}}', 'tag').replaceAll('{{game}}', '../'));
 await writeFile(new URL('src/result-config.js', dist),
   // The existing share service labels the second Skill clue as a letter count.
   "export const shareEndpoint = new URLSearchParams(location.search).get('kategorie') === 'skill' ? '' : " +

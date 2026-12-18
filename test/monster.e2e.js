@@ -128,7 +128,10 @@ test('six misses lock the round and unlock the other player’s guesses across t
 
   const result = await page.context().newPage();
   await result.goto(link);
-  const list = result.locator('#shared-guesses li');
+  await result.locator('summary').click();
+  const list = result.locator('.result-table tbody th .shared-guess');
+  await expect(result.locator('.result-detail ol, .result-detail h2')).toHaveCount(0);
+  await expect(result.getByRole('rowheader')).toHaveCount(6);
   await expect(list).toHaveCount(6);
   await expect(list.first()).toContainText(/Orkjäger.*Level 69.*Kristallschloss/);
   await expect(list.last()).toHaveText('Schatten');
@@ -138,9 +141,10 @@ test('six misses lock the round and unlock the other player’s guesses across t
   // Simulate a different viewer playing in the same browser, leaving the link open.
   await page.evaluate(() => localStorage.removeItem('guessfiesta:v1/previews/pr-1:monster:2026-04-06'));
   await expect(list).toHaveCount(0);
+  await expect(result.getByRole('rowheader')).toHaveText(['1', '2', '3', '4', '5', '6']);
   await page.locator('#monster').click();
   await exactGuess(page, 'Magmaton');
-  await expect(result.locator('#shared-guesses')).toContainText('sobald du');
+  await expect(result.locator('.guess-status')).toContainText('sobald du');
   await exactGuess(page, 'Schnecke');
   await expect(page.locator('#monster')).toHaveAccessibleName('Monster Gelöst');
   await expect(list).toHaveCount(6);
@@ -148,6 +152,8 @@ test('six misses lock the round and unlock the other player’s guesses across t
   await result.goto(link.replace('2026-04-06', '2026-04-05'));
   await expect(list).toHaveCount(0);
   await result.goto(new URL('ergebnis/monster.html?r=v1.2026-04-06.8f', page.url()).href);
+  await result.locator('summary').click();
+  await expect(result.getByRole('rowheader')).toHaveText(['1', '2']);
   await expect(result.locator('.result-score')).toHaveText('Gelöst in 2 Versuchen.');
   await expect(list).toHaveCount(0);
   await result.close();
@@ -269,6 +275,8 @@ test('a saved result can be copied and opened in a clean browser with only its U
     await expect(result.getByRole('heading', { name: 'Geteiltes Ergebnis' })).toBeVisible();
     await expect(result.getByText('Gelöst in 2 Versuchen.')).toBeVisible();
     await expect(result.getByText('6. April 2026')).toBeVisible();
+    await expect(result.locator('.result-table')).toBeHidden();
+    await result.locator('summary').click();
     const pattern = result.getByRole('table', { name: 'Hinweismuster' });
     await expect(pattern.getByRole('row')).toHaveCount(3);
     await expect(pattern.locator('tbody tr').first()).toContainText(/🟩.*🟥.*🟥.*🟥/);
