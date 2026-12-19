@@ -54,7 +54,7 @@ test('areas support keyboard guesses, corrections, overlap details and separate 
 });
 
 test('winning, restoring and sharing an area round keeps category and shows the completed player the actual guesses', async ({ page }) => {
-  // Keep the static fallback covered even when CI builds with RESULT_SHARE_V2_ENDPOINT.
+  // Keep the static fallback covered even when CI builds with RESULT_SHARE_ENDPOINT.
   await page.route('**/src/result-config.js', route =>
     route.fulfill({ contentType: 'text/javascript', body: 'export const shareEndpoint = "";' }));
   await page.reload();
@@ -69,7 +69,7 @@ test('winning, restoring and sharing an area round keeps category and shows the 
   const intent = new URL(await page.getByRole('link', { name: 'Auf Twitter/X teilen' }).getAttribute('href'));
   expect(intent.searchParams.get('text')).toContain('GuessFiesta · Gebiete');
   const link = intent.searchParams.get('url');
-  expect(link).toBe(new URL('ergebnis/gebiete-w2.html?r=v2.2026-12-08.waf.1lab2an.2k5fcv', page.url()).href);
+  expect(link).toBe(new URL('ergebnis/gebiete-w2.html?r=v2.2026-12-08.waf.1lab2an.2k5fcv&streak=1&tier=1', page.url()).href);
   await page.goto(link);
   await page.locator('.result-heading').filter({ hasText: 'Details' }).click();
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
@@ -96,15 +96,16 @@ test('Discord and X share the same area card and link back to the area puzzle', 
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   const link = await page.evaluate(() => window.copiedShare);
   const token = 'v2.2026-12-08.waf.1lab2an.2k5fcv';
-  expect(link).toBe('https://result.example.test/?p=1&kategorie=gebiete&r=' + token + '&card=4');
+  expect(link).toBe('https://result.example.test/?p=1&kategorie=gebiete&r=' + token + '&card=5&streak=1&tier=1');
   const intent = new URL(await page.getByRole('link', { name: 'Auf Twitter/X teilen' }).getAttribute('href'));
   expect(intent.searchParams.get('url')).toBe(link);
   expect(intent.searchParams.get('text')).toContain('GuessFiesta · Gebiete');
 
   const response = worker.fetch(new Request(link));
   const html = await response.text();
-  expect(html).toContain('property="og:title" content="GuessFiesta · Gebiete"');
-  expect(html).toContain('https://result.example.test/preview.png?r=' + token + '&amp;card=4');
+  expect(html).toContain('property="og:title" content="GuessFiesta · 1 Tag in Serie · Feuer"');
+  expect(html).toContain('Gebiete 2/6');
+  expect(html).toContain('https://result.example.test/preview.png?r=' + token + '&amp;streak=1&amp;tier=1&amp;kategorie=gebiete&amp;card=5');
   expect(html).not.toMatch(/Sandbucht|Nebelwald/);
   await page.route(link, route => route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: html }));
   const base = 'https://maxhenneberg.github.io/GuessFiesta/previews/pr-1/';
@@ -114,7 +115,8 @@ test('Discord and X share the same area card and link back to the area puzzle', 
     await route.fulfill({ response });
   });
   await page.goto(link);
-  await expect(page).toHaveURL(base + 'ergebnis/gebiete.html?r=' + token);
+  await expect(page).toHaveURL(base + 'ergebnis/gebiete.html?r=' + token + '&streak=1&tier=1');
+  await expect(page.locator('#result-streak strong')).toHaveText('1 Tag in Serie');
   await page.locator('.result-heading').filter({ hasText: 'Details' }).click();
   await expect(page.getByRole('columnheader')).toHaveText(['Tipp', 'Typ', 'Level', 'Arten', 'Monster']);
   await expect(page.getByText('Gelöst in 2 Versuchen.')).toBeVisible();

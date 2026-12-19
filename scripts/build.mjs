@@ -17,11 +17,11 @@ dailyNpcs(npcs, 'build');
 
 const sha = process.env.BUILD_SHA ?? 'local';
 if (!/^(?:local|[0-9a-f]{40})$/.test(sha)) throw new Error('Invalid build commit SHA.');
-const shareEndpoint = process.env.RESULT_SHARE_V2_ENDPOINT || '';
+const shareEndpoint = process.env.RESULT_SHARE_ENDPOINT || '';
 if (shareEndpoint) {
   const url = new URL(shareEndpoint);
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
-    throw new Error('RESULT_SHARE_V2_ENDPOINT must be an HTTPS URL without credentials, query or fragment.');
+    throw new Error('RESULT_SHARE_ENDPOINT must be an HTTPS URL without credentials, query or fragment.');
   }
 }
 
@@ -44,7 +44,9 @@ await mkdir(new URL('ergebnis/', dist), { recursive: true });
 await writeFile(new URL('result-card.png', dist), new Uint8Array(await (await renderPreviewImage([])).arrayBuffer()));
 const preview = /^[1-9]\d*$/.test(process.env.PR_NUMBER) ? 'previews/pr-' + process.env.PR_NUMBER + '/' : '';
 const home = 'https://maxhenneberg.github.io/GuessFiesta/' + preview;
-const template = (await readFile(new URL('result.template.html', root), 'utf8')).replaceAll('{{home}}', home);
+const flames = (await readFile(new URL('index.html', root), 'utf8')).match(/<defs>[\s\S]*?<\/defs>/)[0];
+const template = (await readFile(new URL('result.template.html', root), 'utf8'))
+  .replaceAll('{{home}}', home).replace('{{flames}}', flames);
 // Social crawlers cannot read the query string from static HTML. Publish one title per score.
 const scores = new Map([['', ''], ['-l', ' · Nicht gelöst']]);
 for (let n = 1; n <= maxAttempts; n++) scores.set('-w' + n, ' · ' + n + '/' + maxAttempts);
@@ -60,9 +62,7 @@ await writeFile(new URL('ergebnis/tag.html', dist), template
   .replaceAll('{{label}}', 'Tagesübersicht').replaceAll('{{score}}', '')
   .replaceAll('{{category}}', 'tag').replaceAll('{{game}}', '../'));
 await writeFile(new URL('src/result-config.js', dist),
-  // The existing share service labels the second Skill clue as a letter count.
-  "export const shareEndpoint = new URLSearchParams(location.search).get('kategorie') === 'skill' ? '' : " +
-  JSON.stringify(shareEndpoint) + ';\n');
+  'export const shareEndpoint = ' + JSON.stringify(shareEndpoint) + ';\n');
 
 await writeFile(new URL('commit.txt', dist), sha + '\n');
 console.log('Built ' + monsters.length + ' monster, ' + skills.length + ' skill and ' + npcs.length + ' NPC records.');

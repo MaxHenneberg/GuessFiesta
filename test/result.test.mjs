@@ -239,3 +239,16 @@ test('the share endpoint allows crawlers to request its public cards', async () 
   assert.match(response.headers.get('Content-Type'), /^text\/plain/);
   assert.equal(await response.text(), 'User-agent: *\nDisallow:\n');
 });
+
+test('day PNG renders distinct streak counts, tiers and scores, keeping NPC labels inside their row', async () => {
+  const url = endpoint + 'preview.png?tag=2026-04-06&von=npc&npc=';
+  const single = await readPreviewPixels(url + '0.1.0&streak=1&tier=1');
+  const all = await readPreviewPixels(url + '18.18.18&monster=wf.a&gebiete=l000000.a.b.c.d.e.f&skill=wf.b&streak=99999&tier=4');
+  for (const pixel of [single, all]) {
+    assert.deepEqual(pixel(1143, 363), pixel(1143, 453));
+    assert.deepEqual(pixel(262, 415), [255, 223, 87]);
+  }
+  assert.notDeepEqual(single(235, 260), all(235, 260));
+  assert.notDeepEqual(single(130, 411), all(130, 411));
+  assert.notDeepEqual(single(1050, 114), all(1050, 114));
+});

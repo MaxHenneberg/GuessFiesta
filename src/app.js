@@ -139,7 +139,7 @@ const categoryKey = isArea || isSkill || isNpc ? requested : 'monster';
 const finished = new Map();
 const restoring = new Map();
 const date = dayKey();
-const updateStreak = setupStreak(date);
+const streak = setupStreak(date);
 let starting = true;
 const storageKey = roundKey(categoryKey, date);
 const dateLabel = byId('puzzle-date');
@@ -256,13 +256,13 @@ function showCategoryStatus(key, status) {
 
 function updateResults() {
   // Restore saved categories together so reloads never replay intermediate tiers.
-  if (!starting && !restoring.size) updateStreak(finished.keys());
-  const ready = finished.has(categoryKey) && !restoring.size;
+  if (!starting && !restoring.size) streak.updateStreak(finished.keys());
+  const ready = finished.has(categoryKey) && !starting && !restoring.size;
   byId('share-result').hidden = !ready;
   shareFallback.hidden = true;
   shareStatus.textContent = '';
   if (!ready) return;
-  const link = dayLink(new URL('../', import.meta.url), date, categoryKey, finished, shareEndpoint);
+  const link = dayLink(new URL('../', import.meta.url), date, categoryKey, finished, shareEndpoint, streak.snapshot);
   fallbackLink.value = link;
   const day = readDay(new URL(link), finished.size === 1 && !isNpc ? categoryKey : 'tag');
   byId('share-twitter').href = dayIntent(day, link);
@@ -625,7 +625,8 @@ start().catch(error => {
   showMessage(source + ' konnten nicht geladen werden. Lade die Seite erneut.', true);
   emptyBoard.textContent = 'Das Tagesrätsel ist gerade nicht verfügbar.';
   gameStatus.textContent = message.textContent;
-}).finally(() => {
+}).finally(async () => {
+  await streak.ready;
   starting = false;
-  if (!restoring.size) updateStreak(finished.keys());
+  updateResults();
 });

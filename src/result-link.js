@@ -35,13 +35,17 @@ export function createResultLink(base, date, rows, endpoint, category = 'monster
   const page = Object.hasOwn(resultCategories, category) ? category : 'monster';
   const suffix = round ? (round.solved ? '-w' + rows.length : '-l') : '';
   const link = endpoint ? new URL(endpoint) : new URL('ergebnis/' + page + suffix + '.html', home);
-  const preview = home.pathname.match(/\/previews\/pr-([1-9]\d{0,8})\/$/);
-  if (endpoint && preview) link.searchParams.set('p', preview[1]);
+  if (endpoint) setPreview(link, home);
   if (endpoint && page !== 'monster') link.searchParams.set('kategorie', page);
   link.searchParams.set('r', resultToken(date, rows, round));
   if (endpoint) link.searchParams.set('card', shareCardRevision);
   else if (page === 'skill') link.searchParams.set('hinweis', 'zielart');
   return link.href;
+}
+
+export function setPreview(link, home) {
+  const preview = home.pathname.match(/\/previews\/pr-([1-9]\d{0,8})\/$/);
+  if (preview) link.searchParams.set('p', preview[1]);
 }
 
 export function resultToken(date, rows, round) {
