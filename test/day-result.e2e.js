@@ -50,7 +50,6 @@ test('the shared snapshot follows completed rounds across tabs and protects each
   await page.goto('./?kategorie=npc');
   for (const cell of ['G8', 'F4', 'F6']) {
     await page.locator('[data-cell="' + cell + '"]').click();
-    await page.locator('#npc-submit').click();
     if (cell !== 'F6') {
       await expect(page.locator('#share-result')).toBeHidden();
       await page.locator('#npc-next').click();

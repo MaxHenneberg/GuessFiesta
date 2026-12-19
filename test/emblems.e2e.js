@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test.use({ launchOptions: { executablePath: process.env.CHROME_BIN || undefined, args: ['--disable-gpu'] } });
 
 test.beforeEach(async ({ page }) => {
-  await page.route('https://static.wikia.nocookie.net/**', route =>
+  await page.route('https://{static.wikia.nocookie.net,corefiesta.to}/**', route =>
     route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"/>' }));
 });
 
@@ -35,10 +35,12 @@ test('the hero loads only the current puzzle emblem on entry, switch and reload'
   await check('gebiete');
   await page.getByRole('link', { name: 'Skill', exact: true }).click();
   await check('skill');
+  await page.getByRole('link', { name: 'NPCs', exact: true }).click();
+  await check('npc');
 });
 
 test('all emblems stay inside the hero and clear the date, heading and description', async ({ page }) => {
-  for (const category of ['monster', 'gebiete', 'skill']) {
+  for (const category of ['monster', 'gebiete', 'skill', 'npc']) {
     await page.goto('./?kategorie=' + category);
     await page.locator('#category-emblem').evaluate(image => image.decode());
     for (const width of [320, 390, 580, 581, 768, 919, 920, 1440]) {
@@ -65,7 +67,7 @@ test('all emblems stay inside the hero and clear the date, heading and descripti
 
 test('emblems animate in place and stop when reduced motion is enabled, including live changes', async ({ page }) => {
   const icon = page.locator('#category-emblem');
-  for (const category of ['monster', 'gebiete', 'skill']) {
+  for (const category of ['monster', 'gebiete', 'skill', 'npc']) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./?kategorie=' + category);
 

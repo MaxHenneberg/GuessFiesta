@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createSkillCatalog } from '../src/skill.js';
 import { parseMonsters } from '../src/monster.js';
+import { categories } from '../src/day-result.js';
 import { dailyNpcs, parseNpcs } from '../src/npc.js';
 import { gameSuffix, maxAttempts, resultCategories } from '../src/result-link.js';
 import { renderPreviewImage } from '../worker/preview-image.js';
@@ -33,7 +34,7 @@ for (const path of files) {
 }
 
 // Embedded SVGs do not consistently inherit the page's reduced-motion preference.
-for (const category of Object.keys(resultCategories)) {
+for (const category of categories) {
   const icon = await readFile(new URL('src/' + category + '.svg', root), 'utf8');
   const still = icon.replace(/<style id="motion">[\s\S]*?<\/style>/, '');
   if (still === icon) throw new Error('Missing motion styles for ' + category);

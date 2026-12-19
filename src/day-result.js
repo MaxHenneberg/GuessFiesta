@@ -11,7 +11,7 @@ export function steps(n) {
   return n + (n === 1 ? ' Schritt' : ' Schritte');
 }
 
-export const dayCardRevision = '5';
+export const dayCardRevision = '6';
 
 export function dayLink(base, date, source, rounds, endpoint, { current, tier }) {
   let link;

@@ -8,7 +8,7 @@ import { categories, categoryLabel } from '../src/day-result.js';
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const flames = (await read('index.html')).match(/<defs>[\s\S]*?<\/defs>/)[0];
 const icons = await Promise.all(categories.map(async key =>
-  (await read('src/' + key + (key === 'npc' ? '-static' : '') + '.svg'))
+  (await read('src/' + key + '.svg'))
     .replace(/<style id="motion">[\s\S]*?<\/style>/, '')));
 const logo = await readFile(new URL('../favicon.png', import.meta.url), 'base64');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined });

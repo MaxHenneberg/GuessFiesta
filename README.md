@@ -6,7 +6,7 @@ Monster, Gebiete und Skills haben jeweils sechs Versuche. Ungültige und wiederh
 
 ## Tages-Serie
 
-Eine abgeschlossene Kategorie pro Berliner Kalendertag erhält die Serie. Ein Treffer, sechs verschiedene gültige Fehlversuche oder drei bestätigte NPC-Platzierungen zählen gleich viel. Weitere Abschlüsse am selben Tag zählen nicht doppelt. Das Öffnen fremder Ergebnisse und angefangene Runden zählen nicht.
+Eine abgeschlossene Kategorie pro Berliner Kalendertag erhält die Serie. Ein Treffer, sechs verschiedene gültige Fehlversuche oder drei NPC-Platzierungen zählen gleich viel. Weitere Abschlüsse am selben Tag zählen nicht doppelt. Das Öffnen fremder Ergebnisse und angefangene Runden zählen nicht.
 
 Die Flamme im Titel öffnet den Rekord und die letzten sieben Tage. Sie leuchtet, sobald der heutige Tag zählt. Nach jeweils sieben Spieltagen in einer Serie erhältst du einen Serienschutz (maximal einen). Er überbrückt automatisch den nächsten verpassten Tag, ohne den Zähler zu erhöhen. Weitere Lücken ohne Schutz beenden die Serie. Der Rekord bleibt erhalten.
 
@@ -30,7 +30,7 @@ Die vier Hinweise vergleichen den Gebietstyp, das typische Monsterlevel, die Mon
 
 ## NPCs
 
-Im dritten Reiter **NPCs** (`?kategorie=npc`) platzierst du täglich drei verschiedene NPCs auf den Stadtplänen. Die Zeilen laufen von A bis J und die Spalten von 0 bis 9. Klicke ein Feld an oder verwende die Pfeiltasten und die Leertaste. Nach „Tipp abgeben“ siehst du die Manhattan-Distanz zum Ziel, also die Summe der horizontalen und vertikalen Schritte. Bei mehreren Zielfeldern zählt das nächstgelegene. Das Ergebnis ist die Summe der drei Distanzen. Null ist perfekt.
+Im dritten Reiter **NPCs** (`?kategorie=npc`) platzierst du täglich drei verschiedene NPCs auf den Stadtplänen. Die Zeilen laufen von A bis J und die Spalten von 0 bis 9. Klicke oder tippe auf ein Feld, um deinen Tipp sofort abzugeben. Mit der Tastatur wählst du das Feld über die Pfeiltasten und gibst den Tipp mit Eingabe oder Leertaste ab. Bis zur nächsten Runde siehst du die Manhattan-Distanz zum Ziel, also die Summe der horizontalen und vertikalen Schritte. Bei mehreren Zielfeldern zählt das nächstgelegene. Das Ergebnis ist die Summe der drei Distanzen. Null ist perfekt.
 
 Für Aktualisierungen `Crawler/output/npc.csv` unverändert nach `data/npc.csv` kopieren. Die 142 Einträge aus sechs Städten verwenden die Spalte `Koordinaten`, auch wenn der Artikel abweicht. NPC-Bilder (`Bildlink`, sonst `Iconlink`) werden direkt vom Fandom-CDN geladen.
 

@@ -31,7 +31,6 @@ test('only the first completion counts, even across tabs, categories and reloads
   await page.locator('#npc').click();
   for (let i = 0; i < 3; i++) {
     await page.locator('[data-cell="D4"]').click();
-    await page.locator('#npc-submit').click();
     if (i < 2) await page.locator('#npc-next').click();
   }
   await expect(count).toHaveText('1');
@@ -49,7 +48,6 @@ test('all four tiers update an open dialog, survive reload and move into the wee
   await expect(streak).toHaveAccessibleName(/0 von 4/);
   for (let i = 0; i < 3; i++) {
     await page.locator('[data-cell="D4"]').click();
-    await page.locator('#npc-submit').click();
     if (i < 2) {
       await expect(streak).toHaveAttribute('data-tier', '0');
       await page.locator('#npc-next').click();
@@ -176,7 +174,6 @@ test('an open tab rolls over at Berlin midnight and a failed round still earns a
   await page.locator('#npc').click();
   for (let i = 0; i < 3; i++) {
     await page.locator('[data-cell="C3"]').click();
-    await page.locator('#npc-submit').click();
     await expect(page.locator('#streak-count')).toHaveText(i === 2 ? '2' : '1');
     if (i < 2) await page.locator('#npc-next').click();
   }

@@ -96,7 +96,7 @@ test('Discord and X share the same area card and link back to the area puzzle', 
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   const link = await page.evaluate(() => window.copiedShare);
   const token = 'v2.2026-12-08.waf.1lab2an.2k5fcv';
-  expect(link).toBe('https://result.example.test/?p=1&kategorie=gebiete&r=' + token + '&card=5&streak=1&tier=1');
+  expect(link).toBe('https://result.example.test/?p=1&kategorie=gebiete&r=' + token + '&card=6&streak=1&tier=1');
   const intent = new URL(await page.getByRole('link', { name: 'Auf Twitter/X teilen' }).getAttribute('href'));
   expect(intent.searchParams.get('url')).toBe(link);
   expect(intent.searchParams.get('text')).toContain('GuessFiesta · Gebiete');
@@ -105,7 +105,7 @@ test('Discord and X share the same area card and link back to the area puzzle', 
   const html = await response.text();
   expect(html).toContain('property="og:title" content="GuessFiesta · 1 Tag in Serie · Feuer"');
   expect(html).toContain('Gebiete 2/6');
-  expect(html).toContain('https://result.example.test/preview.png?r=' + token + '&amp;streak=1&amp;tier=1&amp;kategorie=gebiete&amp;card=5');
+  expect(html).toContain('https://result.example.test/preview.png?r=' + token + '&amp;streak=1&amp;tier=1&amp;kategorie=gebiete&amp;card=6');
   expect(html).not.toMatch(/Sandbucht|Nebelwald/);
   await page.route(link, route => route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: html }));
   const base = 'https://maxhenneberg.github.io/GuessFiesta/previews/pr-1/';
