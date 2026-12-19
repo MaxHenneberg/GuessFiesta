@@ -36,7 +36,7 @@ test('the hero loads only the current puzzle emblem on entry, switch and reload'
   await page.getByRole('link', { name: 'Skill', exact: true }).click();
   await check('skill');
   await page.getByRole('link', { name: 'NPCs', exact: true }).click();
-  await check('npc-static');
+  await check('npc');
 });
 
 test('all emblems stay inside the hero and clear the date, heading and description', async ({ page }) => {
@@ -67,7 +67,7 @@ test('all emblems stay inside the hero and clear the date, heading and descripti
 
 test('emblems animate in place and stop when reduced motion is enabled, including live changes', async ({ page }) => {
   const icon = page.locator('#category-emblem');
-  for (const category of ['monster', 'gebiete', 'skill']) {
+  for (const category of ['monster', 'gebiete', 'skill', 'npc']) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./?kategorie=' + category);
 

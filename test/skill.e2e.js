@@ -98,7 +98,7 @@ test('Discord and X share the same Skill result on the configured service', asyn
   await search.press('Enter');
   await page.getByRole('button', { name: 'Discord-Link kopieren' }).click();
   const link = await page.evaluate(() => window.copiedShare);
-  expect(link).toBe('https://result.example.test/?p=1&kategorie=skill&r=v2.2026-12-15.wf.yn8nk4&card=5&hinweis=zielart&streak=1&tier=1');
+  expect(link).toBe('https://result.example.test/?p=1&kategorie=skill&r=v2.2026-12-15.wf.yn8nk4&card=6&hinweis=zielart&streak=1&tier=1');
   const share = new URL(await page.locator('#share-twitter').getAttribute('href'));
   expect(share.searchParams.get('text')).toContain('GuessFiesta · Skill');
   expect(share.searchParams.get('url')).toBe(link);
