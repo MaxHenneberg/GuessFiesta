@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e27">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Errate täglich Monster, Gebiete und Skills aus Fiesta Online und platziere NPCs in ihren Städten.">
+  <title>GuessFiesta – Monster</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
+      <button id="streak" aria-haspopup="dialog" aria-controls="streak-dialog" aria-label="Tages-Serie anzeigen" type="button">
+        <svg viewBox="0 0 32 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="fire" x2="0" y2="1">
+              <stop stop-color="#ffbb44"/><stop offset=".46" stop-color="#ff8223"/><stop offset="1" stop-color="#e63621"/>
+            </linearGradient>
+            <linearGradient id="gold-fire" x2=".3" y2="1">
+              <stop stop-color="#fffde0"/><stop offset=".48" stop-color="#ffef3c"/><stop offset="1" stop-color="#eca207"/>
+            </linearGradient>
+            <linearGradient id="emerald-fire" x2=".24" y2="1">
+              <stop stop-color="#bdffad"/><stop offset=".47" stop-color="#32fe91"/><stop offset="1" stop-color="#00a773"/>
+            </linearGradient>
+            <linearGradient id="diamond-fire" x2=".6" y2="1">
+              <stop stop-color="white"/><stop offset=".44" stop-color="#87f6ff"/><stop offset="1" stop-color="#3374ff"/>
+            </linearGradient>
+            <path id="spark" fill="white" d="M0-5 1-1 4 0 1 1 0 5-1 1-4 0-1-1Z"/>
+            <g id="flame-1">
+              <path fill="url(#fire)" d="M16 39C5 39-2 29 3 19Q7 24 9 23C4 11 19 10 15 1Q27 7 23 19Q28 16 28 12C37 31 25 39 16 39Z"/>
+              <path fill="#fff890" d="M16 38C9 38 7 30 12 26Q11 29 14 29Q19 25 17 18C28 29 22 38 16 38Z"/>
+            </g>
+            <g id="flame-2">
+              <path fill="url(#gold-fire)" d="M16 39C6 39 1 33 1 24Q4 26 6 24Q1 20 3 10Q6 16 11 16C8 10 17 8 16 1Q24 8 21 16Q26 16 29 10Q31 20 26 24Q28 26 31 24C31 33 26 39 16 39Z"/>
+              <path fill="#e99700" d="M16 38Q4 32 8 22L12 25 16 15 20 25 24 22Q28 32 16 38Z"/>
+              <path fill="#fffdd5" d="M16 20 18 27 23 29 18 31 16 37 14 31 9 29 14 27Z"/>
+              <use href="#spark" x="6" y="6"/><use href="#spark" transform="translate(25 5) scale(.65)"/>
+            </g>
+            <g id="flame-3">
+              <path fill="url(#emerald-fire)" d="M16 39C6 37-1 30 1 15L7 21Q4 15 10 7L11 14Q16 10 18 1Q26 7 22 19L30 11C34 24 29 35 16 39Z"/>
+              <path fill="#007c60" d="M16 12 27 25 23 34 16 39 9 34 5 25Z"/>
+              <path fill="#4dffbb" d="M16 12 19 24 16 37 8 25Z"/>
+              <path fill="#04d991" d="M16 12 24 25 16 37Z"/>
+              <path fill="#e5ffcc" d="M16 12 8 25 16 23Z"/>
+              <path fill="#9affc2" d="M16 23 24 25 16 37Z"/>
+              <use href="#spark" x="26" y="9"/>
+            </g>
+            <g id="flame-4">
+              <path fill="url(#diamond-fire)" d="M16 39 4 32 0 20 6 23 3 9 11 17 10 10 16 0 22 11 21 17 29 8 26 22 32 19 28 31Z"/>
+              <path fill="#fff" d="M16 0 11 11 16 17 19 11Z"/>
+              <path fill="#388bff" d="M1 22 12 29 16 39 4 32ZM31 21 20 29 16 39 28 31Z"/>
+              <path fill="#d2fbff" d="M5 24 11 17H21L27 24 16 38Z"/>
+              <path fill="#28baff" d="M5 24H27L16 38Z"/>
+              <path fill="white" d="M11 24 16 17 21 24 16 38Z"/>
+              <path fill="#9bebff" d="M11 24H21L16 38Z"/>
+              <use href="#spark" x="5" y="6"/><use href="#spark" transform="translate(26 5) scale(.7)"/>
+            </g>
+          </defs>
+          <use href="#flame-1"/>
+        </svg>
+        <span id="streak-count">0</span>
+      </button>
+      <button id="show-rules" aria-label="Hinweise anzeigen" aria-controls="rules" type="button">?</button>
+      <nav class="categories" aria-label="Tagesrätsel">
+        <a id="monster" href="./">Monster</a>
+        <a id="gebiete" href="?kategorie=gebiete">Gebiete</a>
+        <a id="npc" href="?kategorie=npc">NPCs</a>
+        <a id="skill" href="?kategorie=skill">Skill</a>
+      </nav>
+    </div>
+  </header>
+
+  <dialog id="streak-dialog" aria-labelledby="streak-title">
+    <h2 id="streak-title">Deine Tages-Serie</h2>
+    <form method="dialog"><button type="submit" aria-label="Schließen" autofocus>×</button></form>
+    <div class="streak-body" tabindex="0" role="region" aria-label="Serienverlauf und Regeln">
+      <div class="streak-hero">
+        <svg viewBox="0 0 32 40" aria-hidden="true"><use href="#flame-1"/></svg>
+        <div><strong id="streak-current"></strong><p id="streak-best"></p></div>
+      </div>
+      <p id="streak-today"></p>
+      <p id="streak-progress"></p>
+      <ol id="streak-levels" aria-label="Flammenstufen nach abgeschlossenen Kategorien"></ol>
+      <ol id="streak-week" aria-label="Die letzten sieben Tage"></ol>
+      <p id="streak-bridge" hidden>Die Schneeflocke markiert einen geschützten Tag.</p>
+      <p>Jede abgeschlossene Kategorie erhöht die Flammenstufe. Auch sechs Fehlversuche oder drei platzierte NPCs zählen. Die Serie wächst nur einmal pro Tag. Um Mitternacht in Berlin startet die Flamme neu.</p>
+      <div class="streak-protection">
+        <strong id="streak-freeze"></strong>
+        <p>Alle sieben Spieltage erhältst du einen Schutz, maximal einen auf Vorrat. Er überbrückt automatisch einen verpassten Tag, ohne ihn mitzuzählen. Ohne Schutz endet die Serie.</p>
+      </div>
+      <p id="streak-storage">Nur in diesem Browser gespeichert.</p>
+    </div>
+  </dialog>
+
+  <main class="shell content">
+    <section id="npc-game" aria-labelledby="npc-title" hidden>
+      <header id="npc-header">
+        <div id="npc-date"></div>
+        <h1 id="npc-title">Wo steht der NPC?</h1>
+      </header>
+      <p id="npc-loading" role="status">NPCs werden geladen …</p>
+      <div id="npc-play" hidden>
+        <div class="npc-profile">
+          <div id="npc-portrait"></div>
+          <div>
+            <p id="npc-round"></p>
+            <h2 id="npc-name" tabindex="-1"></h2>
+            <p><span id="npc-city"></span><span id="npc-sketch" hidden> · Skizze</span></p>
+          </div>
+        </div>
+        <div id="npc-grid" role="group" aria-labelledby="npc-city" aria-describedby="npc-controls"></div>
+        <div class="npc-actions">
+          <p id="npc-feedback" role="status" tabindex="-1"></p>
+          <button type="button" class="result-action" id="npc-submit" disabled>Tipp abgeben</button>
+          <button type="button" class="result-action" id="npc-next" hidden>Nächste Runde</button>
+        </div>
+        <section id="npc-summary" aria-label="Rundenergebnisse" hidden>
+          <h2 id="npc-total"></h2>
+          <ol id="npc-results"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="sr-only" id="category">Monster</p>
+        <div class="date-label">
+          <span>Tagesrätsel</span>
+          <time id="puzzle-date"></time>
+        </div>
+        <h1 id="page-title">Das Monster <br>des Tages</h1>
+        <p id="description">Errate ein Monster aus Fiesta Online. Jeder Versuch liefert Hinweise zu Klasse, Typ, Level und Fundort.</p>
+      </div>
+      <div class="intro-side">
+        <picture>
+          <source id="static-emblem" media="(prefers-reduced-motion: reduce)">
+          <img id="category-emblem" alt="" width="320" height="272">
+        </picture>
+        <div id="skill-clue" hidden>
+          <canvas width="4" height="4" role="img" aria-label="Skill-Symbol"></canvas>
+          <div class="clue-progress" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="play" class="play" aria-label="Monster raten">
+      <form id="guess-form" autocomplete="off" novalidate>
+        <label for="monster-search">Dein Tipp</label>
+        <div class="form-controls">
+          <div class="search">
+            <span class="magnifier" aria-hidden="true"></span>
+            <input id="monster-search" name="monster" type="text" role="combobox"
+              aria-expanded="false" aria-autocomplete="list" aria-controls="monster-options"
+              aria-describedby="search-message" placeholder="Monstername"
+              spellcheck="false" disabled>
+          </div>
+          <button type="submit" id="guess-button" disabled>Raten <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="variant-field" id="variant-field" hidden>
+          <label for="monster-variant">Variante</label>
+          <div class="variant-choice">
+            <select id="monster-variant" aria-describedby="search-message"></select>
+            <span id="selected-variant" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="search-message" id="search-message">Monstertabelle wird geladen …</p>
+        <ul id="monster-options" class="suggestions" role="listbox" aria-label="Passende Monster" hidden></ul>
+      </form>
+      <div class="win" id="win" hidden>
+        <div class="win-summary" id="win-summary"></div>
+        <div class="share-result" id="share-result" hidden>
+          <p id="streak-reward" role="status"></p>
+          <a id="share-preview"></a>
+          <div class="share-actions" role="group" aria-label="Ergebnis teilen">
+            <button type="button" class="result-action" id="copy-discord">Discord-Link kopieren</button>
+            <a class="result-action secondary-action" id="share-twitter" target="_blank" rel="noopener noreferrer">Auf Twitter/X teilen</a>
+          </div>
+          <p class="share-status" id="share-status" role="status"></p>
+          <label class="share-fallback" id="share-fallback" hidden>
+            Discord-Link
+            <input id="share-fallback-link" type="url" readonly spellcheck="false">
+          </label>
+        </div>
+      </div>
+      <p class="sr-only" id="game-status" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-heading">
+        <h2 id="board-title">Deine Versuche</h2>
+        <span id="attempt-count">0 / 6</span>
+      </div>
+      <p id="same-hints" role="status" hidden>Alle vier Hinweise stimmen. Gesucht ist ein anderer Skill mit denselben Werten.</p>
+      <table class="guesses" id="guesses" aria-labelledby="board-title" hidden>
+        <thead><tr id="column-headings"><th id="entry-heading" scope="col">Monster</th></tr></thead>
+        <tbody id="guess-rows"></tbody>
+      </table>
+      <p class="empty" id="empty-board">Dein erster Tipp erscheint hier mit seinen Vergleichshinweisen.</p>
+    </section>
+
+    <details class="rules" id="rules">
+      <summary>Wie lese ich die Hinweise?</summary>
+      <p id="guess-rules">Für Monster, Gebiete und Skills hast du täglich je sechs Versuche. Nach dem letzten Versuch siehst du die Lösung. Erst wenn du eine Kategorie beendet hast, zeigen dir Ergebnislinks für dieses Rätsel auch die einzelnen Tipps.</p>
+      <div id="npc-rules" hidden>
+        <p>Platziere täglich drei NPCs in ihrer jeweiligen Stadt. Je kleiner die Summe deiner drei Abstände, desto besser. Null ist perfekt!</p>
+        <p id="npc-controls">Wähle ein Feld per Klick oder mit Pfeiltasten und Leertaste. Du kannst dein Feld ändern, bis du den Tipp abgibst.</p>
+        <p>Die Manhattan-Distanz zählt waagerechte und senkrechte Schritte. Von B3 nach E5 sind es zwei nach rechts und drei nach unten, also fünf. Bei mehreren Zielfeldern zählt das nächstgelegene.</p>
+      </div>
+      <div id="monster-rules">
+        <p>Du suchst Monster bis einschließlich Level 100. Beim Level zeigen die Pfeile, ob das gesuchte Monster ein höheres oder niedrigeres Level hat. „Leicht“ bedeutet eine Abweichung von höchstens 10&nbsp;% vom gesuchten Level.</p>
+        <p>Bei mehreren Leveln werden zuerst gemeinsame Werte und danach die nächstliegenden Werte verglichen. Überlappende Level oder Fundorte sind als „Teiltreffer“ gekennzeichnet.</p>
+      </div>
+      <div id="area-rules" hidden>
+        <p>Zur Auswahl stehen Gebiete mit mindestens drei erfassten Monstern. Der Gebietstyp zeigt zum Beispiel, ob du ein Feldgebiet oder eine Instanz suchst.</p>
+        <p>Die Pfeile zeigen, ob das typische Monsterlevel im gesuchten Gebiet höher oder niedriger ist. „Leicht“ bedeutet höchstens 10 % Abstand. Wir nehmen pro Monster den mittleren Levelwert und für das Gebiet den gerundeten Median dieser Werte.</p>
+        <p>Bei den Monstertypen zählt die ganze Liste. Stimmen nur einige Typen überein, ist das ein Teiltreffer.</p>
+        <p>„Gemeinsame Monster“ zeigt, wie viele Monster deines Tipps auch im gesuchten Gebiet vorkommen. Klappe die Zahl auf, um die Namen zu sehen. Gleiche Namen können verschiedene Varianten bezeichnen. Auch bei identischen Monsterlisten ist erst das richtige Gebiet ein Volltreffer.</p>
+      </div>
+      <div id="skill-rules" hidden>
+        <p>Das Symbol des gesuchten Skills wird mit jedem neuen Fehlversuch klarer. Nach fünf Fehlversuchen oder sobald du richtig liegst, siehst du das vollständige Symbol.</p>
+        <p>Gesucht sind aktive Skills. Überschneiden sich die Klassen nur teilweise, siehst du einen Teiltreffer.</p>
+        <p>Die Zielart beschreibt die Hauptwirkung auf Rang 1. Ein Skill wirkt auf ein Einzelziel, auf dich selbst, auf deine Gruppe oder auf eine Fläche. Beschwörungen haben eine eigene Zielart. Bei Kettenangriffen zählt das erste Ziel.</p>
+        <p>Lernlevel und Abklingzeit beziehen sich auf den ersten Rang. Pfeile zeigen, ob der gesuchte Wert höher oder niedriger ist. „Leicht“ bedeutet höchstens 10&nbsp;% Abstand.</p>
+        <p>Auch bei vier grünen Feldern zählt nur der richtige Skill. Gibt es mehrere Fähigkeiten mit demselben Namen, wähle die passende Variante aus.</p>
+      </div>
+    </details>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>GuessFiesta</span>
+    <a href="https://fiesta-online.fandom.com/de/wiki/Monster_Index" target="_blank" rel="noopener noreferrer">Monsterdaten und Bilder aus dem Fiesta-Online-Wiki ↗</a>
+  </footer>
+</body>
+</html>
