@@ -168,12 +168,8 @@ const shareFallback = byId('share-fallback');
 const fallbackLink = byId('share-fallback-link');
 
 byId(categoryKey).setAttribute('aria-current', 'page');
-if (isNpc) {
-  byId('category-emblem').src = new URL('./npc-static.svg', import.meta.url).href;
-} else {
-  byId('static-emblem').srcset = new URL('./' + categoryKey + '-static.svg', import.meta.url).href;
-  byId('category-emblem').src = new URL('./' + categoryKey + '.svg', import.meta.url).href;
-}
+byId('static-emblem').srcset = new URL('./' + categoryKey + '-static.svg', import.meta.url).href;
+byId('category-emblem').src = new URL('./' + categoryKey + '.svg', import.meta.url).href;
 for (const [key, id] of Object.entries({ monster: 'monster-rules', gebiete: 'area-rules', skill: 'skill-rules', npc: 'npc-rules' })) {
   if (key !== categoryKey) byId(id).remove();
   else byId(id).hidden = false;
