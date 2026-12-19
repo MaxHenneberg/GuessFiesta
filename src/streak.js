@@ -1,4 +1,14 @@
 import { validDate } from './result-link.js';
+import { categories } from './day-result.js';
+
+export const flameNames = ['', 'Feuer', 'Gold', 'Emerald', 'Diamond'];
+
+// Keep a canonical list so restoring a tab or finishing in another order
+// cannot award a second flame upgrade for the same category.
+export function completedCategories(keys) {
+  const completed = new Set(keys);
+  return categories.filter(key => completed.has(key));
+}
 
 // ISO dates represent Berlin calendar days. UTC arithmetic avoids 23/25-hour days.
 function shift(day, offset) {

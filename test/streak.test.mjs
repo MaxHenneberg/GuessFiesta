@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { streakFor } from '../src/streak.js';
+import { completedCategories, flameNames, streakFor } from '../src/streak.js';
+
+test('only different puzzle categories advance the tier, in any order', () => {
+  const steps = ['other', 'npc', 'npc', 'skill', 'monster', 'gebiete', 'skill'];
+  assert.deepEqual(steps.map((_, i) => flameNames[completedCategories(steps.slice(0, i + 1)).length]),
+    ['', 'Feuer', 'Feuer', 'Gold', 'Emerald', 'Diamond', 'Diamond']);
+  assert.deepEqual(completedCategories(steps), completedCategories(steps.toReversed()));
+});
 
 const dates = (...days) => days.map(n => '2026-03-' + String(n).padStart(2, '0'));
 const seven = dates(1, 2, 3, 4, 5, 6, 7);

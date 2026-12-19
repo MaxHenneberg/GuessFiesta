@@ -16,6 +16,7 @@ test('only the first completion counts, even across tabs, categories and reloads
   const count = page.locator('#streak-count');
   await guess(page, 'Magmaton');
   await expect(count).toHaveText('0');
+  await expect(page.locator('#streak')).toHaveAttribute('data-tier', '0');
   const other = await page.context().newPage();
   await other.route('https://**', route => route.abort());
   await other.goto('./?kategorie=gebiete');
@@ -23,6 +24,7 @@ test('only the first completion counts, even across tabs, categories and reloads
   await guess(page, 'Schnecke');
   await expect(count).toHaveText('1');
   await expect(other.locator('#streak-count')).toHaveText('1');
+  await expect(other.locator('#streak')).toHaveAccessibleName(/Feuer · 1 von 4/);
   await expect(page.locator('#streak-reward')).toContainText('1 Tag in Serie');
   await page.reload();
   await expect(count).toHaveText('1');
@@ -34,6 +36,89 @@ test('only the first completion counts, even across tabs, categories and reloads
   }
   await expect(count).toHaveText('1');
   await expect(page.locator('#share-preview')).toContainText('2 Kategorien');
+  await expect(page.locator('#streak-reward')).toContainText('Gold · 2 von 4');
+  await expect(other.locator('#streak')).toHaveAccessibleName(/Gold · 2 von 4/);
+});
+
+test('all four tiers update an open dialog, survive reload and move into the weekly history', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-04-06T12:00Z'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?kategorie=npc');
+  const streak = page.locator('#streak');
+  const dialog = page.locator('#streak-dialog');
+  await expect(streak).toHaveAccessibleName(/0 von 4/);
+  for (let i = 0; i < 3; i++) {
+    await page.locator('[data-cell="D4"]').click();
+    await page.locator('#npc-submit').click();
+    if (i < 2) {
+      await expect(streak).toHaveAttribute('data-tier', '0');
+      await page.locator('#npc-next').click();
+    }
+  }
+  await expect(streak).toHaveAccessibleName(/Feuer · 1 von 4/);
+  await streak.press('Enter');
+  const other = await page.context().newPage();
+  await other.route('https://**', route => route.abort());
+  await other.goto('./');
+  // Storage events deliver saved rounds to the still-open NPC tab.
+  for (const [category, name, tier] of [['skill', 'Gold', 2], ['monster', 'Emerald', 3], ['gebiete', 'Diamond', 4]]) {
+    await other.evaluate(async category => {
+      const { roundKey, loadPuzzle } = await import('./src/round.js');
+      const date = '2026-04-06';
+      const { answer } = await loadPuzzle(category, date);
+      localStorage.setItem(roundKey(category, date), JSON.stringify([answer.id]));
+    }, category);
+    await expect(dialog.locator('#streak-progress')).toHaveText(name + ' · ' + tier + ' von 4 Kategorien');
+    await expect(dialog.locator('#streak-levels [aria-current="true"]')).toContainText(name);
+    await expect(dialog.locator('.streak-hero use')).toHaveAttribute('href', '#flame-' + tier);
+    await expect(streak.locator('svg > use')).toHaveAttribute('href', '#flame-' + tier);
+    await expect(page.locator('#streak-count')).toHaveText('1');
+    await expect(page.locator('#streak-reward')).toContainText(name);
+    expect(await streak.locator('svg').evaluate(el => el.getAnimations().length)).toBe(0);
+  }
+  await page.setViewportSize({ width: 320, height: 465 });
+  const body = dialog.locator('.streak-body');
+  expect(await body.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await body.press('End');
+  await expect(dialog.locator('#streak-storage')).toBeInViewport();
+  await expect(dialog.getByRole('button', { name: 'Schließen' })).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(streak).toBeFocused();
+  await page.route('**/data/skills.csv', route => route.fulfill({ status: 503 }));
+  await page.reload();
+  await expect(page.locator('#share-preview')).toContainText('3 Kategorien');
+  await expect(streak).toHaveAccessibleName(/Diamond · 4 von 4/);
+  await page.clock.setFixedTime(new Date('2026-04-07T12:00Z'));
+  await page.reload();
+  await expect(streak).toHaveAccessibleName(/1 Tag · Heute noch offen · 0 von 4/);
+  await streak.click();
+  await expect(dialog.locator('#streak-week li').nth(5)).toHaveAccessibleName(/Diamond/);
+});
+
+test('legacy flags keep day credit and only verified rounds supply missing tiers', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-04-06T12:00Z'));
+  await page.goto('./');
+  await page.evaluate(async () => {
+    const { roundKey, loadPuzzle } = await import('./src/round.js');
+    for (const date of ['2026-04-04', '2026-04-05', '2026-04-06']) {
+      localStorage.setItem(roundKey('streak', date), '1');
+    }
+    const date = '2026-04-05';
+    for (const key of ['monster', 'skill']) {
+      const { answer } = await loadPuzzle(key, date);
+      localStorage.setItem(roundKey(key, date), JSON.stringify([answer.id]));
+    }
+    localStorage.setItem(roundKey('flame', date), 'monster,monster,unknown');
+    localStorage.setItem(roundKey('gebiete', date), '["invalid"]');
+  });
+  await page.reload();
+  await page.locator('#streak').click();
+  await expect(page.locator('#streak-current')).toHaveText('3 Tage');
+  await expect(page.locator('#streak-week .played[data-tier]')).toHaveCount(1);
+  await expect(page.locator('#streak-week .played').nth(1)).toHaveAccessibleName(/Gold/);
+  await expect(page.locator('#streak-week .played').first()).toHaveText(/✓/);
+  await expect(page.locator('#streak-progress')).toHaveText('Flammenstufe unbekannt');
+  await expect(page.locator('#streak')).not.toHaveClass(/earned/);
 });
 
 test('past completions migrate, missed days are protected, and incomplete or unrelated data is ignored', async ({ page }) => {
@@ -83,9 +168,11 @@ test('an open tab rolls over at Berlin midnight and a failed round still earns a
   }
   await expect(page.locator('#win-summary')).toContainText('Nicht gelöst');
   await expect(page.locator('#streak')).toHaveAccessibleName(/1 Tag · Heute geschafft/);
+  await expect(page.locator('#streak')).toHaveAttribute('data-tier', '1');
   await page.clock.fastForward(61000);
   await expect(page.locator('#puzzle-date')).toHaveAttribute('datetime', '2026-04-07');
   await expect(page.locator('#streak')).toHaveAccessibleName(/1 Tag · Heute noch offen/);
+  await expect(page.locator('#streak')).toHaveAttribute('data-tier', '0');
   await page.locator('#npc').click();
   for (let i = 0; i < 3; i++) {
     await page.locator('[data-cell="C3"]').click();

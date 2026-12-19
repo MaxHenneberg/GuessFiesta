@@ -10,7 +10,9 @@ Eine abgeschlossene Kategorie pro Berliner Kalendertag erhält die Serie. Ein Tr
 
 Die Flamme im Titel öffnet den Rekord und die letzten sieben Tage. Sie leuchtet, sobald der heutige Tag zählt. Nach jeweils sieben Spieltagen in einer Serie erhältst du einen Serienschutz (maximal einen). Er überbrückt automatisch den nächsten verpassten Tag, ohne den Zähler zu erhöhen. Weitere Lücken ohne Schutz beenden die Serie. Der Rekord bleibt erhalten.
 
-Die Serie bleibt lokal in diesem Browser, getrennt nach Vorschau und Produktion. Pro Datum speichert die App unter dem Rundenschlüssel mit Kategorie `streak` eine `1` für einen Abschluss. Ältere Spielstände prüft sie anhand der heutigen Kataloge und der jeweiligen Tageslösung. Nur angefangene ältere Tage erhalten eine `0`, damit sie nicht bei jedem Aufruf erneut geprüft werden. Beim Löschen der Websitedaten gehen auch die Serie und der Rekord verloren.
+Jede weitere abgeschlossene Kategorie erhöht die Flammenstufe für diesen Tag. Die Reihenfolge spielt keine Rolle. Ohne Abschluss bleibt die Flamme grau. Ein Abschluss ergibt **Feuer**, zwei ergeben **Gold**, drei **Emerald** und alle vier **Diamond**. Die Wochenübersicht zeigt die jeweils erreichte Flamme. Um Mitternacht in Berlin beginnt die Flamme wieder in Grau.
+
+Die Serie bleibt lokal in diesem Browser, getrennt nach Vorschau und Produktion. Pro Datum speichert die App unter dem Rundenschlüssel mit Kategorie `streak` eine `1` für einen Abschluss. Der Schlüssel `flame` enthält die abgeschlossenen Kategorien. Ältere Spielstände prüft die App anhand der heutigen Kataloge und der jeweiligen Tageslösung. Bleibt die genaue Stufe eines früheren Spieltags unbekannt, erscheint ein Häkchen. Nur angefangene ältere Tage erhalten eine `0`, damit sie nicht bei jedem Aufruf erneut geprüft werden. Beim Löschen der Websitedaten gehen auch die Serie und der Rekord verloren.
 
 ## Monster
 
