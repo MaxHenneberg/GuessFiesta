@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e27">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GuessFiesta · Monster · 1/6">
+  <meta property="og:image" content="https://maxhenneberg.github.io/GuessFiesta/previews/pr-19/result-card.png">
+  <meta property="og:image:alt" content="GuessFiesta">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="Geteiltes Monster-Ergebnis">
+  <title>Geteiltes Monster-Ergebnis · GuessFiesta</title>
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../src/result.js"></script>
+</head>
+<body data-category="monster">
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>GuessFiesta</a>
+    </div>
+  </header>
+
+  <main class="shell content result-shell overview">
+    <section class="result-panel" aria-labelledby="result-title">
+      <time id="result-date" hidden></time>
+      <h1 id="result-title">Geteiltes Ergebnis</h1>
+      <div id="result-streak" hidden>
+        <svg viewBox="0 0 32 40" aria-hidden="true"><defs>
+            <linearGradient id="fire" x2="0" y2="1">
+              <stop stop-color="#ffbb44"/><stop offset=".46" stop-color="#ff8223"/><stop offset="1" stop-color="#e63621"/>
+            </linearGradient>
+            <linearGradient id="gold-fire" x2=".3" y2="1">
+              <stop stop-color="#fffde0"/><stop offset=".48" stop-color="#ffef3c"/><stop offset="1" stop-color="#eca207"/>
+            </linearGradient>
+            <linearGradient id="emerald-fire" x2=".24" y2="1">
+              <stop stop-color="#bdffad"/><stop offset=".47" stop-color="#32fe91"/><stop offset="1" stop-color="#00a773"/>
+            </linearGradient>
+            <linearGradient id="diamond-fire" x2=".6" y2="1">
+              <stop stop-color="white"/><stop offset=".44" stop-color="#87f6ff"/><stop offset="1" stop-color="#3374ff"/>
+            </linearGradient>
+            <path id="spark" fill="white" d="M0-5 1-1 4 0 1 1 0 5-1 1-4 0-1-1Z"/>
+            <g id="flame-1">
+              <path fill="url(#fire)" d="M16 39C5 39-2 29 3 19Q7 24 9 23C4 11 19 10 15 1Q27 7 23 19Q28 16 28 12C37 31 25 39 16 39Z"/>
+              <path fill="#fff890" d="M16 38C9 38 7 30 12 26Q11 29 14 29Q19 25 17 18C28 29 22 38 16 38Z"/>
+            </g>
+            <g id="flame-2">
+              <path fill="url(#gold-fire)" d="M16 39C6 39 1 33 1 24Q4 26 6 24Q1 20 3 10Q6 16 11 16C8 10 17 8 16 1Q24 8 21 16Q26 16 29 10Q31 20 26 24Q28 26 31 24C31 33 26 39 16 39Z"/>
+              <path fill="#e99700" d="M16 38Q4 32 8 22L12 25 16 15 20 25 24 22Q28 32 16 38Z"/>
+              <path fill="#fffdd5" d="M16 20 18 27 23 29 18 31 16 37 14 31 9 29 14 27Z"/>
+              <use href="#spark" x="6" y="6"/><use href="#spark" transform="translate(25 5) scale(.65)"/>
+            </g>
+            <g id="flame-3">
+              <path fill="url(#emerald-fire)" d="M16 39C6 37-1 30 1 15L7 21Q4 15 10 7L11 14Q16 10 18 1Q26 7 22 19L30 11C34 24 29 35 16 39Z"/>
+              <path fill="#007c60" d="M16 12 27 25 23 34 16 39 9 34 5 25Z"/>
+              <path fill="#4dffbb" d="M16 12 19 24 16 37 8 25Z"/>
+              <path fill="#04d991" d="M16 12 24 25 16 37Z"/>
+              <path fill="#e5ffcc" d="M16 12 8 25 16 23Z"/>
+              <path fill="#9affc2" d="M16 23 24 25 16 37Z"/>
+              <use href="#spark" x="26" y="9"/>
+            </g>
+            <g id="flame-4">
+              <path fill="url(#diamond-fire)" d="M16 39 4 32 0 20 6 23 3 9 11 17 10 10 16 0 22 11 21 17 29 8 26 22 32 19 28 31Z"/>
+              <path fill="#fff" d="M16 0 11 11 16 17 19 11Z"/>
+              <path fill="#388bff" d="M1 22 12 29 16 39 4 32ZM31 21 20 29 16 39 28 31Z"/>
+              <path fill="#d2fbff" d="M5 24 11 17H21L27 24 16 38Z"/>
+              <path fill="#28baff" d="M5 24H27L16 38Z"/>
+              <path fill="white" d="M11 24 16 17 21 24 16 38Z"/>
+              <path fill="#9bebff" d="M11 24H21L16 38Z"/>
+              <use href="#spark" x="5" y="6"/><use href="#spark" transform="translate(26 5) scale(.7)"/>
+            </g>
+          </defs><use/></svg>
+        <p><strong></strong><span></span></p>
+      </div>
+      <div id="shared-result" hidden></div>
+      <p id="invalid-result" role="status" hidden>Dieser Ergebnislink ist ungültig oder unvollständig.</p>
+      <noscript><p>Aktiviere JavaScript, um das geteilte Hinweismuster anzuzeigen.</p></noscript>
+      <a class="result-action" href="../">Selbst spielen <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+</body>
+</html>
