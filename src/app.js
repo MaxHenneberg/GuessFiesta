@@ -168,7 +168,9 @@ const shareFallback = byId('share-fallback');
 const fallbackLink = byId('share-fallback-link');
 
 byId(categoryKey).setAttribute('aria-current', 'page');
-if (!isNpc) {
+if (isNpc) {
+  byId('category-emblem').src = new URL('./npc-static.svg', import.meta.url).href;
+} else {
   byId('static-emblem').srcset = new URL('./' + categoryKey + '-static.svg', import.meta.url).href;
   byId('category-emblem').src = new URL('./' + categoryKey + '.svg', import.meta.url).href;
 }
@@ -178,10 +180,15 @@ for (const [key, id] of Object.entries({ monster: 'monster-rules', gebiete: 'are
 }
 if (isNpc) {
   document.title = 'GuessFiesta – NPCs';
-  document.querySelector('.intro').hidden = byId('play').hidden = document.querySelector('.board').hidden = true;
-  byId('npc-date').append(document.querySelector('.date-label'));
+  byId('category').textContent = 'NPCs';
+  byId('page-title').replaceChildren('Die NPCs ', element('br'), 'des Tages');
+  byId('description').textContent = 'Platziere drei NPCs auf ihren Stadtplänen. Ein Klick auf ein Feld zählt sofort als Tipp.';
+  byId('play').setAttribute('aria-label', 'NPCs platzieren');
+  form.hidden = true;
   byId('npc-game').hidden = false;
-  byId('npc-summary').append(byId('share-result'));
+  byId('board-title').textContent = 'Deine Runden';
+  attemptCount.textContent = '0 / ' + roundCount;
+  emptyBoard.textContent = 'Hier siehst du nach jedem Tipp den Abstand zum Ziel.';
   byId('guess-rules').hidden = true;
   document.querySelector('#rules summary').textContent = 'Wie platziere ich die NPCs?';
   const source = document.querySelector('.site-footer a');
@@ -618,6 +625,8 @@ async function start() {
 start().catch(error => {
   console.error(error);
   if (isNpc) {
+    emptyBoard.textContent = 'Das Tagesrätsel ist gerade nicht verfügbar.';
+    byId('npc-loading').classList.add('error');
     byId('npc-loading').textContent = 'NPC-Daten konnten nicht geladen werden. Lade die Seite erneut.';
     return;
   }

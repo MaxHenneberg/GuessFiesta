@@ -7,7 +7,7 @@ const valtaraSolution = 'https://static.wikia.nocookie.net/monsterag/images/0/09
 
 const byId = id => document.getElementById(id);
 
-function createGrid(npc, guess, select) {
+function createGrid(npc, guess, submit) {
   const grid = byId('npc-grid');
   const map = document.createElement('div');
   map.className = 'npc-map';
@@ -60,12 +60,7 @@ function createGrid(npc, guess, select) {
       } else if (cell === guess) {
         button.textContent = '●';
       }
-      button.onclick = () => {
-        activate(button);
-        grid.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
-        button.setAttribute('aria-pressed', 'true');
-        select(cell);
-      };
+      if (!guess) button.onclick = () => submit(cell);
       button.onkeydown = event => {
         const offsets = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
         if (!Object.hasOwn(offsets, event.key)) return;
@@ -83,11 +78,13 @@ function createGrid(npc, guess, select) {
 }
 
 export function playNpcs(rounds, placements, { portrait, save, complete }) {
-  const submit = byId('npc-submit');
   const next = byId('npc-next');
   const feedback = byId('npc-feedback');
   const name = byId('npc-name');
   const results = byId('npc-results');
+  const totalLabel = document.createElement('h2');
+  totalLabel.id = 'npc-total';
+  byId('win-summary').replaceChildren(totalLabel);
   byId('npc-loading').hidden = true;
   byId('npc-play').hidden = false;
 
@@ -97,7 +94,6 @@ export function playNpcs(rounds, placements, { portrait, save, complete }) {
     const index = reveal ? placements.length - 1 : placements.length;
     const npc = rounds[index];
     const guess = placements[index]?.cell;
-    let selected;
 
     byId('npc-round').textContent = 'Runde ' + (index + 1) + ' von ' + rounds.length;
     name.textContent = npc.name;
@@ -106,18 +102,22 @@ export function playNpcs(rounds, placements, { portrait, save, complete }) {
       ? portrait(npc, 'Symbol von ', 'npc-icon')
       : portrait(npc, 'Bild von '));
     createGrid(npc, guess, cell => {
-      selected = cell;
-      submit.disabled = false;
-      feedback.textContent = 'Dein Tipp: ' + cell;
+      if (placements.length !== index) return;
+      placements.push({ name: npc.name, city: npc.city, cell });
+      save(placements);
+      render();
+      feedback.focus();
+      if (!next.hidden) next.scrollIntoView({ block: 'nearest' });
     });
-    submit.hidden = Boolean(reveal);
-    submit.disabled = true;
     next.hidden = !reveal || finished;
     feedback.textContent = reveal
       ? 'Tipp ' + guess + ' · Ziel ' + npc.targets.join(' / ') + ' · ' + steps(distance(guess, npc.targets))
-      : 'Wähle ein Feld auf der Karte.';
+      : 'Je weniger Schritte zum Ziel, desto besser.';
 
-    byId('npc-summary').hidden = !placements.length;
+    byId('win').hidden = !placements.length;
+    byId('attempt-count').textContent = placements.length + ' / ' + rounds.length;
+    byId('empty-board').hidden = Boolean(placements.length);
+    results.hidden = !placements.length;
     results.replaceChildren();
     let total = 0;
     for (const [i, placement] of placements.entries()) {
@@ -130,17 +130,10 @@ export function playNpcs(rounds, placements, { portrait, save, complete }) {
       item.append(name, detail);
       results.append(item);
     }
-    byId('npc-total').textContent = (finished ? 'Ergebnis: ' : 'Zwischenstand: ') + steps(total)
+    totalLabel.textContent = (finished ? 'Ergebnis: ' : 'Zwischenstand: ') + steps(total)
       + (finished && total === 0 ? ' · Perfekt!' : '');
     if (finished) complete(placements);
 
-    submit.onclick = () => {
-      if (!selected || reveal) return;
-      placements.push({ name: npc.name, city: npc.city, cell: selected });
-      save(placements);
-      render();
-      feedback.focus();
-    };
     next.onclick = () => {
       if (!reveal || finished) return;
       placements[index].advanced = true;
