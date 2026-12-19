@@ -139,7 +139,8 @@ const categoryKey = isArea || isSkill || isNpc ? requested : 'monster';
 const finished = new Map();
 const restoring = new Map();
 const date = dayKey();
-const completeDay = setupStreak(date);
+const updateStreak = setupStreak(date);
+let starting = true;
 const storageKey = roundKey(categoryKey, date);
 const dateLabel = byId('puzzle-date');
 dateLabel.dateTime = date;
@@ -253,7 +254,9 @@ function showCategoryStatus(key, status) {
   }
 }
 
-function updateShare() {
+function updateResults() {
+  // Restore saved categories together so reloads never replay intermediate tiers.
+  if (!starting && !restoring.size) updateStreak(finished.keys());
   const ready = finished.has(categoryKey) && !restoring.size;
   byId('share-result').hidden = !ready;
   shareFallback.hidden = true;
@@ -269,7 +272,6 @@ function updateShare() {
 }
 
 function recordRound(key, puzzle, guesses, category) {
-  completeDay();
   if (key === 'npc') {
     const distances = guesses.map(({ cell }, i) => distance(cell, puzzle.rounds[i].targets));
     finished.set(key, { distances });
@@ -283,7 +285,7 @@ function recordRound(key, puzzle, guesses, category) {
     finished.set(key, { guesses, solved: status === 'solved', rows });
     showCategoryStatus(key, status);
   }
-  updateShare();
+  updateResults();
 }
 
 async function restoreCategoryStatus(key) {
@@ -292,7 +294,7 @@ async function restoreCategoryStatus(key) {
   restoring.set(key, request);
   finished.delete(key);
   showCategoryStatus(key, null);
-  updateShare();
+  updateResults();
   try {
     const round = await request;
     if (restoring.get(key) === request && round) recordRound(key, ...round);
@@ -301,7 +303,7 @@ async function restoreCategoryStatus(key) {
   } finally {
     if (restoring.get(key) === request) {
       restoring.delete(key);
-      updateShare();
+      updateResults();
     }
   }
 
@@ -623,4 +625,7 @@ start().catch(error => {
   showMessage(source + ' konnten nicht geladen werden. Lade die Seite erneut.', true);
   emptyBoard.textContent = 'Das Tagesrätsel ist gerade nicht verfügbar.';
   gameStatus.textContent = message.textContent;
+}).finally(() => {
+  starting = false;
+  if (!restoring.size) updateStreak(finished.keys());
 });
