@@ -1,6 +1,7 @@
 import { gameSuffix, guessCode, resultLabel } from './result-link.js';
 import { formatDate, hintTable } from './result-markup.js';
 import { categories, categoryLabel, readDay, steps } from './day-result.js';
+import { dayLabel, flameNames } from './streak.js';
 import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses, variantDetail } from './round.js';
 
 const shared = document.getElementById('shared-result');
@@ -14,6 +15,14 @@ if (day) {
   date.hidden = false;
   date.dateTime = day.date;
   date.textContent = formatDate.format(new Date(day.date + 'T12:00:00Z'));
+  if (day.streak) {
+    const streak = document.getElementById('result-streak');
+    streak.dataset.tier = day.tier;
+    streak.querySelector('svg > use').setAttribute('href', '#flame-' + day.tier);
+    streak.querySelector('strong').textContent = dayLabel(day.streak) + ' in Serie';
+    streak.querySelector('span').textContent = 'Flammenstufe ' + flameNames[day.tier];
+    streak.hidden = false;
+  }
   const count = document.createElement('p');
   count.className = 'result-count';
   count.textContent = day.results.size + ' von ' + categories.length + ' Kategorien geteilt';

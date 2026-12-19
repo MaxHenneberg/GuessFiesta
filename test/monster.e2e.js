@@ -136,6 +136,7 @@ test('six misses lock the round and unlock the other player’s guesses across t
   await expect(list.first()).toContainText(/Orkjäger.*Level 69.*Kristallschloss/);
   await expect(list.last()).toHaveText('Schatten');
   await expect(result.locator('.result-score')).toHaveText('Nicht gelöst nach 6 Versuchen.');
+  await expect(result.locator('#result-streak strong')).toHaveText('1 Tag in Serie');
   expect(await result.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   // Simulate a different viewer playing in the same browser, leaving the link open.
@@ -152,6 +153,7 @@ test('six misses lock the round and unlock the other player’s guesses across t
   await result.goto(link.replace('2026-04-06', '2026-04-05'));
   await expect(list).toHaveCount(0);
   await result.goto(new URL('ergebnis/monster.html?r=v1.2026-04-06.8f', page.url()).href);
+  await expect(result.locator('#result-streak')).toBeHidden();
   await result.locator('summary').click();
   await expect(result.getByRole('rowheader')).toHaveText(['1', '2']);
   await expect(result.locator('.result-score')).toHaveText('Gelöst in 2 Versuchen.');
@@ -328,7 +330,7 @@ test('Discord copies only the link and Twitter keeps its prefilled text', async 
   expect(link).toBe(resultUrl.href);
   expect(link).not.toMatch(/\s|🟥|🟩|Schnecke|Magmaton/u);
   expect(resultUrl.searchParams.get('r')).toBe('v2.2026-04-06.w8f.1s3i5p9.1aj5378');
-  if (resultUrl.origin !== new URL(page.url()).origin) expect(resultUrl.searchParams.get('card')).toBe('4');
+  if (resultUrl.origin !== new URL(page.url()).origin) expect(resultUrl.searchParams.get('card')).toBe('5');
 
   await page.context().route(/^https:\/\/x\.com\/intent\/tweet\?/, route =>
     route.fulfill({ contentType: 'text/html', body: '<title>Twitter/X test composer</title>' }));

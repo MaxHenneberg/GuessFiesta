@@ -18,7 +18,7 @@ jobs:
     name: Unit and browser integration tests
     runs-on: ubuntu-latest
     env:
-      RESULT_SHARE_V2_ENDPOINT: ${{ vars.RESULT_SHARE_V2_ENDPOINT }}
+      RESULT_SHARE_ENDPOINT: ${{ vars.RESULT_SHARE_ENDPOINT }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
       - uses: actions/checkout@v4

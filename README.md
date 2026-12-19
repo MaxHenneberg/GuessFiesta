@@ -48,7 +48,7 @@ Die Zielart in `src/skill-targets.js` beschreibt die Hauptwirkung auf Rang 1. Zu
 - **Gruppe** betrifft das eigene Team, auch bei begrenztem Radius.
 - **Beschwörung** ruft Kreaturen herbei.
 
-Neue Skill-Ergebnisse nutzen die lokale Pages-Ergebnisseite mit `hinweis=zielart`. Alte Links ohne Kennzeichnung behalten die Spalte „Buchstaben“. Der bisherige externe Ergebnisdienst kennt nur das alte Hinweisschema.
+Neue einzelne Skill-Ergebnisse nutzen die Pages-Ergebnisseite mit `hinweis=zielart`. Alte Links ohne Kennzeichnung behalten die Spalte „Buchstaben“.
 
 Der Bildhinweis zeigt das Wiki-Symbol des gesuchten Skills mit zunächst 4 × 4 Pixeln. Nach jedem neuen Fehlversuch wächst die Auflösung über 6, 9, 14 und 21 auf 34 Pixel pro Seite. Beim Lösen ist sofort das vollständige Bild sichtbar. Beim Neuladen bestimmen die gespeicherten Tipps den Fortschritt. Fällt die reguläre Tageswahl auf einen Skill ohne Bild, wird für diesen Tag deterministisch ein Skill mit Bild ausgewählt. Ein CDN-Ausfall ändert die Lösung nicht.
 
@@ -84,7 +84,9 @@ Die GitHub-Pages-Veröffentlichung verwendet das getestete Build-Artefakt. Die P
 
 Nach einer abgeschlossenen Runde lässt sich das Ergebnis direkt ansehen oder über Discord und X teilen. Die Übersicht zeigt für alle vier Kategorien das geteilte Ergebnis oder „Nicht geteilt“. Jede geteilte Kategorie lässt sich unabhängig aufklappen. Die Spielstände des Empfängers dienen ausschließlich zum Freischalten der Tipps für die jeweilige Kategorie.
 
-Bei mehreren abgeschlossenen Kategorien oder einem NPC-Ergebnis enthält der Link zu `ergebnis/tag.html` den Stand dieses Tages beim Teilen. Er nutzt die kompakten v2-Muster und Tippkennungen sowie für NPCs nur die drei Abstände, ohne Namen oder Koordinaten. Diese Links öffnen GitHub Pages direkt mit einer allgemeinen Linkkarte, da der bisherige Ergebnisdienst nur ein einzelnes Rätsel weiterleitet. Die Kategorie, aus der geteilt wurde, bestimmt das Ziel von „Selbst spielen“.
+Alle neuen Ergebnislinks enthalten die Tages-Serie (`streak`) und die Flammenstufe (`tier`) beim Teilen. Die Linkkarte und die Ergebnisansicht zeigen diesen Stand auch später beim Öffnen. Die Werte stammen aus dem Browser und sind nicht verifiziert. Der persönliche Verlauf bleibt lokal. Alte Links ohne Serienangabe funktionieren weiterhin und blenden die Serie aus.
+
+Bei mehreren abgeschlossenen Kategorien oder einem NPC-Ergebnis enthält der Link zu `ergebnis/tag.html` den Stand dieses Tages beim Teilen. Er nutzt die kompakten v2-Muster und Tippkennungen sowie für NPCs nur die drei Abstände, ohne Namen oder Koordinaten. Die Kategorie, aus der geteilt wurde, bestimmt das Ziel von „Selbst spielen“.
 
 Einzelne Ergebnislinks (v2) enthalten das Rätseldatum, den Ausgang, das rot-grüne Hinweismuster und eine kompakte Kennung pro Tipp. Erst wenn das gleiche Rätsel (Kategorie, Datum und Vorschau) in diesem Browser gelöst oder gescheitert ist, zeigt die Ergebnisseite die Tipps in Spielreihenfolge samt Varianten. Ohne lokalen Abschluss bleibt das Muster anonym. Das ist ein Spoilerschutz in der Oberfläche. Die Kennungen sind nicht verschlüsselt. Alte v1-Links enthalten keine Tippkennungen und zeigen weiterhin nur das Muster.
 
@@ -92,8 +94,10 @@ Nach dem Abschluss kopiert **Discord-Link kopieren** die Adresse zum Einfügen i
 
 Der Build erzeugt pro Kategorie die alte statische Ergebnisseite sowie je eine Variante pro Ausgang unter `ergebnis/`. So enthalten die Linkkarten auf GitHub Pages die Kategorie, den Punktestand und das GuessFiesta-Logo, ohne Tipps zu verraten.
 
-Der Fetch-Handler unter worker/index.js erzeugt die Ergebnisseite und die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter /preview.png zeigt das GuessFiesta-Logo und die roten und grünen Felder aus dem Ergebnislink. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
+Der Fetch-Handler unter `worker/index.js` erzeugt die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter `/preview.png` zeigt die Flamme, die Tages-Serie und den Stand der vier Kategorien. Für alte Links ohne Serie bleibt das rot-grüne Raster erhalten. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
 Nach Änderungen an `favicon.png` mit installiertem Playwright-Chromium einmal `node scripts/build-preview-brand.mjs` ausführen. Das Skript erzeugt `worker/preview-brand.js` mit dem Icon und dem Schriftzug. Für neue Link- und Bildadressen danach `shareCardRevision` in `src/result-link.js` erhöhen. Bereits verschickte Links zum Ergebnisdienst funktionieren weiterhin.
 
-Für dynamische Karten zuerst den aktualisierten Worker veröffentlichen. Danach die GitHub-Actions-Repositoryvariable `RESULT_SHARE_V2_ENDPOINT` auf dessen HTTPS-Adresse setzen und die Seite neu bauen. Der frühere `RESULT_SHARE_ENDPOINT` unterstützt nur v1 und wird für neue Links nicht verwendet. Bei v2 leitet der Worker Browser auf die zugehörige Ergebnisseite auf GitHub Pages weiter, damit sie den lokalen Spielstand prüfen kann. Der optionale Parameter `p` wählt dabei die PR-Vorschau. Bestehende v1-Karten und -Ergebnisse funktionieren weiterhin direkt beim Worker.
+Nach Änderungen an Logo, Kategorie- oder Flammensymbolen mit `node scripts/build-day-card.mjs` die eingebetteten Grafiken in `worker/day-art.js` erneuern und `dayCardRevision` in `src/day-result.js` erhöhen.
+
+Für dynamische Karten zuerst den aktualisierten Worker veröffentlichen. Danach die GitHub-Actions-Repositoryvariable `RESULT_SHARE_ENDPOINT` auf dessen HTTPS-Adresse setzen und die Seite neu bauen. Ohne Konfiguration öffnen die Links direkt die statischen Pages-Seiten mit allgemeinen Linkkarten. Bei neuen Links und v2 leitet der Worker Browser auf die zugehörige Ergebnisseite auf GitHub Pages weiter, damit sie den lokalen Spielstand prüfen kann. Der optionale Parameter `p` wählt dabei die PR-Vorschau. Bestehende v1-Karten und -Ergebnisse funktionieren weiterhin direkt beim Worker.
