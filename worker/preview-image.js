@@ -1,4 +1,6 @@
 import { brandColors, brandHeight, brandRuns, brandWidth } from './preview-brand.js';
+import { palette as dayPalette, sheet, sprites } from './day-art.js';
+import { categories } from '../src/day-result.js';
 
 export const previewWidth = 1200;
 export const previewHeight = 600;
@@ -104,18 +106,53 @@ function pngChunk(type, bytes) {
   return chunk;
 }
 
-export async function renderPreviewImage(rows) {
+export function renderPreviewImage(rows) {
+  return encodePng(renderRows(rows), [...paletteEntries, ...brandColors]);
+}
+
+export async function renderDayImage({ results, streak, tier }) {
+  const stream = new Blob([Uint8Array.from(atob(sheet), c => c.charCodeAt(0))]).stream();
+  const art = new Uint8Array(await new Response(stream.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  const pixels = new Uint8Array(stride * previewHeight);
+  function draw(name, x, y) {
+    const [offset, width, height] = sprites[name];
+    for (let row = 0; row < height; row++) {
+      const start = offset + row * width;
+      pixels.set(art.subarray(start, start + width), (y + row) * stride + 1 + x);
+    }
+  }
+  draw('card', 0, 0);
+  draw('flame' + tier, 100, 134);
+  const digits = String(streak);
+  [...digits].forEach((n, i) => draw('count' + n, 260 - digits.length * 36 + i * 72, 366));
+  draw(streak === 1 ? 'day' : 'days', 80, 477);
+  for (const [i, key] of categories.entries()) {
+    const result = results.get(key);
+    const y = 111 + i * 126;
+    if (result && key === 'npc') {
+      const total = String(result.total);
+      const x = result.total === 1 ? 972 : 948;
+      [...total].forEach((n, index) => draw('step' + n, x - 12 - (total.length - index) * 27, y - 22));
+      draw(result.total === 1 ? 'single' : 'plural', x, y - 22);
+    } else {
+      draw(!result ? 'missing' : result.solved ? 'win' + result.rows.length : 'loss', 818, y - 29);
+    }
+  }
+  return encodePng(pixels, dayPalette);
+}
+
+async function encodePng(pixels, palette) {
   const ihdr = new Uint8Array(13);
   const header = new DataView(ihdr.buffer);
   header.setUint32(0, previewWidth);
   header.setUint32(4, previewHeight);
   ihdr.set([8, 3], 8); // Eight-bit indexed color.
-  const compressed = new Blob([renderRows(rows)]).stream().pipeThrough(new CompressionStream('deflate'));
+  const compressed = new Blob([pixels]).stream().pipeThrough(new CompressionStream('deflate'));
   const idat = new Uint8Array(await new Response(compressed).arrayBuffer());
   return new Blob([
     Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10),
     pngChunk('IHDR', ihdr),
-    pngChunk('PLTE', Uint8Array.from([...paletteEntries, ...brandColors].flat())),
+    pngChunk('PLTE', Uint8Array.from(palette.flat())),
     pngChunk('IDAT', idat),
     pngChunk('IEND', new Uint8Array()),
   ], { type: 'image/png' });

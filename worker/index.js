@@ -1,6 +1,8 @@
-import { gameSuffix, readResultLink, resultCategories, resultLabel, shareCardRevision } from '../src/result-link.js';
+import { gameSuffix, maxAttempts, resultCategories, resultLabel, shareCardRevision } from '../src/result-link.js';
 import { resultMarkup } from '../src/result-markup.js';
-import { previewHeight, previewWidth, renderPreviewImage } from './preview-image.js';
+import { categories, categoryLabel, dayCardRevision, readDay, steps } from '../src/day-result.js';
+import { dayLabel, flameNames } from '../src/streak.js';
+import { previewHeight, previewWidth, renderDayImage, renderPreviewImage } from './preview-image.js';
 
 const game = 'https://maxhenneberg.github.io/GuessFiesta/';
 const invalidLink = 'Dieser Ergebnislink ist ungültig oder unvollständig.';
@@ -13,17 +15,12 @@ function gameLink(url) {
   return game;
 }
 
-function socialMetadata(url, result, label) {
-  const socialTitle = 'GuessFiesta · ' + label;
-  const alt = socialTitle + '. ' + resultLabel(result) +
-    ' Grüne Felder zeigen Treffer, rote Felder Abweichungen.';
-  const image = new URL('/preview.png', url.origin);
-  image.searchParams.set('r', url.searchParams.get('r'));
-  image.searchParams.set('card', shareCardRevision);
+function socialMetadata(image, socialTitle, alt, description = '') {
   const imageUrl = image.href.replaceAll('&', '&amp;');
 
   return `<meta property="og:type" content="rich">
   <meta property="og:title" content="${socialTitle}">
+  ${description ? '<meta property="og:description" content="' + description + '">' : ''}
   <meta property="og:image" content="${imageUrl}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="${previewWidth}">
@@ -35,13 +32,51 @@ function socialMetadata(url, result, label) {
   <meta name="twitter:image:alt" content="${alt}">`;
 }
 
-function documentFor(url, result, category) {
+function overviewMetadata(url, day, page, home) {
+  const { streak, tier, results } = day;
+  const title = 'GuessFiesta · ' + dayLabel(streak) + ' in Serie · ' + flameNames[tier];
+  const description = categories.map(key => {
+    const round = results.get(key);
+    const score = !round ? 'nicht geteilt' : key === 'npc' ? steps(round.total)
+      : round.solved ? round.rows.length + '/' + maxAttempts : 'nicht gelöst';
+    return categoryLabel(key) + ' ' + score;
+  }).join(' · ');
+  // Forward only the validated snapshot. Keep the preview number out of image cache keys.
+  const details = new URL('ergebnis/' + page + '.html', home);
+  const params = page === 'tag' ? ['tag', 'von', ...categories] : ['r'];
+  for (const key of [...params, 'streak', 'tier']) {
+    if (url.searchParams.has(key)) details.searchParams.set(key, url.searchParams.get(key));
+  }
+  if (page === 'skill') details.searchParams.set('hinweis', 'zielart');
+  const image = new URL('/preview.png', url.origin);
+  image.search = details.search;
+  if (page !== 'tag') image.searchParams.set('kategorie', page);
+  image.searchParams.set('card', dayCardRevision);
+  return {
+    details: details.href.replaceAll('&', '&amp;'),
+    markup: socialMetadata(image, title, title + '. ' + description, description),
+    content: '<p class="result-score">' + title + '</p><p>' + description + '</p>',
+  };
+}
+
+function legacyMetadata(url, result, label) {
+  const socialTitle = 'GuessFiesta · ' + label;
+  const alt = socialTitle + '. ' + resultLabel(result) +
+    ' Grüne Felder zeigen Treffer, rote Felder Abweichungen.';
+  const image = new URL('/preview.png', url.origin);
+  image.searchParams.set('r', url.searchParams.get('r'));
+  image.searchParams.set('card', shareCardRevision);
+  return socialMetadata(image, socialTitle, alt);
+}
+
+function documentFor(url, result, category, crawler) {
   const home = gameLink(url);
-  const { label } = resultCategories[category];
-  const play = home + gameSuffix(category);
+  const overview = result?.streak ? overviewMetadata(url, result, category, home) : null;
+  const label = overview ? 'Tagesübersicht' : resultCategories[category].label;
+  const play = home + gameSuffix(result?.source ?? category);
   // Only the Pages origin can read the viewer's saved round. Keep legacy results standalone.
-  const details = result?.codes ? home + 'ergebnis/' + category + '.html?r=' + encodeURIComponent(url.searchParams.get('r')) : '';
-  const title = result ? 'Geteiltes ' + label + '-Ergebnis' : 'Ungültiger Ergebnislink';
+  const details = overview?.details ?? (result?.codes ? home + 'ergebnis/' + category + '.html?r=' + encodeURIComponent(url.searchParams.get('r')) : '');
+  const title = overview ? 'Geteilte Tagesübersicht' : result ? 'Geteiltes ' + label + '-Ergebnis' : 'Ungültiger Ergebnislink';
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -49,8 +84,8 @@ function documentFor(url, result, category) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080e27">
   <meta name="robots" content="noindex">
-  ${result ? socialMetadata(url, result, label) : ''}
-  ${details ? '<meta http-equiv="refresh" content="0;url=' + details + '">' : ''}
+  ${result ? overview?.markup ?? legacyMetadata(url, result, label) : ''}
+  ${details && !crawler ? '<meta http-equiv="refresh" content="0;url=' + details + '">' : ''}
   <title>${title} · GuessFiesta</title>
   <link rel="icon" href="${home}favicon.png" type="image/png">
   <link rel="stylesheet" href="${home}styles.css">
@@ -66,7 +101,7 @@ function documentFor(url, result, category) {
     <section class="play result-panel" aria-labelledby="result-title">
       <p class="category">${label}</p>
       <h1 id="result-title">Geteiltes Ergebnis</h1>
-      ${result ? resultMarkup(result, category) : '<p id="invalid-result">' + invalidLink + '</p>'}
+      ${result ? overview?.content ?? resultMarkup(result, category) : '<p id="invalid-result">' + invalidLink + '</p>'}
       <a class="result-action" href="${details || play}">${details ? 'Ergebnis öffnen' : 'Selbst spielen'} <span aria-hidden="true">→</span></a>
     </section>
   </main>
@@ -81,7 +116,7 @@ async function servePreview(result, head) {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     });
   }
-  return new Response(head ? null : await renderPreviewImage(result.rows), {
+  return new Response(head ? null : result.streak ? await renderDayImage(result) : await renderPreviewImage(result.rows), {
     headers: {
       'Content-Type': 'image/png',
       'Cache-Control': 'public, max-age=86400, no-transform',
@@ -103,16 +138,20 @@ export default {
       });
     }
     // Older monster links have no category. Reject ambiguous links rather than mislabeling a card.
-    const categories = url.searchParams.getAll('kategorie');
-    const category = categories[0] ?? 'monster';
-    const valid = categories.length <= 1 && Object.hasOwn(resultCategories, category);
-    const result = valid ? readResultLink(url) : null;
+    const keys = url.searchParams.getAll('kategorie');
+    const multi = url.searchParams.has('tag');
+    const category = multi ? 'tag' : keys[0] ?? 'monster';
+    const valid = multi ? !keys.length : keys.length <= 1 && Object.hasOwn(resultCategories, category);
+    const day = valid ? readDay(url, category) : null;
+    const result = day?.streak ? day : multi ? null : day?.results.get(category);
     if (url.pathname === '/preview.png') return servePreview(result, head);
-    return new Response(head ? null : documentFor(url, result, valid ? category : 'monster'), {
+    const crawler = /Discordbot|Twitterbot/i.test(request.headers.get('user-agent'));
+    return new Response(head ? null : documentFor(url, result, result ? category : 'monster', crawler), {
       status: result ? 200 : 400,
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'no-store, no-transform',
+        'Vary': 'User-Agent',
         'Content-Security-Policy': "default-src 'none'; style-src https://maxhenneberg.github.io; img-src https://maxhenneberg.github.io; base-uri 'none'; frame-ancestors 'none'",
         'Referrer-Policy': 'no-referrer',
         'X-Content-Type-Options': 'nosniff',
