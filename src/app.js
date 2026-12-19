@@ -6,6 +6,7 @@ import { shareEndpoint } from './result-config.js';
 import { categories as tabs, categoryLabel, dayLink, readDay } from './day-result.js';
 import { dayIntent } from './social-share.js';
 import { distance, restorePlacements, roundCount } from './npc.js';
+import { setupStreak } from './streak-view.js';
 
 const categories = {
   monster: {
@@ -138,6 +139,8 @@ const categoryKey = isArea || isSkill || isNpc ? requested : 'monster';
 const finished = new Map();
 const restoring = new Map();
 const date = dayKey();
+const updateStreak = setupStreak(date);
+let starting = true;
 const storageKey = roundKey(categoryKey, date);
 const dateLabel = byId('puzzle-date');
 dateLabel.dateTime = date;
@@ -251,7 +254,9 @@ function showCategoryStatus(key, status) {
   }
 }
 
-function updateShare() {
+function updateResults() {
+  // Restore saved categories together so reloads never replay intermediate tiers.
+  if (!starting && !restoring.size) updateStreak(finished.keys());
   const ready = finished.has(categoryKey) && !restoring.size;
   byId('share-result').hidden = !ready;
   shareFallback.hidden = true;
@@ -280,7 +285,7 @@ function recordRound(key, puzzle, guesses, category) {
     finished.set(key, { guesses, solved: status === 'solved', rows });
     showCategoryStatus(key, status);
   }
-  updateShare();
+  updateResults();
 }
 
 async function restoreCategoryStatus(key) {
@@ -289,7 +294,7 @@ async function restoreCategoryStatus(key) {
   restoring.set(key, request);
   finished.delete(key);
   showCategoryStatus(key, null);
-  updateShare();
+  updateResults();
   try {
     const round = await request;
     if (restoring.get(key) === request && round) recordRound(key, ...round);
@@ -298,7 +303,7 @@ async function restoreCategoryStatus(key) {
   } finally {
     if (restoring.get(key) === request) {
       restoring.delete(key);
-      updateShare();
+      updateResults();
     }
   }
 
@@ -324,6 +329,25 @@ for (const key of tabs) {
 window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload();
 });
+
+// A suspended tab can miss the timer. Guard both keyboard and pointer submissions.
+function checkDay(event) {
+  if (date === dayKey()) return;
+  event?.preventDefault();
+  event?.stopImmediatePropagation();
+  location.reload();
+}
+window.addEventListener('focus', checkDay);
+document.addEventListener('visibilitychange', checkDay);
+document.addEventListener('submit', checkDay, true);
+document.addEventListener('click', checkDay, true);
+function nextHour() {
+  checkDay();
+  // Berlin midnight always falls on a UTC hour, even on clock-change days.
+  setTimeout(nextHour, 3600000 - Date.now() % 3600000);
+}
+nextHour();
+
 window.addEventListener('storage', event => {
   if (event.key === storageKey || event.key === null) location.reload();
   else for (const key of tabs) {
@@ -601,4 +625,7 @@ start().catch(error => {
   showMessage(source + ' konnten nicht geladen werden. Lade die Seite erneut.', true);
   emptyBoard.textContent = 'Das Tagesrätsel ist gerade nicht verfügbar.';
   gameStatus.textContent = message.textContent;
+}).finally(() => {
+  starting = false;
+  if (!restoring.size) updateStreak(finished.keys());
 });

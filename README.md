@@ -4,6 +4,16 @@ GuessFiesta ist ein tägliches Rätsel über Fiesta Online. In der Kategorie Mon
 
 Monster, Gebiete und Skills haben jeweils sechs Versuche. Ungültige und wiederholte Tipps zählen nicht. Nach einem Treffer oder sechs Fehlversuchen zeigt das Spiel die Lösung und markiert die Kategorie als „Gelöst“ oder „Gescheitert“. Die erste gültige Lösung innerhalb der ersten sechs unterschiedlichen Tipps zählt auch beim Einlesen alter Spielstände.
 
+## Tages-Serie
+
+Eine abgeschlossene Kategorie pro Berliner Kalendertag erhält die Serie. Ein Treffer, sechs verschiedene gültige Fehlversuche oder drei bestätigte NPC-Platzierungen zählen gleich viel. Weitere Abschlüsse am selben Tag zählen nicht doppelt. Das Öffnen fremder Ergebnisse und angefangene Runden zählen nicht.
+
+Die Flamme im Titel öffnet den Rekord und die letzten sieben Tage. Sie leuchtet, sobald der heutige Tag zählt. Nach jeweils sieben Spieltagen in einer Serie erhältst du einen Serienschutz (maximal einen). Er überbrückt automatisch den nächsten verpassten Tag, ohne den Zähler zu erhöhen. Weitere Lücken ohne Schutz beenden die Serie. Der Rekord bleibt erhalten.
+
+Jede weitere abgeschlossene Kategorie erhöht die Flammenstufe für diesen Tag. Die Reihenfolge spielt keine Rolle. Ohne Abschluss bleibt die Flamme grau. Ein Abschluss ergibt **Feuer**, zwei ergeben **Gold**, drei **Emerald** und alle vier **Diamond**. Die Wochenübersicht zeigt die jeweils erreichte Flamme. Um Mitternacht in Berlin beginnt die Flamme wieder in Grau.
+
+Die Serie bleibt lokal in diesem Browser, getrennt nach Vorschau und Produktion. Pro Datum speichert die App unter dem Rundenschlüssel mit Kategorie `streak` eine `1` für einen Abschluss. Der Schlüssel `flame` enthält die abgeschlossenen Kategorien. Ältere Spielstände prüft die App anhand der heutigen Kataloge und der jeweiligen Tageslösung. Bleibt die genaue Stufe eines früheren Spieltags unbekannt, erscheint ein Häkchen. Nur angefangene ältere Tage erhalten eine `0`, damit sie nicht bei jedem Aufruf erneut geprüft werden. Beim Löschen der Websitedaten gehen auch die Serie und der Rekord verloren.
+
 ## Monster
 
 Im Monsterrätsel entfallen Varianten mit einem Fundort aus der [Liste der Kingdom Quests](https://fiesta-online.fandom.com/de/wiki/Kingdom_Quests). Gleichnamige reguläre Monster und Einträge ohne bekannten Fundort bleiben spielbar. Die 738 CSV-Zeilen ergeben nach Ausschluss von Questmonstern und Leveln über 100 sowie Zusammenfassung eines Duplikats 446 auswählbare Varianten. Die Gebietsauswertung verwendet weiterhin die vollständige CSV.

@@ -40,7 +40,7 @@ export function outcome(guesses, answer) {
   return guesses.length >= maxAttempts ? 'failed' : null;
 }
 
-let monsters;
+let monsters, npcs, skills, areas;
 async function loadTable(name) {
   const response = await fetch(new URL('../data/' + name + '.csv', import.meta.url));
   if (!response.ok) throw new Error('Daten konnten nicht geladen werden.');
@@ -50,14 +50,16 @@ async function loadTable(name) {
 export async function loadPuzzle(category, date) {
   if (category === 'npc') {
     const { dailyNpcs, parseNpcs } = await import('./npc.js');
-    return { rounds: dailyNpcs(parseNpcs(await loadTable('npc')), date) };
+    npcs ??= loadTable('npc').then(parseNpcs);
+    return { rounds: dailyNpcs(await npcs, date) };
   }
   if (category === 'skill') {
     const { skillCategory } = await import('./skill.js');
-    return skillCategory.catalog(await loadTable('skills'), date);
+    skills ??= loadTable('skills');
+    return skillCategory.catalog(await skills, date);
   }
   monsters ??= loadTable('monster').then(parseMonsters);
   if (category === 'monster') return createMonsterPuzzle(await monsters, date);
-  const catalog = createAreaCatalog(await monsters);
-  return { ...catalog, answer: dailyAnswer(catalog.entries, date, category) };
+  areas ??= createAreaCatalog(await monsters);
+  return { ...areas, answer: dailyAnswer(areas.entries, date, category) };
 }
