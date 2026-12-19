@@ -694,6 +694,22 @@ button:active:enabled, .result-action:active { filter: brightness(.84); transfor
 .overview h1 { margin: .25rem 0; font-size: clamp(1.42rem, 5vw, 1.8rem); }
 .overview time, .result-count { font-size: .9rem; color: #d3ddff; }
 .result-count { margin-bottom: 1.1rem; }
+#result-streak:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .875rem;
+  margin: .85rem auto .7rem;
+  padding: .6rem .25rem;
+  background: linear-gradient(90deg, transparent, var(--shade), transparent);
+  text-align: left;
+}
+#result-streak svg {
+  width: 2.8rem;
+  filter: drop-shadow(0 0 .45rem color-mix(in srgb, var(--glow) 45%, transparent));
+}
+#result-streak strong { display: block; color: var(--light); font-size: clamp(1.15rem, 5vw, 1.55rem); }
+#result-streak span { font-size: .9rem; }
 .result-row {
   border-radius: .6rem;
   border: 1px solid #546899;

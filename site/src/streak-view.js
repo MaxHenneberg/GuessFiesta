@@ -2,10 +2,9 @@ import { categories } from './day-result.js';
 import { restorePlacements, roundCount } from './npc.js';
 import { validDate } from './result-link.js';
 import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses } from './round.js';
-import { completedCategories, flameNames, streakFor } from './streak.js';
+import { completedCategories, dayLabel, flameNames, streakFor } from './streak.js';
 
 const byId = id => document.getElementById(id);
-const dayLabel = n => n + (n === 1 ? ' Tag' : ' Tage');
 const weekday = new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC', weekday: 'short' });
 
 function readFlame(saved) {
@@ -130,11 +129,13 @@ export function setupStreak(today) {
   const levels = byId('streak-levels');
   levels.append(...flameNames.slice(1).map((name, i) => levelTile(name, i + 1)));
 
+  let snapshot;
   function render() {
     const { current, best, freeze, week, done } = streakFor(played, today);
     const count = dayLabel(current);
     const status = done ? 'Heute geschafft!' : 'Heute noch offen';
     const tier = flames.get(today)?.length ?? 0;
+    snapshot = { current, tier };
     const progress = done && !tier ? 'Flammenstufe unbekannt'
       : (tier ? flameNames[tier] + ' · ' : '') + tier + ' von ' + categories.length + ' Kategorien';
     for (const target of [button, dialog]) {
@@ -176,7 +177,7 @@ export function setupStreak(today) {
     if (event.key === flamePrefix + today) updateStreak(readFlame(event.newValue));
   });
   render();
-  restoreHistory(keys, today, checked, save).then(unavailable => {
+  const ready = restoreHistory(keys, today, checked, save).then(unavailable => {
     if (unavailable) storage.textContent = 'Einige frühere Spielstände konnten nicht geprüft werden.';
     render();
   });
@@ -192,5 +193,5 @@ export function setupStreak(today) {
       for (const animation of button.querySelector('svg').getAnimations()) animation.currentTime = 0;
     }
   }
-  return updateStreak;
+  return { ready, updateStreak, get snapshot() { return snapshot; } };
 }

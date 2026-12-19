@@ -1,1 +1,1 @@
-export const shareEndpoint = new URLSearchParams(location.search).get('kategorie') === 'skill' ? '' : "";
+export const shareEndpoint = "https://guessfiesta-ergebnislink.yummyhome256.chatgpt.site";
