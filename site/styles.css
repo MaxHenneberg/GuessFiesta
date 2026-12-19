@@ -415,7 +415,7 @@ h1 {
 .clue-progress .lit { background: #ffda7c; border-color: #fff7c0; box-shadow: 0 0 5px #ffda7c; }
 
 #guess-form { position: relative; padding-bottom: .75rem; }
-#guess-form > label, .board-heading {
+.play-heading, .board-heading {
   display: block;
   padding: .32rem .75rem;
   text-align: center;
@@ -686,8 +686,6 @@ button:active:enabled, .result-action:active { filter: brightness(.84); transfor
   text-underline-offset: .2em;
 }
 #share-preview:hover { color: #fff6cf; }
-#npc-summary .share-result { margin-top: .75rem; }
-#npc-results li { flex-wrap: wrap; }
 
 .overview { margin-top: 6px; padding: 1.35rem clamp(.5rem, 3vw, 1.75rem); }
 .overview .result-panel { background: none; padding: 0; border: 0; }
@@ -945,21 +943,19 @@ summary.result-heading:hover, summary.result-heading:focus-visible { background:
 }
 
 /* NPC city maps have numbers across the top and letters down the side. */
-#npc-game {
+#npc-loading { padding-bottom: .75rem; }
+#npc-play {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(51%, clamp(375px, 64vh, 37rem));
-  grid-template-rows: auto auto auto auto;
-  align-content: center;
-  gap: 1.15rem 2rem;
-  padding: clamp(16px, 2.5vw, 2rem);
-  background: radial-gradient(ellipse at 12% 0, #243e94, transparent 62%), #0b1230;
+  grid-template-columns: minmax(0, 1fr) min(51%, clamp(310px, 44vh, 30rem));
+  grid-template-rows: 1fr 1fr;
+  gap: 1rem 2rem;
+  max-width: 56rem;
+  margin: auto;
+  padding: .875rem var(--gutter);
 }
-#npc-play { display: contents; }
-#npc-header { align-self: end; }
-#npc-title { margin-bottom: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); }
-.npc-profile { display: flex; align-items: center; gap: 1rem; }
+.npc-profile { container-type: inline-size; align-self: end; display: flex; align-items: center; gap: 1rem; }
 #npc-portrait .portrait {
-  width: clamp(76px, 11vw, 8rem);
+  width: min(26cqi, 8rem);
   height: auto;
   aspect-ratio: 1;
   border: 2px solid transparent;
@@ -968,12 +964,12 @@ summary.result-heading:hover, summary.result-heading:focus-visible { background:
 }
 #npc-portrait .npc-icon img { width: min(60%, 52px); height: min(60%, 52px); image-rendering: pixelated; }
 #npc-round { font-size: .86rem; color: var(--muted); }
-#npc-name { font-size: 1.38rem; line-height: 1.18; margin-block: .2rem; }
+#npc-name { font-size: clamp(1.05rem, 6cqi, 1.38rem); line-height: 1.18; margin: .2rem 0; }
 #npc-city { color: var(--accent); font-weight: bold; }
 #npc-grid {
   --axis: clamp(20px, 2.4vw, 1.55rem);
   grid-column: 2;
-  grid-row: 1 / 5;
+  grid-row: 1 / 3;
   align-self: center;
   position: relative;
   display: grid;
@@ -1038,35 +1034,37 @@ summary.result-heading:hover, summary.result-heading:focus-visible { background:
   background: #192f99d9;
   box-shadow: inset 0 0 0 3px var(--accent);
 }
-#npc-grid button[aria-pressed=true]:enabled::before { content: '●'; }
 #npc-grid button.npc-target {
   background: #045434dd;
   box-shadow: inset 0 0 0 3px var(--match);
   font-size: 1.15rem;
 }
-.npc-actions { display: grid; gap: .75rem; align-content: center; justify-items: start; }
-.npc-actions button:disabled { filter: grayscale(.85); opacity: .78; }
-#npc-feedback { color: #e6ecff; }
-#npc-summary { border-top: 1px solid var(--line); padding-top: .75rem; }
-#npc-total { font-size: 1.12rem; color: var(--accent); }
-#npc-results { padding: 0; margin: .25rem 0 0; font-size: .88rem; }
-#npc-results li { display: flex; justify-content: space-between; gap: .5rem; padding-block: .18rem; }
-#npc-results span { white-space: nowrap; color: var(--muted); }
+.npc-actions { display: grid; gap: .75rem; align-content: start; justify-items: start; }
+#npc-feedback { color: var(--muted); }
+#npc-total { color: var(--accent); }
+#npc-results { padding: 0; margin: 0; font-size: .9rem; }
+#npc-results li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  padding: .625rem clamp(12px, 3vw, 3rem);
+  border-bottom: 1px solid #343e64;
+  color: var(--accent);
+  font-weight: bold;
+}
+#npc-results li:nth-child(odd) { background: #141d40; }
+#npc-results span { color: var(--text); font-weight: normal; }
 
 @media (max-width: 760px) {
-  #npc-game { grid-template-columns: minmax(0, 1fr); gap: .85rem; padding: 13px; }
+  #npc-play { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: .75rem; }
   #npc-grid { grid-column: 1; grid-row: auto; max-width: 480px; justify-self: center; }
-  #npc-date .date-label { font-size: .78rem; }
-  #npc-title { font-size: 1.35rem; margin-top: .15rem; }
-  #npc-name { font-size: 1.07rem; }
-  #npc-portrait .portrait { width: 74px; }
+  #npc-portrait .portrait { width: 64px; }
   #npc-feedback { font-size: .9rem; }
   .npc-actions { justify-items: center; gap: .5rem; text-align: center; }
-  .npc-actions button { padding-inline: .85rem; }
 }
 @media (max-width: 360px) {
   .categories a { font-size: .83rem; }
   .category-status { font-size: .65rem; }
-  #npc-game { padding: 9px; }
-  #npc-results li { flex-wrap: wrap; gap: .2rem; }
+  #npc-play { padding-inline: 9px; }
 }

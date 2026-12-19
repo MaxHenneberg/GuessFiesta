@@ -98,34 +98,6 @@
   </dialog>
 
   <main class="shell content">
-    <section id="npc-game" aria-labelledby="npc-title" hidden>
-      <header id="npc-header">
-        <div id="npc-date"></div>
-        <h1 id="npc-title">Wo steht der NPC?</h1>
-      </header>
-      <p id="npc-loading" role="status">NPCs werden geladen …</p>
-      <div id="npc-play" hidden>
-        <div class="npc-profile">
-          <div id="npc-portrait"></div>
-          <div>
-            <p id="npc-round"></p>
-            <h2 id="npc-name" tabindex="-1"></h2>
-            <p><span id="npc-city"></span><span id="npc-sketch" hidden> · Skizze</span></p>
-          </div>
-        </div>
-        <div id="npc-grid" role="group" aria-labelledby="npc-city" aria-describedby="npc-controls"></div>
-        <div class="npc-actions">
-          <p id="npc-feedback" role="status" tabindex="-1"></p>
-          <button type="button" class="result-action" id="npc-submit" disabled>Tipp abgeben</button>
-          <button type="button" class="result-action" id="npc-next" hidden>Nächste Runde</button>
-        </div>
-        <section id="npc-summary" aria-label="Rundenergebnisse" hidden>
-          <h2 id="npc-total"></h2>
-          <ol id="npc-results"></ol>
-        </section>
-      </div>
-    </section>
-
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
         <p class="sr-only" id="category">Monster</p>
@@ -149,8 +121,27 @@
     </section>
 
     <section id="play" class="play" aria-label="Monster raten">
+      <div id="npc-game" hidden>
+        <h2 class="play-heading">Dein Tipp</h2>
+        <p id="npc-loading" class="search-message" role="status">NPCs werden geladen …</p>
+        <div id="npc-play" hidden>
+          <div class="npc-profile">
+            <div id="npc-portrait"></div>
+            <div>
+              <p id="npc-round"></p>
+              <h3 id="npc-name" tabindex="-1"></h3>
+              <p><span id="npc-city"></span><span id="npc-sketch" hidden> · Skizze</span></p>
+            </div>
+          </div>
+          <div id="npc-grid" role="group" aria-labelledby="npc-name npc-city" aria-describedby="npc-controls"></div>
+          <div class="npc-actions">
+            <p id="npc-feedback" role="status" tabindex="-1"></p>
+            <button type="button" class="result-action" id="npc-next" hidden>Nächste Runde <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
       <form id="guess-form" autocomplete="off" novalidate>
-        <label for="monster-search">Dein Tipp</label>
+        <label class="play-heading" for="monster-search">Dein Tipp</label>
         <div class="form-controls">
           <div class="search">
             <span class="magnifier" aria-hidden="true"></span>
@@ -200,6 +191,7 @@
         <thead><tr id="column-headings"><th id="entry-heading" scope="col">Monster</th></tr></thead>
         <tbody id="guess-rows"></tbody>
       </table>
+      <ol id="npc-results" hidden></ol>
       <p class="empty" id="empty-board">Dein erster Tipp erscheint hier mit seinen Vergleichshinweisen.</p>
     </section>
 
@@ -208,7 +200,7 @@
       <p id="guess-rules">Für Monster, Gebiete und Skills hast du täglich je sechs Versuche. Nach dem letzten Versuch siehst du die Lösung. Erst wenn du eine Kategorie beendet hast, zeigen dir Ergebnislinks für dieses Rätsel auch die einzelnen Tipps.</p>
       <div id="npc-rules" hidden>
         <p>Platziere täglich drei NPCs in ihrer jeweiligen Stadt. Je kleiner die Summe deiner drei Abstände, desto besser. Null ist perfekt!</p>
-        <p id="npc-controls">Wähle ein Feld per Klick oder mit Pfeiltasten und Leertaste. Du kannst dein Feld ändern, bis du den Tipp abgibst.</p>
+        <p id="npc-controls">Klicke oder tippe auf ein Feld, um deinen Tipp sofort abzugeben. Mit der Tastatur bewegst du dich per Pfeiltasten und gibst den Tipp mit der Leertaste oder Eingabetaste ab.</p>
         <p>Die Manhattan-Distanz zählt waagerechte und senkrechte Schritte. Von B3 nach E5 sind es zwei nach rechts und drei nach unten, also fünf. Bei mehreren Zielfeldern zählt das nächstgelegene.</p>
       </div>
       <div id="monster-rules">
