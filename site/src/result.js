@@ -1,12 +1,13 @@
 import { gameSuffix, guessCode, resultLabel } from './result-link.js';
 import { formatDate, hintTable } from './result-markup.js';
-import { categories, categoryLabel, readDay, steps } from './day-result.js';
+import { gameCategories as categories, categoryLabel, readDay, steps } from './day-result.js';
+import { cardLabels, taler } from './taler.js';
 import { dayLabel, flameNames } from './streak.js';
 import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses, variantDetail } from './round.js';
 
 const shared = document.getElementById('shared-result');
 const invalid = document.getElementById('invalid-result');
-const day = readDay(new URL(location.href), document.body.dataset.category);
+const day = readDay(new URL(location.href), document.body.dataset.category, categories);
 shared.hidden = !day;
 invalid.hidden = Boolean(day);
 
@@ -62,7 +63,11 @@ function resultRow(key, result) {
   const panel = document.createElement('div');
   panel.className = 'result-detail';
   row.append(panel);
-  if (key === 'npc') {
+  if (key === 'taler') {
+    score.textContent = result.difference ? taler(result.difference) + ' Abstand' : 'Preis genau getroffen!';
+    score.classList.add('distance');
+    panel.textContent = 'All-In in Runde ' + result.stage + ' nach dem Hinweis „' + cardLabels[result.stage - 1] + '“.';
+  } else if (key === 'npc') {
     score.textContent = steps(result.total) + ' Abstand' + (result.total === 0 ? ' · Perfekt!' : '');
     score.classList.add('distance');
     const list = document.createElement('ol');

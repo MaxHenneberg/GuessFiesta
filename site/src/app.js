@@ -3,7 +3,8 @@ import { commonMonsters, compareArea } from './area.js';
 import { maxAttempts, solvedLabel } from './result-link.js';
 import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses, variantDetail } from './round.js';
 import { shareEndpoint } from './result-config.js';
-import { categories as tabs, categoryLabel, dayLink, readDay } from './day-result.js';
+import { gameCategories as tabs, categoryLabel, dayLink, readDay } from './day-result.js';
+import { restoreBets } from './taler.js';
 import { dayIntent } from './social-share.js';
 import { distance, restorePlacements, roundCount } from './npc.js';
 import { setupStreak } from './streak-view.js';
@@ -135,7 +136,8 @@ const requested = new URL(location.href).searchParams.get('kategorie');
 const isArea = requested === 'gebiete';
 const isSkill = requested === 'skill';
 const isNpc = requested === 'npc';
-const categoryKey = isArea || isSkill || isNpc ? requested : 'monster';
+const isTaler = requested === 'taler';
+const categoryKey = tabs.includes(requested) ? requested : 'monster';
 const finished = new Map();
 const restoring = new Map();
 const date = dayKey();
@@ -170,11 +172,25 @@ const fallbackLink = byId('share-fallback-link');
 byId(categoryKey).setAttribute('aria-current', 'page');
 byId('static-emblem').srcset = new URL('./' + categoryKey + '-static.svg', import.meta.url).href;
 byId('category-emblem').src = new URL('./' + categoryKey + '.svg', import.meta.url).href;
-for (const [key, id] of Object.entries({ monster: 'monster-rules', gebiete: 'area-rules', skill: 'skill-rules', npc: 'npc-rules' })) {
+for (const [key, id] of Object.entries({ monster: 'monster-rules', gebiete: 'area-rules', skill: 'skill-rules', npc: 'npc-rules', taler: 'taler-rules' })) {
   if (key !== categoryKey) byId(id).remove();
   else byId(id).hidden = false;
 }
-if (isNpc) {
+if (isTaler) {
+  document.title = 'GuessFiesta – Taler-Poker';
+  byId('category').textContent = 'Taler';
+  byId('page-title').textContent = 'Taler-Poker';
+  byId('description').textContent = 'Schätze den Preis ohne Rabatt. Mit jeder Karte kannst du deinen Tipp ändern. All-In legt ihn fest und deckt alles auf.';
+  byId('play').setAttribute('aria-label', 'Taler-Preis raten');
+  form.hidden = true;
+  byId('taler-game').hidden = false;
+  document.querySelector('.board').hidden = true;
+  byId('guess-rules').hidden = true;
+  document.querySelector('#rules summary').textContent = 'Wie spiele ich Taler-Poker?';
+  const source = document.querySelector('.site-footer a');
+  source.href = 'https://de.gamigo.com/fiestaonline/de/itemshop';
+  source.textContent = 'Preise und Bilder aus dem Fiesta-Shop ↗';
+} else if (isNpc) {
   document.title = 'GuessFiesta – NPCs';
   byId('category').textContent = 'NPCs';
   byId('page-title').replaceChildren('Die NPCs ', element('br'), 'des Tages');
@@ -267,7 +283,7 @@ function updateResults() {
   if (!ready) return;
   const link = dayLink(new URL('../', import.meta.url), date, categoryKey, finished, shareEndpoint, streak.snapshot);
   fallbackLink.value = link;
-  const day = readDay(new URL(link), finished.size === 1 && !isNpc ? categoryKey : 'tag');
+  const day = readDay(new URL(link), finished.size === 1 && !isNpc && !isTaler ? categoryKey : 'tag', tabs);
   byId('share-twitter').href = dayIntent(day, link);
   byId('share-preview').href = link;
   byId('share-preview').textContent = finished.size === 1
@@ -275,7 +291,11 @@ function updateResults() {
 }
 
 function recordRound(key, puzzle, guesses, category) {
-  if (key === 'npc') {
+  if (key === 'taler') {
+    const difference = Math.abs(guesses.at(-1).amount - puzzle.answer.price);
+    finished.set(key, { stage: guesses.length, difference });
+    showCategoryStatus(key, difference ? 'completed' : 'solved');
+  } else if (key === 'npc') {
     const distances = guesses.map(({ cell }, i) => distance(cell, puzzle.rounds[i].targets));
     finished.set(key, { distances });
     showCategoryStatus(key, 'completed');
@@ -313,7 +333,10 @@ async function restoreCategoryStatus(key) {
   async function loadSavedRound() {
     if (!saved.length) return;
     const puzzle = await loadPuzzle(key, date);
-    if (key === 'npc') {
+    if (key === 'taler') {
+      const bets = restoreBets(saved, puzzle.answer);
+      if (bets.at(-1)?.allIn) return [puzzle, bets];
+    } else if (key === 'npc') {
       const placements = restorePlacements(saved, puzzle.rounds);
       if (placements.length === roundCount) return [puzzle, placements];
     } else {
@@ -359,6 +382,14 @@ window.addEventListener('storage', event => {
 });
 
 async function start() {
+  if (isTaler) {
+    const { playTaler } = await import('./taler-game.js');
+    const puzzle = await loadPuzzle(categoryKey, date);
+    return playTaler(puzzle, storageKey, {
+      save: bets => saveGuesses(storageKey, bets),
+      complete: bets => recordRound(categoryKey, puzzle, bets),
+    });
+  }
   if (isNpc) {
     const { playNpcs } = await import('./npc-game.js');
     const { rounds } = await loadPuzzle(categoryKey, date);
@@ -620,6 +651,10 @@ async function start() {
 
 start().catch(error => {
   console.error(error);
+  if (isTaler) {
+    byId('taler-stage').textContent = 'Shopdaten konnten nicht geladen werden. Lade die Seite erneut.';
+    return;
+  }
   if (isNpc) {
     emptyBoard.textContent = 'Das Tagesrätsel ist gerade nicht verfügbar.';
     byId('npc-loading').classList.add('error');

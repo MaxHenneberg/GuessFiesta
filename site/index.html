@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080e27">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Errate täglich Monster, Gebiete und Skills aus Fiesta Online und platziere NPCs in ihren Städten.">
+  <meta name="description" content="Errate täglich Monster, Gebiete, Skills und Taler-Preise aus Fiesta Online und platziere NPCs in ihren Städten.">
   <title>GuessFiesta – Monster</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
@@ -60,6 +60,16 @@
               <path fill="#9bebff" d="M11 24H21L16 38Z"/>
               <use href="#spark" x="5" y="6"/><use href="#spark" transform="translate(26 5) scale(.7)"/>
             </g>
+            <linearGradient id="amethyst-fire" x2=".35" y2="1">
+              <stop stop-color="#fff5ff"/><stop offset=".46" stop-color="#f799ff"/><stop offset="1" stop-color="#7136ff"/>
+            </linearGradient>
+            <g id="flame-5">
+              <path fill="url(#amethyst-fire)" d="M16 39 5 33 0 16 7 21 5 6 12 13 16 0 20 13 27 6 25 21 32 16 27 33Z"/>
+              <path fill="#612099" d="M16 10 26 25 16 39 6 25Z"/>
+              <path fill="#eea5ff" d="M16 12 23 25 16 37 9 25Z"/>
+              <path fill="#ac63ff" d="M9 25H23L16 37Z"/>
+              <use href="#spark" transform="translate(16 24) scale(1.3 2)"/>
+            </g>
           </defs>
           <use href="#flame-1"/>
         </svg>
@@ -71,6 +81,7 @@
         <a id="gebiete" href="?kategorie=gebiete">Gebiete</a>
         <a id="npc" href="?kategorie=npc">NPCs</a>
         <a id="skill" href="?kategorie=skill">Skill</a>
+        <a id="taler" href="?kategorie=taler">Taler</a>
       </nav>
     </div>
   </header>
@@ -88,7 +99,7 @@
       <ol id="streak-levels" aria-label="Flammenstufen nach abgeschlossenen Kategorien"></ol>
       <ol id="streak-week" aria-label="Die letzten sieben Tage"></ol>
       <p id="streak-bridge" hidden>Die Schneeflocke markiert einen geschützten Tag.</p>
-      <p>Jede abgeschlossene Kategorie erhöht die Flammenstufe. Auch sechs Fehlversuche oder drei platzierte NPCs zählen. Die Serie wächst nur einmal pro Tag. Um Mitternacht in Berlin startet die Flamme neu.</p>
+      <p>Jede abgeschlossene Kategorie erhöht die Flammenstufe. Auch sechs Fehlversuche, drei platzierte NPCs oder ein All-In zählen. Die Serie wächst nur einmal pro Tag. Um Mitternacht in Berlin startet die Flamme neu.</p>
       <div class="streak-protection">
         <strong id="streak-freeze"></strong>
         <p>Alle sieben Spieltage erhältst du einen Schutz, maximal einen auf Vorrat. Er überbrückt automatisch einen verpassten Tag, ohne ihn mitzuzählen. Ohne Schutz endet die Serie.</p>
@@ -121,6 +132,24 @@
     </section>
 
     <section id="play" class="play" aria-label="Monster raten">
+      <div id="taler-game" hidden>
+        <h2 class="play-heading" id="taler-stage" aria-live="polite">Shopdaten werden geladen …</h2>
+        <div id="taler-table" hidden>
+          <ol id="taler-cards" aria-label="Hinweise und Tipps">
+            <li><span>Kategorie</span><strong id="taler-category"></strong><small></small></li>
+            <li class="covered"><span>Bild</span><strong id="taler-picture"></strong><small></small></li>
+            <li class="covered"><span>Name</span><strong id="taler-name"></strong><small></small></li>
+          </ol>
+          <form id="taler-form" autocomplete="off" novalidate>
+            <label for="taler-input">Dein Tipp in Talern</label>
+            <input id="taler-input" inputmode="numeric" placeholder="z. B. 1.500" aria-describedby="taler-error">
+            <button type="submit" class="result-action" id="taler-next">Bild aufdecken</button>
+            <button type="submit" class="result-action" id="taler-all-in">All-In</button>
+            <p id="taler-error" role="alert"></p>
+          </form>
+          <p id="taler-date"></p>
+        </div>
+      </div>
       <div id="npc-game" hidden>
         <h2 class="play-heading">Dein Tipp</h2>
         <p id="npc-loading" class="search-message" role="status">NPCs werden geladen …</p>
@@ -198,6 +227,11 @@
     <details class="rules" id="rules">
       <summary>Wie lese ich die Hinweise?</summary>
       <p id="guess-rules">Für Monster, Gebiete und Skills hast du täglich je sechs Versuche. Nach dem letzten Versuch siehst du die Lösung. Erst wenn du eine Kategorie beendet hast, zeigen dir Ergebnislinks für dieses Rätsel auch die einzelnen Tipps.</p>
+      <div id="taler-rules" hidden>
+        <p>Wie viele Taler kostet das Item im deutschen Fiesta-Shop? Gesucht ist der reguläre Preis ohne Rabatte am angegebenen Stichtag.</p>
+        <p>Du siehst zuerst nur die Kategorie. Gib deinen Tipp ein und decke das Bild auf. Danach kannst du den Tipp ändern und den Namen aufdecken. Jetzt hast du eine letzte Chance, deinen Tipp anzupassen.</p>
+        <p>Mit „All-In“ legst du dich jederzeit endgültig fest. Alle Karten werden aufgedeckt. Nur dein letzter Tipp zählt. Je kleiner die Abweichung, desto besser. Es werden keine echten Taler eingesetzt.</p>
+      </div>
       <div id="npc-rules" hidden>
         <p>Platziere täglich drei NPCs in ihrer jeweiligen Stadt. Je kleiner die Summe deiner drei Abstände, desto besser. Null ist perfekt!</p>
         <p id="npc-controls">Klicke oder tippe auf ein Feld, um deinen Tipp sofort abzugeben. Mit der Tastatur bewegst du dich per Pfeiltasten und gibst den Tipp mit der Leertaste oder Eingabetaste ab.</p>

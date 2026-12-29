@@ -1,4 +1,5 @@
 import { categoryLabel, steps } from './day-result.js';
+import { taler } from './taler.js';
 import { resultCategories, resultCube, resultLabel } from './result-link.js';
 
 const shareDate = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -20,11 +21,15 @@ function shareText(result, visibleAttempts, category) {
 }
 
 export function dayIntent(day, link) {
-  if (day.results.size === 1 && day.source !== 'npc') {
+  if (day.results.size === 1 && resultCategories[day.source]) {
     return twitterIntent(day.results.get(day.source), link, day.source);
   }
   const lines = ['GuessFiesta · ' + shareDate.format(new Date(day.date + 'T12:00:00Z'))];
   for (const [key, result] of day.results) {
+    if (key === 'taler') {
+      lines.push('Taler · All-In in Runde ' + result.stage + ' · ' + taler(result.difference) + ' Abstand');
+      continue;
+    }
     lines.push(categoryLabel(key) + ' · ' + (key === 'npc' ? steps(result.total) : resultLabel(result)));
   }
   return intent(lines.join('\n'), link);

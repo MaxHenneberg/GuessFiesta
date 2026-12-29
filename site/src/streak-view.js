@@ -1,4 +1,5 @@
-import { categories } from './day-result.js';
+import { gameCategories as categories } from './day-result.js';
+import { restoreBets } from './taler.js';
 import { restorePlacements, roundCount } from './npc.js';
 import { validDate } from './result-link.js';
 import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses } from './round.js';
@@ -70,7 +71,8 @@ async function restoreHistory(keys, today, checked, save) {
       if (!history.has(date)) history.set(date, []);
       try {
         const puzzle = await loadPuzzle(category, date);
-        const complete = category === 'npc'
+        const complete = category === 'taler' ? restoreBets(saved, puzzle.answer).at(-1)?.allIn
+          : category === 'npc'
           ? restorePlacements(saved, puzzle.rounds).length === roundCount
           : outcome(restoreGuesses(saved, puzzle), puzzle.answer);
         if (complete) history.get(date).push(category);
