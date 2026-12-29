@@ -1,22 +1,9 @@
 {
   "asOf": "2026-12-29",
   "counts": {
-    "Item des Tages": 1,
     "Services": 0,
-    "Flash Sale": 6,
-    "Angebot der Woche": 11,
     "Glückskisten": 27,
     "Weihnachten": 160,
-    "Besondere Angebote": 116,
-    "Meistverkaufte Items": 0,
-    "Pakete": 8,
-    "Besondere Angebote - Montag": 22,
-    "Besondere Angebote - Dienstag": 32,
-    "Besondere Angebote - Mittwoch": 0,
-    "Besondere Angebote - Donnerstag": 0,
-    "Besondere Angebote - Freitag": 0,
-    "Besondere Angebote - Samstag": 0,
-    "Besondere Angebote - Sonntag": 0,
     "Für Anfänger": 13,
     "Aussehen": 319,
     "Waffencover Sets": 12,
@@ -54,7 +41,7 @@
     "Hochzeit": 6,
     "Tänze": 34
   },
-  "discounts": 154,
+  "discounts": 130,
   "missingOriginalPrice": [
     {
       "id": 24660,
@@ -2576,13 +2563,6 @@
       "price": 10000
     },
     {
-      "id": 15611,
-      "category": "Pakete",
-      "name": "Cupidos Sehnsucht Kristall Paket",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Pack_3_17115150-a6db-11e4-8540-f04da23e17c1.png",
-      "price": 3600
-    },
-    {
       "id": 15622,
       "category": "Zeitlich begrenzte Reittiere",
       "name": "Peek der Chinchilla (Geschwindigkeit 240)(30 Tage)",
@@ -2597,25 +2577,11 @@
       "price": 6000
     },
     {
-      "id": 15717,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Windes (+5% Ausweichen)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Wind_e3a4eef2-bc25-11e4-8540-f04da23e17c1_edad37e6-d2d8-11e4-8540-f04da23e17c1.png",
-      "price": 2500
-    },
-    {
       "id": 15753,
       "category": "Rücken",
       "name": "Eisflügel (Permanent)",
       "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_IceWing_048b2194-9e05-11e3-927f-f04da23e1770_69c4ddae-c090-11e3-927f-f04da23e1770_b581caa2-ea8a-11e4-8540-f04da23e17c1.jpg",
       "price": 5000
-    },
-    {
-      "id": 15757,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall der Erde (+5% Verteidigung)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Earth_b227bbd4-bc25-11e4-8540-f04da23e17c1_39d38146-ea8c-11e4-8540-f04da23e17c1.png",
-      "price": 2500
     },
     {
       "id": 15771,
@@ -2625,39 +2591,11 @@
       "price": 1100
     },
     {
-      "id": 15847,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Sturms (+5% Zielgenauigkeit)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Lightning_c3c9e3da-bc25-11e4-8540-f04da23e17c1_2ec56552-1e45-11e5-8540-f04da23e17c1.png",
-      "price": 2500
-    },
-    {
-      "id": 15850,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Feuers (+5% phys. Schaden)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Fire_90a8dd44-bc25-11e4-8540-f04da23e17c1_b577bb78-1e44-11e5-8540-f04da23e17c1.png",
-      "price": 2500
-    },
-    {
-      "id": 15860,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Wassers (+5% mag. Verteidigung)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Water_d36a1206-bc25-11e4-8540-f04da23e17c1_cc1427e4-1f08-11e5-8540-f04da23e17c1.png",
-      "price": 2500
-    },
-    {
       "id": 15881,
       "category": "Zauber [Amulette und Lizenzen]",
       "name": "Schriftrolle der Teleportation",
       "image": "https://assets.frontend.gamigo.com/itemshop-article/world_icon_4a6bcbb2-2673-11e5-8540-f04da23e17c1.png",
       "price": 220
-    },
-    {
-      "id": 15887,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Eises (+5% mag. Schaden)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Ice_a2a3dc6a-bc25-11e4-8540-f04da23e17c1_5d63250a-2a36-11e5-8540-f04da23e17c1_b5701ea9-7692-11e7-8a5c-02000a1038af.png",
-      "price": 2500
     },
     {
       "id": 16003,
@@ -2737,48 +2675,6 @@
       "price": 6000
     },
     {
-      "id": 16449,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Wassers (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Water_d36a1206-bc25-11e4-8540-f04da23e17c1_cc1427e4-1f08-11e5-8540-f04da23e17c1_b77fe964-f68d-11e5-9528-f04da23e1770.png",
-      "price": 5000
-    },
-    {
-      "id": 16888,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Feuers (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Fire_90a8dd44-bc25-11e4-8540-f04da23e17c1_b577bb78-1e44-11e5-8540-f04da23e17c1_668d3b3e-499d-11e6-9528-f04da23e1770.png",
-      "price": 5000
-    },
-    {
-      "id": 16889,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Eises (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Ice_a2a3dc6a-bc25-11e4-8540-f04da23e17c1_5d63250a-2a36-11e5-8540-f04da23e17c1_acf9db68-499d-11e6-9528-f04da23e1770.png",
-      "price": 5000
-    },
-    {
-      "id": 16890,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall der Erde (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Earth_b227bbd4-bc25-11e4-8540-f04da23e17c1_39d38146-ea8c-11e4-8540-f04da23e17c1_1c73bbb8-499d-11e6-9528-f04da23e1770.png",
-      "price": 5000
-    },
-    {
-      "id": 16891,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Sturms (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Lightning_c3c9e3da-bc25-11e4-8540-f04da23e17c1_2ec56552-1e45-11e5-8540-f04da23e17c1_f0640b44-499d-11e6-9528-f04da23e1770.png",
-      "price": 5000
-    },
-    {
-      "id": 16892,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Kristall des Windes (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Wind_e3a4eef2-bc25-11e4-8540-f04da23e17c1_edad37e6-d2d8-11e4-8540-f04da23e17c1_bca8f458-499e-11e6-9528-f04da23e1770.png",
-      "price": 5000
-    },
-    {
       "id": 16965,
       "category": "Leveln",
       "name": "EXP Boosterkarte (+100% Erfahrung)(7 Tage)",
@@ -2812,20 +2708,6 @@
       "name": "Sternenlicht Flügel (+5% Krit)(+5% Ausweichen)(30 Tage)",
       "image": "https://assets.frontend.gamigo.com/itemshop-article/PI82xiY_ac2ef046-8b9d-11e6-9528-f04da23e1770.png",
       "price": 4200
-    },
-    {
-      "id": 17238,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Sternenlicht Aura (+5% Krit)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/nCwrK9y_49cf2010-8ba2-11e6-9528-f04da23e1770.png",
-      "price": 2500
-    },
-    {
-      "id": 17447,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Sternenlicht Aura (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/nCwrK9y_49cf2010-8ba2-11e6-9528-f04da23e1770_8f2de724-b620-11e6-8fdc-f04da23e1770.png",
-      "price": 5000
     },
     {
       "id": 17627,
@@ -2877,39 +2759,11 @@
       "price": 2500
     },
     {
-      "id": 19015,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Mitternachtsaura (+5% Krit)(+5% Ausweichen)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Aura_Mid01_1fdfd1e2-7061-11e7-8a5c-02000a1038af.png",
-      "price": 4200
-    },
-    {
       "id": 20544,
       "category": "Rücken",
       "name": "Mystische Schneeflocke (+5% Schaden)(30 Tage)",
       "image": "https://assets.frontend.gamigo.com/itemshop-article/SnowDecisions00__c0d71a13-4bde-11e8-8a5c-02000a1038af.jpg",
       "price": 2800
-    },
-    {
-      "id": 21308,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Mitternachtsaura (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/Aura_Mid01_4d7c17a8-c0b1-11e8-8a5c-02000a1038af.png",
-      "price": 5000
-    },
-    {
-      "id": 21374,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Dämonische Flammenaura (+5% Krit)(+5% Ausweichen)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraHal_947acc2f-dc2f-11e8-b0f8-42010a9c0007.png",
-      "price": 4200
-    },
-    {
-      "id": 21629,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Isya Aurora Borealis (+5% Krit)(+5% Zielen)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/auraborealis_1_58deb11f-043f-11e9-8d2b-42010a9c0007.png",
-      "price": 4200
     },
     {
       "id": 21634,
@@ -3028,20 +2882,6 @@
       "category": "Kopf",
       "name": "Magischer Mistelzweig (Permanent)",
       "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Mistletoe01_f1ed59f5-0929-11e9-8d2b-42010a9c0007.jpg",
-      "price": 5000
-    },
-    {
-      "id": 21930,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Isya Aurora Borealis (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/auraborealis_1__84f59731-7e40-11e9-9d55-42010a9c005c.png",
-      "price": 5000
-    },
-    {
-      "id": 22635,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Dämonische Flammenaura (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraHal_42447164-78d1-11ea-8b80-42010a9c003a.png",
       "price": 5000
     },
     {
@@ -3190,20 +3030,6 @@
       "name": "Alchemist 6",
       "image": "https://assets.frontend.gamigo.com/itemshop-article/alchemist_5b9a72f1-f9c6-11eb-8316-42010a9c0043.jpg",
       "price": 9500
-    },
-    {
-      "id": 24625,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Aura der Finsternis (+5% Schaden)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/MicrosoftTeams-image_7_685e9553-3643-11ec-8316-42010a9c0043.png",
-      "price": 2500
-    },
-    {
-      "id": 24637,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Aura des Todes (+5% Verteidigung)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/MicrosoftTeams-image_7_7612cfec-3646-11ec-8316-42010a9c0043.png",
-      "price": 2500
     },
     {
       "id": 24923,
@@ -3647,76 +3473,6 @@
       "price": 5000
     },
     {
-      "id": 30078,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 1 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_353ec697-d25f-11ef-9a2a-42010a40000f.png",
-      "price": 14000
-    },
-    {
-      "id": 30081,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 2 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_84fae2d9-d260-11ef-9a2a-42010a40000f.png",
-      "price": 17500
-    },
-    {
-      "id": 30084,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 3 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_2d3c4b2f-d261-11ef-9a2a-42010a40000f.png",
-      "price": 11200
-    },
-    {
-      "id": 30087,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 4 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_0af77fa1-d262-11ef-9a2a-42010a40000f.png",
-      "price": 14000
-    },
-    {
-      "id": 30090,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 5 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_3a874921-d263-11ef-9a2a-42010a40000f.png",
-      "price": 11200
-    },
-    {
-      "id": 30093,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 6 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_a7890a39-d263-11ef-9a2a-42010a40000f.png",
-      "price": 17500
-    },
-    {
-      "id": 30096,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 7 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_8756ac74-d264-11ef-9a2a-42010a40000f.png",
-      "price": 14000
-    },
-    {
-      "id": 30099,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 8 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_387a8994-d267-11ef-9a2a-42010a40000f.png",
-      "price": 11200
-    },
-    {
-      "id": 30102,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 9 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_b67ddfb7-d267-11ef-9a2a-42010a40000f.png",
-      "price": 11200
-    },
-    {
-      "id": 30105,
-      "category": "Besondere Angebote - Montag",
-      "name": "GM Pack 10 (2025)(Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_3a8a0ab9-d268-11ef-9a2a-42010a40000f.png",
-      "price": 11200
-    },
-    {
       "id": 30253,
       "category": "Kopf",
       "name": "Pinke Krone (+7% Krit)(30 Tage)",
@@ -3729,34 +3485,6 @@
       "name": "Rote Krone (+8% Krit)(30 Tage)",
       "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Crown_Red_icn_8fcaa8fd-e30a-11ef-9a2a-42010a40000f.jpg",
       "price": 4500
-    },
-    {
-      "id": 30396,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Aura des Fluchs des Dunklen Zauberers (5% Geschwindigkeit)(5% Schaden)(5% Kritisch)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraDarkW_1__icn_e04f52a7-25ae-11f0-87e1-42010a400013.png",
-      "price": 8400
-    },
-    {
-      "id": 30397,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Aura des Fluchs des Dunklen Zauberers (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraDarkW_1__icn_62c65f51-25af-11f0-87e1-42010a400013.png",
-      "price": 5000
-    },
-    {
-      "id": 30447,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Aura des Ozeanspaltenden (5% Geschwindigkeit)(5% Verteidigung)(5% Kritisch)(30 Tage)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraWater_1__icn_4a9a7131-2a4d-11f0-87e1-42010a400013.png",
-      "price": 8400
-    },
-    {
-      "id": 30448,
-      "category": "Besondere Angebote - Dienstag",
-      "name": "Aura des Ozeanspaltenden (Permanent)",
-      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraWater_1__icn_9b496d91-2a54-11f0-87e1-42010a400013.png",
-      "price": 5000
     },
     {
       "id": 30492,
