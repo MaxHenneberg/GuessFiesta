@@ -1,11 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { categories, listings, detailPrice, shop, uniqueItems } from '../scripts/crawl-taler.mjs';
+import { categories, categoryIds, listings, detailPrice, shop, uniqueItems } from '../scripts/crawl-taler.mjs';
 import { readAmount, restoreBets, talerPuzzle } from '../src/taler.js';
 import { dayLink, gameCategories, readDay } from '../src/day-result.js';
 
 const snapshot = JSON.parse(await readFile(new URL('../data/taler.json', import.meta.url), 'utf8'));
+
+test('only non-promotional category trees contribute listings, regardless of menu order', () => {
+  const link = (id, name) => '<a href="' + shop + '/category/items/' + id + '">' + name + '</a>';
+  const menu = '<a href="' + shop + '">Start</a>' + link('1423-1431', 'Pakete') +
+    link('1917', 'Item des Tages') + link('1904', 'Flash Sale') + link('1900', 'Angebot der Woche') +
+    link('1423', 'Besondere Angebote') + link('1423-1427', 'Meistverkaufte Items') +
+    link('1423-1971', 'Besondere Angebote - Dienstag') + link('1900-200-20', 'Tiefer') +
+    link('1904-42', 'Blitz') + link('1917-12', 'Tagesangebot') + link('19004', 'Services') +
+    link('1447', 'Aussehen') + link('1447-1459', 'Kopf');
+  const pages = categories(menu);
+  assert.deepEqual([...pages.values()], ['Services', 'Aussehen', 'Kopf']);
+  assert.deepEqual(categoryIds(pages, shop + '/category/items/1447'), new Set(['1447', '1459']));
+  assert.throws(() => categories(link('1423', 'Besondere Angebote') + link('1423-1431', 'Pakete')));
+});
 
 test('crawl includes parents and nested categories, joins repeated listings and reads the crossed out price', () => {
   const links = categories('<a href="' + shop + '/category/items/11">Alle</a><a href="' + shop + '/category/items/11-22">Hüte &amp; Helme</a>');
@@ -13,6 +27,9 @@ test('crawl includes parents and nested categories, joins repeated listings and 
   const html = '<div id="accordion"><ul><li id="item__45"><div class="imgwrap"><img src="pic.jpg"><div class="stoerer perc">30%</div></div>' +
     '<div class="itemtitle">Hut (30 Tage)</div><div class="moneybox"><a href="' + shop + '/article/hut/45">5880<img src="/itemshop_taler.png"></a></div></li></ul></div>';
   const [row] = listings(html, 'Alle');
+  const allowed = new Set(['1447', '1459']);
+  assert.deepEqual(listings(html.replace('item__45', 'item_1431_45'), 'Aussehen', allowed), []);
+  assert.equal(listings(html.replace('item__45', 'item_1459_45'), 'Aussehen', allowed)[0].id, 45);
   const [item] = uniqueItems([row, { ...row, category: 'Hüte', sale: false }]);
   assert.equal(item.category, 'Hüte');
   assert.equal(item.sale, true);
@@ -34,10 +51,14 @@ test('lucky boxes without an explicit pre-discount price are excluded', () => {
 
 test('complete snapshot has unique records and a deterministic daily item', () => {
   const { counts, items, missingOriginalPrice } = snapshot;
-  assert.ok(Object.keys(counts).length > 40);
+  assert.equal(Object.keys(counts).length, 39);
+  for (const key of ['Start', 'Item des Tages', 'Flash Sale', 'Angebot der Woche', 'Besondere Angebote',
+    'Meistverkaufte Items', 'Pakete', 'Besondere Angebote - Dienstag']) {
+    assert.ok(!Object.hasOwn(counts, key));
+  }
+  assert.ok([...items, ...missingOriginalPrice].every(item => counts[item.category] > 0));
   assert.ok(Object.values(counts).reduce((a, b) => a + b) >= items.length + missingOriginalPrice.length);
   assert.equal(new Set([...items, ...missingOriginalPrice].map(row => row.id)).size, items.length + missingOriginalPrice.length);
-  assert.ok(items.every(item => counts[item.category] > 0));
   const { answer } = talerPuzzle(snapshot, snapshot.asOf);
   assert.equal(talerPuzzle(snapshot, snapshot.asOf).answer, answer);
   assert.throws(() => talerPuzzle({ ...snapshot, items: [answer, answer] }, snapshot.asOf));

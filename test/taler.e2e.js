@@ -101,7 +101,7 @@ test('a missing shop image does not prevent All-In', async ({ page }) => {
 });
 
 test('long clues fit on mobile and fast edits after revealing a clue are not overwritten', async ({ page }) => {
-  const item = { ...answer, category: 'Besondere Angebote - Dienstag', name: 'Aura des Fluchs des Dunklen Zauberers (5% Geschwindigkeit)(5% Schaden)(5% Kritisch)(30 Tage)' };
+  const item = { ...answer, category: 'Zeitlich begrenzte Reittiere', name: 'Aura des Fluchs des Dunklen Zauberers (5% Geschwindigkeit)(5% Schaden)(5% Kritisch)(30 Tage)' };
   await page.route('**/data/taler.json', route => route.fulfill({ json: { asOf: date, items: [item] } }));
   await page.setViewportSize({ width: 320, height: 680 });
   await page.goto(url);

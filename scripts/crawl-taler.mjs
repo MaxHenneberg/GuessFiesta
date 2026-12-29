@@ -5,6 +5,7 @@ import { talerPuzzle } from '../src/taler.js';
 import { setTimeout as pause } from 'node:timers/promises';
 
 export const shop = 'https://de.gamigo.com/fiestaonline/de/itemshop';
+const excluded = new Set(['Start', 'Item des Tages', 'Flash Sale', 'Angebot der Woche', 'Besondere Angebote']);
 
 function* descendants(node) {
   for (const child of node?.childNodes ?? []) {
@@ -19,22 +20,47 @@ const inClass = (node, name) => descendants(node).find(child => attr(child, 'cla
 
 export function categories(html) {
   const links = new Map();
+  const excludedRoots = new Set();
   for (const node of descendants(parse(html))) {
     const href = attr(node, 'href');
-    if (href.startsWith(shop + '/category/') && /\/\d+(-\d+)?$/.test(href)) links.set(href, text(node));
+    if (!href.startsWith(shop + '/category/')) continue;
+    const path = href.split('/').at(-1);
+    if (!/^\d+(-\d+)*$/.test(path)) continue;
+    const label = text(node);
+    if (excluded.has(label) && !path.includes('-')) excludedRoots.add(path);
+    links.set(href, label);
+  }
+  // Subcategories inherit the first ID in the path, even when their label
+  // does not mention the parent (e.g. "Pakete" under "Besondere Angebote").
+  for (const href of links.keys()) {
+    const root = href.split('/').at(-1).split('-')[0];
+    if (excludedRoots.has(root)) links.delete(href);
   }
   if (!links.size) throw new Error('No categories found');
   return links;
 }
 
-export function listings(html, category) {
+export function categoryIds(pages, url) {
+  const path = url.split('/').at(-1);
+  const ids = new Set([path.split('-').at(-1)]);
+  for (const page of pages.keys()) {
+    const candidate = page.split('/').at(-1);
+    if (candidate.startsWith(path + '-')) ids.add(candidate.split('-').at(-1));
+  }
+  return ids;
+}
+
+export function listings(html, category, allowedIds = new Set()) {
   const main = descendants(parse(html)).find(node => attr(node, 'id') === 'accordion');
   if (!main) throw new Error('Missing shop content in ' + category);
   const items = [];
   for (const row of descendants(main)) {
     if (attr(row, 'class').split(/\s+/).includes('pages')) throw new Error('Check pagination for ' + category);
     if (row.tagName !== 'li' || !attr(row, 'id').startsWith('item_')) continue;
-    const id = Number(attr(row, 'id').split('_').at(-1));
+    const [, group, article] = attr(row, 'id').split('_');
+    // Aggregate pages embed subcategory IDs. Ignore unrelated sections.
+    if (group && !allowedIds.has(group)) continue;
+    const id = Number(article);
     const name = text(inClass(row, 'itemtitle'));
     const image = attr(descendants(inClass(row, 'imgwrap')).find(n => n.tagName === 'img'), 'src');
     const money = inClass(row, 'moneybox');
@@ -71,7 +97,7 @@ export function uniqueItems(rows) {
     if (old && (old.name !== row.name || old.price !== row.price || old.image !== row.image)) {
       throw new Error('Inconsistent article ' + row.id);
     }
-    // The menu lists special offers and parent groups before specific subcategories.
+    // The menu lists parent groups before specific subcategories.
     unique.set(row.id, { ...row, sale: Boolean(row.sale || old?.sale) });
   }
   return [...unique.values()].sort((a, b) => a.id - b.id);
@@ -96,7 +122,8 @@ if (import.meta.main) {
   const rows = [];
   const counts = {};
   for (const [url, category] of pages) {
-    const items = listings(await download(url), category);
+    const ids = categoryIds(pages, url);
+    const items = listings(await download(url), category, ids);
     console.log(category, items.length);
     counts[category] = items.length;
     rows.push(...items);
