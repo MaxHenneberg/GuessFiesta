@@ -63,7 +63,7 @@ test('the shared snapshot follows completed rounds across tabs and protects each
   await expect(other.locator('#result-streak strong')).toHaveText('1 Tag in Serie');
   await expect(other.locator('#result-streak span')).toHaveText('Flammenstufe Feuer');
   await expect(other.locator('summary')).toHaveCount(1);
-  await expect(other.getByText('Nicht geteilt')).toHaveCount(3);
+  await expect(other.getByText('Nicht geteilt')).toHaveCount(4);
   const answer = await other.evaluate(async date => {
     const { loadPuzzle, roundKey } = await import('../src/round.js');
     for (const key of ['monster', 'gebiete', 'skill']) {
@@ -88,7 +88,7 @@ test('the shared snapshot follows completed rounds across tabs and protects each
   await expect(other.locator('#result-streak')).toHaveAttribute('data-tier', '4');
   await expect(other.locator('#result-streak span')).toHaveText('Flammenstufe Diamond');
   await expect(other.locator('#result-streak svg > use')).toHaveAttribute('href', '#flame-4');
-  await expect(other.locator('.result-heading strong')).toHaveText(['Monster', 'Gebiete', 'NPCs', 'Skill']);
+  await expect(other.locator('.result-heading strong')).toHaveText(['Monster', 'Gebiete', 'NPCs', 'Skill', 'Taler']);
   await expect(other.locator('.result-score')).toHaveText([
     'Gelöst in 1 Versuch.', 'Nicht gelöst nach 6 Versuchen.', '1 Schritt Abstand', 'Gelöst in 1 Versuch.',
   ]);

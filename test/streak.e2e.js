@@ -24,7 +24,7 @@ test('only the first completion counts, even across tabs, categories and reloads
   await guess(page, 'Schnecke');
   await expect(count).toHaveText('1');
   await expect(other.locator('#streak-count')).toHaveText('1');
-  await expect(other.locator('#streak')).toHaveAccessibleName(/Feuer · 1 von 4/);
+  await expect(other.locator('#streak')).toHaveAccessibleName(/Feuer · 1 von 5/);
   await expect(page.locator('#streak-reward')).toContainText('1 Tag in Serie');
   await page.reload();
   await expect(count).toHaveText('1');
@@ -35,17 +35,17 @@ test('only the first completion counts, even across tabs, categories and reloads
   }
   await expect(count).toHaveText('1');
   await expect(page.locator('#share-preview')).toContainText('2 Kategorien');
-  await expect(page.locator('#streak-reward')).toContainText('Gold · 2 von 4');
-  await expect(other.locator('#streak')).toHaveAccessibleName(/Gold · 2 von 4/);
+  await expect(page.locator('#streak-reward')).toContainText('Gold · 2 von 5');
+  await expect(other.locator('#streak')).toHaveAccessibleName(/Gold · 2 von 5/);
 });
 
-test('all four tiers update an open dialog, survive reload and move into the weekly history', async ({ page }) => {
+test('the first four tiers update an open dialog, survive reload and move into the weekly history', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-04-06T12:00Z'));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./?kategorie=npc');
   const streak = page.locator('#streak');
   const dialog = page.locator('#streak-dialog');
-  await expect(streak).toHaveAccessibleName(/0 von 4/);
+  await expect(streak).toHaveAccessibleName(/0 von 5/);
   for (let i = 0; i < 3; i++) {
     await page.locator('[data-cell="D4"]').click();
     if (i < 2) {
@@ -53,7 +53,7 @@ test('all four tiers update an open dialog, survive reload and move into the wee
       await page.locator('#npc-next').click();
     }
   }
-  await expect(streak).toHaveAccessibleName(/Feuer · 1 von 4/);
+  await expect(streak).toHaveAccessibleName(/Feuer · 1 von 5/);
   await streak.press('Enter');
   const other = await page.context().newPage();
   await other.route('https://**', route => route.abort());
@@ -66,7 +66,7 @@ test('all four tiers update an open dialog, survive reload and move into the wee
       const { answer } = await loadPuzzle(category, date);
       localStorage.setItem(roundKey(category, date), JSON.stringify([answer.id]));
     }, category);
-    await expect(dialog.locator('#streak-progress')).toHaveText(name + ' · ' + tier + ' von 4 Kategorien');
+    await expect(dialog.locator('#streak-progress')).toHaveText(name + ' · ' + tier + ' von 5 Kategorien');
     await expect(dialog.locator('#streak-levels [aria-current="true"]')).toContainText(name);
     await expect(dialog.locator('.streak-hero use')).toHaveAttribute('href', '#flame-' + tier);
     await expect(streak.locator('svg > use')).toHaveAttribute('href', '#flame-' + tier);
@@ -85,10 +85,10 @@ test('all four tiers update an open dialog, survive reload and move into the wee
   await page.route('**/data/skills.csv', route => route.fulfill({ status: 503 }));
   await page.reload();
   await expect(page.locator('#share-preview')).toContainText('3 Kategorien');
-  await expect(streak).toHaveAccessibleName(/Diamond · 4 von 4/);
+  await expect(streak).toHaveAccessibleName(/Diamond · 4 von 5/);
   await page.clock.setFixedTime(new Date('2026-04-07T12:00Z'));
   await page.reload();
-  await expect(streak).toHaveAccessibleName(/1 Tag · Heute noch offen · 0 von 4/);
+  await expect(streak).toHaveAccessibleName(/1 Tag · Heute noch offen · 0 von 5/);
   await streak.click();
   await expect(dialog.locator('#streak-week li').nth(5)).toHaveAccessibleName(/Diamond/);
 });

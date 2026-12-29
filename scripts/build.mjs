@@ -1,7 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createSkillCatalog } from '../src/skill.js';
 import { parseMonsters } from '../src/monster.js';
-import { categories } from '../src/day-result.js';
+import { gameCategories as categories } from '../src/day-result.js';
+import { talerPuzzle } from '../src/taler.js';
 import { dailyNpcs, parseNpcs } from '../src/npc.js';
 import { gameSuffix, maxAttempts, resultCategories } from '../src/result-link.js';
 import { renderPreviewImage } from '../worker/preview-image.js';
@@ -15,6 +16,8 @@ if (!monsters.length) throw new Error('Monster data must contain at least one en
 const { entries: skills } = createSkillCatalog(await readFile(new URL('data/skills.csv', root), 'utf8'));
 const npcs = parseNpcs(await readFile(new URL('data/npc.csv', root), 'utf8'));
 dailyNpcs(npcs, 'build');
+const shop = JSON.parse(await readFile(new URL('data/taler.json', root), 'utf8'));
+talerPuzzle(shop, 'build');
 
 const sha = process.env.BUILD_SHA ?? 'local';
 if (!/^(?:local|[0-9a-f]{40})$/.test(sha)) throw new Error('Invalid build commit SHA.');
@@ -66,4 +69,4 @@ await writeFile(new URL('src/result-config.js', dist),
   'export const shareEndpoint = ' + JSON.stringify(shareEndpoint) + ';\n');
 
 await writeFile(new URL('commit.txt', dist), sha + '\n');
-console.log('Built ' + monsters.length + ' monster, ' + skills.length + ' skill and ' + npcs.length + ' NPC records.');
+console.log('Built ' + monsters.length + ' monster, ' + skills.length + ' skill, ' + npcs.length + ' NPC and ' + shop.items.length + ' shop records.');

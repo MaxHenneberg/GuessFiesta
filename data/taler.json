@@ -1,0 +1,4308 @@
+{
+  "asOf": "2026-12-29",
+  "counts": {
+    "Item des Tages": 1,
+    "Services": 0,
+    "Flash Sale": 6,
+    "Angebot der Woche": 11,
+    "Glückskisten": 27,
+    "Weihnachten": 160,
+    "Besondere Angebote": 116,
+    "Meistverkaufte Items": 0,
+    "Pakete": 8,
+    "Besondere Angebote - Montag": 22,
+    "Besondere Angebote - Dienstag": 32,
+    "Besondere Angebote - Mittwoch": 0,
+    "Besondere Angebote - Donnerstag": 0,
+    "Besondere Angebote - Freitag": 0,
+    "Besondere Angebote - Samstag": 0,
+    "Besondere Angebote - Sonntag": 0,
+    "Für Anfänger": 13,
+    "Aussehen": 319,
+    "Waffencover Sets": 12,
+    "Schönheitscoupons": 4,
+    "Kopf": 62,
+    "Gesicht": 25,
+    "Kostüme": 119,
+    "Rücken": 36,
+    "Rückseite": 14,
+    "Waffencover": 47,
+    "Rücksetzung": 19,
+    "Verstärkung": 48,
+    "Leveln": 12,
+    "Tränke": 8,
+    "Zauber [Amulette und Lizenzen]": 14,
+    "HP SP Booster": 14,
+    "Verbesserungen": 23,
+    "Verbesserungspakete": 8,
+    "Lapislazuli Glücksbringer": 5,
+    "Goldenes Juwel": 5,
+    "Rubin Glücksbringer": 5,
+    "Lager & Minihäuser": 35,
+    "Lagererweiterung": 11,
+    "Inventarerweiterung": 5,
+    "Minihaus": 14,
+    "Möbel": 4,
+    "Reittiere & Begleiter": 50,
+    "Zeitlich begrenzte Reittiere": 11,
+    "Permanente Reittier": 13,
+    "Begleiter": 26,
+    "Sonstiges": 54,
+    "Postfach": 0,
+    "Chat & Freunde": 6,
+    "Gilde": 8,
+    "Hochzeit": 6,
+    "Tänze": 34
+  },
+  "discounts": 154,
+  "missingOriginalPrice": [
+    {
+      "id": 24660,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Sonnenfinsternis-Kriegers"
+    },
+    {
+      "id": 24668,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Sonnenfinsternis-Magiers"
+    },
+    {
+      "id": 24671,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Sonnenfinsternis-Jägers"
+    },
+    {
+      "id": 24674,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Sonnenfinsternis-Priesters"
+    },
+    {
+      "id": 24677,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Sonnenfinsternis-Jokers"
+    },
+    {
+      "id": 24680,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Sonnenfinsternis-Kreuzritters"
+    },
+    {
+      "id": 24711,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Mondfinsternis-Kriegers"
+    },
+    {
+      "id": 24716,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Mondfinsternis-Magiers"
+    },
+    {
+      "id": 24721,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Mondfinsternis-Jägers"
+    },
+    {
+      "id": 24726,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Mondfinsternis-Priesters"
+    },
+    {
+      "id": 24731,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Mondfinsternis-Jokers"
+    },
+    {
+      "id": 24736,
+      "category": "Glückskisten",
+      "name": "Glückskiste des Mondfinsternis-Kreuzritters"
+    }
+  ],
+  "items": [
+    {
+      "id": 4353,
+      "category": "Permanente Reittier",
+      "name": "Diebischer Waschbär (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/997-SRaccoon_54a09196-be74-11e0-ae11-000c294b363e_f23675e0-1687-11e6-9528-f04da23e1770.jpg",
+      "price": 6000
+    },
+    {
+      "id": 4364,
+      "category": "Tänze",
+      "name": "Japanischer Partytanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5017-japandance_e581d454-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4372,
+      "category": "Tänze",
+      "name": "Alexander Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5015-alexan_e3af6ef2-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4376,
+      "category": "Rückseite",
+      "name": "Fuchsschwanz (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5507-Fuchsschwanz_5e7f39d8-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4383,
+      "category": "Tänze",
+      "name": "Koreanischer Partytanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5018-koreandance_e71dff72-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4387,
+      "category": "Kopf",
+      "name": "Tolle [+5% Krit][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9478-Tolle_5cfdbc10-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 4393,
+      "category": "Tänze",
+      "name": "Miku Miku Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MikuMiku_6d0e8db2-920a-11e2-9460-f04da23e1770.jpg",
+      "price": 1400
+    },
+    {
+      "id": 4396,
+      "category": "Tänze",
+      "name": "Lucky Star Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/lucky_c326b34c-b0db-11e2-9460-f04da23e1770.jpg",
+      "price": 1400
+    },
+    {
+      "id": 4409,
+      "category": "Kopf",
+      "name": "Katzenohren (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1286-Hat_Catear00_76a7f5a4-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4447,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Amulett der Verteidigung [+30% Verteidigung][1 Stunde][10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/7457-AmulettderVerteidigung_64ecbc00-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2460
+    },
+    {
+      "id": 4451,
+      "category": "HP SP Booster",
+      "name": "HP Verlängerer [+50% HP][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1052-HP_65e89af2-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3600
+    },
+    {
+      "id": 4459,
+      "category": "Rücksetzung",
+      "name": "Rücksetzungspille alle Statpunkte (1 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1049-statrre_62efd7c0-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 12150
+    },
+    {
+      "id": 4463,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Amulett der Kraft [+30% Schaden][1 Stunde][10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/8439-AmulettderKraft_63f21b06-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2460
+    },
+    {
+      "id": 4471,
+      "category": "Kostüme",
+      "name": "Erzmagierbuch Tanktop (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/133-Cos_TanktopArch01_e8bb6680-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 4479,
+      "category": "HP SP Booster",
+      "name": "SP Verlängerer [+50% SP][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1053-SP_66e5cea2-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3600
+    },
+    {
+      "id": 4483,
+      "category": "Tränke",
+      "name": "Trank der Macht [+10 Stats][1 Stunde]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5532-Mighty01_67e10286-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 880
+    },
+    {
+      "id": 4491,
+      "category": "Rücksetzung",
+      "name": "Rücksetzungspille alle Skillpunkte (1 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1048-skillrueck_6205f2c2-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 12150
+    },
+    {
+      "id": 4509,
+      "category": "Rückseite",
+      "name": "Dämonenschwanz (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3859-Tail_Devil00_4f3d054a-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4520,
+      "category": "Begleiter",
+      "name": "Kleines Geschenk (+3 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5309-MiniGift01_ef7a8c44-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1050
+    },
+    {
+      "id": 4546,
+      "category": "Gesicht",
+      "name": "Maske des heiligen Lichtes (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9287-HolyLightMask00_44ed57ac-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4550,
+      "category": "Kostüme",
+      "name": "Heiliges Licht [+5% Krit][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/914-Licht1_43ee3f4c-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 4554,
+      "category": "Kostüme",
+      "name": "Anzug des Jadekriegers (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/976-Jade_512931ee-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 4566,
+      "category": "Kostüme",
+      "name": "Trainingsanzug (+3% Krit)(+5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5308-TrackSuit01_ee8f53e6-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3600
+    },
+    {
+      "id": 4574,
+      "category": "Kostüme",
+      "name": "Adels Kleid/Anzug [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/708-CosM11_3b8220a8-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4578,
+      "category": "Kostüme",
+      "name": "Kleid/Anzug der Verliebten (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1714-Cos_WLovG1_9394d45c-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4582,
+      "category": "Kostüme",
+      "name": "Rotes Anführer Hemd (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5334-Red_Shirt_6ba6f07e-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4606,
+      "category": "Kostüme",
+      "name": "Sakura Hemd (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9781-Sakura_69913628-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4610,
+      "category": "Kostüme",
+      "name": "Schwarzes Hemd (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2816-Black_Shirt_6a0282d8-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4662,
+      "category": "Leveln",
+      "name": "EXP Boosterkarte (+100% Erfahrung)(1Tag)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Exp1_aad135b2-b16f-11e2-9460-f04da23e1770.jpg",
+      "price": 1215
+    },
+    {
+      "id": 4670,
+      "category": "Leveln",
+      "name": "Segen der Teva (kein EXP Verlust)(1 Tag)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4638-Blass_de5afbf6-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 300
+    },
+    {
+      "id": 4674,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Jägerlizenz (+100% Droprate)(1 Tag)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Jgerlizenz_7565410a-fbb0-11e0-8661-f04da23e17c1.jpg",
+      "price": 420
+    },
+    {
+      "id": 4678,
+      "category": "Leveln",
+      "name": "Atem der Wiederbelebung (5 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4641-LegelBreathing_e1439184-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1000
+    },
+    {
+      "id": 4682,
+      "category": "HP SP Booster",
+      "name": "HP + SP Steine Erweiterer [+100% HP und SP][1 Tag]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4639-soulsack_df45e09e-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 190
+    },
+    {
+      "id": 4686,
+      "category": "HP SP Booster",
+      "name": "HP + SP Verlängerer (+100% HP und SP)(1 Tag)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4640-963-HP_SP_e046bb1c-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 480
+    },
+    {
+      "id": 4696,
+      "category": "Waffencover",
+      "name": "Waffencover Reparaturset (Haltbarkeit 2,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/rep_8d33b0e8-ce89-11e2-9460-f04da23e1770.jpg",
+      "price": 500
+    },
+    {
+      "id": 4700,
+      "category": "Waffencover",
+      "name": "Waffencover Reparaturset (Haltbarkeit 10,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/rep_0f6c303a-ce8a-11e2-9460-f04da23e1770.jpg",
+      "price": 1045
+    },
+    {
+      "id": 4706,
+      "category": "Gesicht",
+      "name": "Fiesta Brille (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3289-Glasses_aac1de40-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 4734,
+      "category": "Begleiter",
+      "name": "Kleiner Feuervivi [+7 Stats][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3026-Vivi_ad598db0-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1250
+    },
+    {
+      "id": 4765,
+      "category": "Rückseite",
+      "name": "Schwanz einer schwarzen Katze (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5565-Tail_BCat04_a0567cae-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4771,
+      "category": "Kostüme",
+      "name": "Kostüm/Anzug der Weißen Ninja (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2567-whiteninja_9fd36b8e-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 4778,
+      "category": "Tänze",
+      "name": "Verdrehender Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9107-verdreht_9a2c5a7e-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4789,
+      "category": "Rückseite",
+      "name": "Schwanz eines Engels (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2741-Tail_Angel00_9e785632-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4793,
+      "category": "Rücken",
+      "name": "Doppelschwert der Götter (+6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4221-SealedDoubleSword00_9c130928-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3400
+    },
+    {
+      "id": 4810,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Experten Wissen [7 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1754-Wissen1_9497b39c-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 5800
+    },
+    {
+      "id": 4818,
+      "category": "Hochzeit",
+      "name": "Blitzscheidung [1 Nutzung]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3885-Divorce_969b890c-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 10000
+    },
+    {
+      "id": 4832,
+      "category": "Tänze",
+      "name": "Unterhaltungs-Tanz 3 [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4745-Emotion_ChargdDance43_8fcbdd02-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4836,
+      "category": "Tänze",
+      "name": "Unterhaltungs-Tanz 2 [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9167-Emotion_ChargdDance41_8ecf6fe0-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4840,
+      "category": "Tänze",
+      "name": "Unterhaltungs-Tanz 1 [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9311-Emotion_ChargdDance39_8dcfca68-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4844,
+      "category": "Tänze",
+      "name": "Gruppentanz 3 [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4026-Emotion_ChargdDance37_8cbd9ec0-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4855,
+      "category": "Kopf",
+      "name": "Horn eines Einhorns [+2% Krit][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9887-UnicornCornu00_925d15e0-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 4865,
+      "category": "Rücken",
+      "name": "Magisches Licht (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9427-FloatingSpirit00_86fb27e6-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 4869,
+      "category": "Rücken",
+      "name": "Wurfstern (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1571-ThrowingStar00_88646c64-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1700
+    },
+    {
+      "id": 4882,
+      "category": "Rückseite",
+      "name": "Schwanz des Phoenix (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3051-Phoenixtail_57618ec6-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2200
+    },
+    {
+      "id": 4886,
+      "category": "Kopf",
+      "name": "Beagle Hut [+3% Krit][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/999-Beagle_567783ee-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1700
+    },
+    {
+      "id": 4898,
+      "category": "Tänze",
+      "name": "Gewinner-Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1672-Gewinner_7ee98390-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4902,
+      "category": "Tänze",
+      "name": "Wellen-Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1673-8058-Emotion_ChargdDance19_7f9b4abc-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4911,
+      "category": "Tänze",
+      "name": "Seifenblasen-Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2095-Emotion_ChargdDance25_8288d974-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4915,
+      "category": "Tänze",
+      "name": "Roboter-Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/935-Emotion_ChargdDance27_836f276c-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4919,
+      "category": "Tänze",
+      "name": "Go Go - Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1674-gogo_80a10866-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4923,
+      "category": "Tänze",
+      "name": "Schwingen-Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3601-Emotion_ChargdDance23_8188d4a2-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4927,
+      "category": "Tänze",
+      "name": "Gruppentanz 1 [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5306-Emotion_ChargdDance33_8b122a00-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4931,
+      "category": "Tänze",
+      "name": "Gruppentanz 2 [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/6928-Emotion_ChargdDance35_8bbd5cae-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2000
+    },
+    {
+      "id": 4935,
+      "category": "Tänze",
+      "name": "Grashüpfer-Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3747-Emotion_ChargdDance29_845ad0ae-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4939,
+      "category": "Tänze",
+      "name": "Not a Girl - Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4039-Emotion_ChargdDance31_855c0284-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4943,
+      "category": "Schönheitscoupons",
+      "name": "Basis Schönheitssalon (1 Nutzung)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/91-Spray_BasisSchoenheitssalon_big_6d6e6992-d25a-11e0-af51-f04da23e17c1.jpg",
+      "price": 2100
+    },
+    {
+      "id": 4949,
+      "category": "Leveln",
+      "name": "Segen der Teva (kein EXP Verlust)(7 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/88-teva_dd778822-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 4952,
+      "category": "Leveln",
+      "name": "Segen der Teva (kein EXP Verlust)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/89-teva_de23c24a-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 7000
+    },
+    {
+      "id": 4955,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Amulett der Verteidigung [+20% Verteidigung][1 Stunde][10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/87-DPower01_dcbaf6ee-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1850
+    },
+    {
+      "id": 4958,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Amulett der Kraft [+20% Schaden][1 Stunde][10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1215-APower01_dbfe8d92-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1850
+    },
+    {
+      "id": 4961,
+      "category": "Lapislazuli Glücksbringer",
+      "name": "Lapislazuli Glücksbringer Level 2 [10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/8008-PerfectBuleMile_da08ddbc-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 800
+    },
+    {
+      "id": 4965,
+      "category": "Lapislazuli Glücksbringer",
+      "name": "Lapislazuli Glücksbringer Level 3 [10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/83-PerfectBuleMile_db03a6fc-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1200
+    },
+    {
+      "id": 4969,
+      "category": "Rubin Glücksbringer",
+      "name": "Rubin Glücksbringer Level 3 [10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/80-Rubin1_d81169fc-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 2400
+    },
+    {
+      "id": 4973,
+      "category": "Lapislazuli Glücksbringer",
+      "name": "Lapislazuli Glücksbringer Level 1 [10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/24-PerfectBuleMile_d90efe50-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 400
+    },
+    {
+      "id": 4977,
+      "category": "Rubin Glücksbringer",
+      "name": "Rubin Glücksbringer Level 1 [10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/78-Rubin1_d60be5f6-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 800
+    },
+    {
+      "id": 4981,
+      "category": "Rubin Glücksbringer",
+      "name": "Rubin Glücksbringer Level 2 [10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/79-Rubin1_d70f5d98-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1600
+    },
+    {
+      "id": 4988,
+      "category": "HP SP Booster",
+      "name": "HP + SP Erweiterer [+30% HP und SP] [1 Stunde]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/77-HP_SP_d50a370c-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1650
+    },
+    {
+      "id": 5018,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Waschbär [Geschwindigkeit 200][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/70-Rac_d02d1b64-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1400
+    },
+    {
+      "id": 5031,
+      "category": "Kopf",
+      "name": "Silberne Krone (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/676-Hat_Crown02_d2afb71a-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2200
+    },
+    {
+      "id": 5049,
+      "category": "Rücksetzung",
+      "name": "Stats Rücksetzungsrollen (10 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/90-stats_ded4be10-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 3700
+    },
+    {
+      "id": 5052,
+      "category": "Verbesserungspakete",
+      "name": "Alchemist 1",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/8796-78-Rubin1_d492214e-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1200
+    },
+    {
+      "id": 5055,
+      "category": "Lagererweiterung",
+      "name": "Große Kiste (+2 Kisten im Lager)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1113-AddStorageBox02_f016493c-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 3280
+    },
+    {
+      "id": 5059,
+      "category": "Verbesserungspakete",
+      "name": "Alchemist 2",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/139-78-Rubin1_d555cb9e-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2400
+    },
+    {
+      "id": 5062,
+      "category": "Tränke",
+      "name": "Lebens Trank 3",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/120-LP_f106d546-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1850
+    },
+    {
+      "id": 5066,
+      "category": "Verbesserungspakete",
+      "name": "Alchemist 3",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/7126-78-Rubin1_d6129f94-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3800
+    },
+    {
+      "id": 5069,
+      "category": "Tränke",
+      "name": "Magie Trank 3",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/121-Sp_f208edd0-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1850
+    },
+    {
+      "id": 5077,
+      "category": "Lagererweiterung",
+      "name": "Kleine Kiste [+1 Kiste im Lager][7 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/6022-AddStorageBox_ee772ae2-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 545
+    },
+    {
+      "id": 5081,
+      "category": "Inventarerweiterung",
+      "name": "Eisenkoffer (+2 Inventartaschen)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/178-AddInven02_efdaebc6-be73-11e0-ae11-000c294b363e_fd89924a-3f43-11e5-8540-f04da23e17c1_a266386a-5793-11e5-8540-f04da23e17c1.jpg",
+      "price": 17500
+    },
+    {
+      "id": 5084,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Zauber Bundle",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4466-details168_d8ca90ac-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 8400
+    },
+    {
+      "id": 5087,
+      "category": "Rücksetzung",
+      "name": "Reset Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4472-ReloadAll_d9870106-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 20000
+    },
+    {
+      "id": 5091,
+      "category": "Inventarerweiterung",
+      "name": "Alter Beutel (+1 Inventartasche)(7 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9922-AddInven01_ed50caf6-be73-11e0-ae11-000c294b363e_ed9416b4-11d7-11e6-9528-f04da23e1770.jpg",
+      "price": 850
+    },
+    {
+      "id": 5094,
+      "category": "Inventarerweiterung",
+      "name": "Alter Beutel (+1 Inventartasche)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9922-AddInven01_ed50caf6-be73-11e0-ae11-000c294b363e_dba0823a-11d7-11e6-9528-f04da23e1770.jpg",
+      "price": 2400
+    },
+    {
+      "id": 5111,
+      "category": "Rücksetzung",
+      "name": "Lizenzlöschung (1 Nutzung)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/102-lizenz_e8e986ec-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 945
+    },
+    {
+      "id": 5126,
+      "category": "HP SP Booster",
+      "name": "HP + SP Verlängerer (+50% HP und SP)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/99-HP_SP_e655249a-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 6750
+    },
+    {
+      "id": 5129,
+      "category": "Möbel",
+      "name": "Reparaturset für Hausrat [Haltbarkeit 100]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/8773-FurnitureEndure_ccd9e7de-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 100
+    },
+    {
+      "id": 5133,
+      "category": "HP SP Booster",
+      "name": "HP + SP Verlängerer [+50% HP und SP][7 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/98-963-HP_SP_e5536dcc-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 2550
+    },
+    {
+      "id": 5137,
+      "category": "Möbel",
+      "name": "Reparaturset für Hausrat [Haltbarkeit 700]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2305-FurnitureEndure_cecff0a6-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 450
+    },
+    {
+      "id": 5145,
+      "category": "Möbel",
+      "name": "Reparaturset für Hausrat [Haltbarkeit 300]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3002-FurnitureEndure_cdd34158-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 250
+    },
+    {
+      "id": 5153,
+      "category": "Leveln",
+      "name": "Atem der Wiederbelebung (1 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4352-LegelBreathing_d04a0084-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 300
+    },
+    {
+      "id": 5160,
+      "category": "Schönheitscoupons",
+      "name": "Luxus Schönheitssalon (1 Nutzung)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/91-Spray_BasisSchoenheitssalon_big_7bcd4986-d25a-11e0-af51-f04da23e17c1.jpg",
+      "price": 4700
+    },
+    {
+      "id": 5164,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Meisterlicher Bergbau [+100% Geschwindigkeit beim Abbau][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/97-bau1_e468abca-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 7120
+    },
+    {
+      "id": 5168,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Segen der Drachen Paket (+3% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/6562-RedDragonProtection_d3ab2262-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1800
+    },
+    {
+      "id": 5179,
+      "category": "Kostüme",
+      "name": "Hellblauer Smoking/Ballkleid [+5% Krit][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/29-CosM05_bd5fc1da-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 5188,
+      "category": "Gesicht",
+      "name": "Glänzende Brille (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/13-4396-Glas_Dandy_ba5a829a-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 5192,
+      "category": "Gesicht",
+      "name": "Schwarze Brille (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9182-CircleBGlas00_b9b1ea9a-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 2200
+    },
+    {
+      "id": 5269,
+      "category": "Begleiter",
+      "name": "Kleiner Boogy [+2 Stats][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/981-Boogie_c0e62c22-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1000
+    },
+    {
+      "id": 5293,
+      "category": "Chat & Freunde",
+      "name": "Serverschrei [1 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5743-Roar_b3f6db64-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 6000
+    },
+    {
+      "id": 5298,
+      "category": "Rücksetzung",
+      "name": "Produktionsfähigkeit Rücksetzungsrolle [1 Nutzung]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/101-prod_e7fa9320-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 2100
+    },
+    {
+      "id": 5338,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Hund (Geschwindigkeit 200)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4514-Dog00Web_b22564ae-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1400
+    },
+    {
+      "id": 5386,
+      "category": "Kostüme",
+      "name": "Sakura Kostüm (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5407-COS_SAKURA00_296aa020-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 5394,
+      "category": "Kostüme",
+      "name": "Ninja Kostüm (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/649-3757-Cos_Ninja00_3286b4e6-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2800
+    },
+    {
+      "id": 5400,
+      "category": "Gesicht",
+      "name": "Agenten Sonnenbrille (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1465-Glas_SunMatrix00_2869b882-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2200
+    },
+    {
+      "id": 5404,
+      "category": "Gesicht",
+      "name": "Bibliothekaren Brille (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/755-7515-hornbrille_4036cc3e-be74-11e0-ae11-000c294b363e.JPG",
+      "price": 2800
+    },
+    {
+      "id": 5408,
+      "category": "Minihaus",
+      "name": "Vasen Haus [+5 Slots][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/770-2_43777830-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1000
+    },
+    {
+      "id": 5423,
+      "category": "Lapislazuli Glücksbringer",
+      "name": "Lapislazuli Glücksbringer Level 5 [10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/7907-24-PerfectBuleMile_d7cfbde4-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2600
+    },
+    {
+      "id": 5427,
+      "category": "Lapislazuli Glücksbringer",
+      "name": "Lapislazuli Glücksbringer Level 4 (10 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/6866-PerfectBuleMile_316b0120-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1900
+    },
+    {
+      "id": 5431,
+      "category": "Rubin Glücksbringer",
+      "name": "Rubin Glücksbringer Level 5 [10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/671-7429-PerfectRedEye_d6d2d548-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 5200
+    },
+    {
+      "id": 5435,
+      "category": "Rubin Glücksbringer",
+      "name": "Rubin Glücksbringer Level 4 (10 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/636-Rubin1_3033e75e-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3800
+    },
+    {
+      "id": 5451,
+      "category": "Kostüme",
+      "name": "Frühjahrskleidung (Hose) (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/8178-Boop12_21207692-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1700
+    },
+    {
+      "id": 5472,
+      "category": "Kopf",
+      "name": "Drachenhörner (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9689-Hat_DHorn00_19fe04ec-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1700
+    },
+    {
+      "id": 5480,
+      "category": "Begleiter",
+      "name": "Kleiner Lich [+8 Stats][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2054-MiniGentleLich_133c60c2-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1300
+    },
+    {
+      "id": 5485,
+      "category": "HP SP Booster",
+      "name": "SP Steine Erweiterer [+200% SP Steine][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/7077-SPStone05_49c31eba-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 5272
+    },
+    {
+      "id": 5489,
+      "category": "HP SP Booster",
+      "name": "SP Steine Erweiterer [+100% SP Steine][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/7997-SPStone00_2685c9d4-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2775
+    },
+    {
+      "id": 5493,
+      "category": "HP SP Booster",
+      "name": "SP Steine Erweiterer [+100% SP Steine][7 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3824-SPStone00_258aca16-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 925
+    },
+    {
+      "id": 5503,
+      "category": "Tränke",
+      "name": "Magie Trank 4",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/545-Sp_229650d2-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3500
+    },
+    {
+      "id": 5507,
+      "category": "Tränke",
+      "name": "Lebenstrank 4",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/544-LP_2196308a-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3500
+    },
+    {
+      "id": 5514,
+      "category": "HP SP Booster",
+      "name": "Lebenssteine Erweiterer 2",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/941-HPStone05_48c9b794-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 5415
+    },
+    {
+      "id": 5518,
+      "category": "HP SP Booster",
+      "name": "HP Stein Erweiterer 1 [+100% HP Steine][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5618-HPStone00_248f168a-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2850
+    },
+    {
+      "id": 5522,
+      "category": "HP SP Booster",
+      "name": "HP Steine Erweiterer [+100% HP Steine][7 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/650-HPStone00_23945c90-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 950
+    },
+    {
+      "id": 5556,
+      "category": "Gesicht",
+      "name": "Augenklappe (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9341-OneEyed00_0d163f74-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1700
+    },
+    {
+      "id": 5568,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Skarabäus (Geschwindigkeit 200)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5870-Gigl_0fa7dd06-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1400
+    },
+    {
+      "id": 5576,
+      "category": "Kostüme",
+      "name": "Frühjahrskleidung (Jacke) (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/530-Boop11_1fc479c4-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1700
+    },
+    {
+      "id": 5582,
+      "category": "Tränke",
+      "name": "Trank der Macht [+10 Stats][4 Stunden]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9798-Mighty01_143967fe-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2650
+    },
+    {
+      "id": 5586,
+      "category": "Gilde",
+      "name": "Gilden-Ausrichtungsänderer [1 Nutzung]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/459-gildenausrichter_15341780-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3500
+    },
+    {
+      "id": 5590,
+      "category": "Gilde",
+      "name": "Gilden-Namenänderung [1 Nutzung]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/460-gildennamen_163147fc-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 3000
+    },
+    {
+      "id": 5594,
+      "category": "Schönheitscoupons",
+      "name": "Premium Schönheitssalon (1 Nutzung)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/91-Spray_BasisSchoenheitssalon_big_a67f8c7a-d25a-11e0-af51-f04da23e17c1.jpg",
+      "price": 3100
+    },
+    {
+      "id": 5598,
+      "category": "Rücksetzung",
+      "name": "Skill Rücksetzungsrollen (10 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/92-skill_e052e9a6-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 3700
+    },
+    {
+      "id": 5601,
+      "category": "Goldenes Juwel",
+      "name": "Goldenes Juwel Level 1",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/129-278-GoldN01_f674def6-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 350
+    },
+    {
+      "id": 5605,
+      "category": "Goldenes Juwel",
+      "name": "Goldenes Juwel Level 2",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/130-278-GoldN01_f771aabe-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 700
+    },
+    {
+      "id": 5609,
+      "category": "Goldenes Juwel",
+      "name": "Goldenes Juwel Level 3",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/131-278-GoldN01_f8779824-be73-11e0-ae11-000c294b363e.jpg",
+      "price": 1100
+    },
+    {
+      "id": 5613,
+      "category": "Goldenes Juwel",
+      "name": "Goldenes Juwel Level 4",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4622-2475-GoldN01_da826050-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1700
+    },
+    {
+      "id": 5617,
+      "category": "Goldenes Juwel",
+      "name": "Goldenes Juwel Level 5",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4623-2475-GoldN01_db7f4162-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 2300
+    },
+    {
+      "id": 5621,
+      "category": "Inventarerweiterung",
+      "name": "Das große Lager Paket (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/254-lager_013f21ac-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 10075
+    },
+    {
+      "id": 5637,
+      "category": "Hochzeit",
+      "name": "Großes Hochzeits Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/285-Big_Wedding_package_07ed1b26-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 7800
+    },
+    {
+      "id": 5641,
+      "category": "Hochzeit",
+      "name": "Kleines Hochzeitspaket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/283-Small_Wedding_package_05f145e0-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 5100
+    },
+    {
+      "id": 5645,
+      "category": "Hochzeit",
+      "name": "Luxuriöses Hochzeits Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/286-Royal_Wedding_package_08fbb608-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 10700
+    },
+    {
+      "id": 5649,
+      "category": "Hochzeit",
+      "name": "Verlobungsring [1 Nutzung]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4654-ProposeRing_0509a096-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1000
+    },
+    {
+      "id": 5653,
+      "category": "Rücksetzung",
+      "name": "Geschlechtsumwandlung (1 Nutzung)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/267-1586-UniC00_Geschlechtsumwandlung_big_d97e51e2-d25a-11e0-af51-f04da23e17c1.jpg",
+      "price": 3200
+    },
+    {
+      "id": 5725,
+      "category": "Rücksetzung",
+      "name": "Charakternamensänderung (Normal)(1 Nutzung)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/namechange2_b90b6266-eff5-11e0-8661-f04da23e17c1_42231d0e-81c2-11e3-9460-f04da23e1770.jpg",
+      "price": 5900
+    },
+    {
+      "id": 5768,
+      "category": "Minihaus",
+      "name": "Samurai Haus (+5 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Samuraihaus_76f4a812-06eb-11e1-8661-f04da23e17c1.jpg",
+      "price": 1000
+    },
+    {
+      "id": 5852,
+      "category": "Kopf",
+      "name": "Ninja Hut (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5438-ninjahut_5f662348-be74-11e0-ae11-000c294b363e.jpg",
+      "price": 1700
+    },
+    {
+      "id": 5915,
+      "category": "Gesicht",
+      "name": "Kebingmaske (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4593-details1778_0d8b4242-fb19-11e0-8661-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 6053,
+      "category": "Hochzeit",
+      "name": "Hochzeits Antrag (1 Nutzung)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2830-WeddingApplication_27d3d238-fe41-11e0-8661-f04da23e17c1.jpg",
+      "price": 3500
+    },
+    {
+      "id": 6082,
+      "category": "Begleiter",
+      "name": "Kleine Schwarze Katze (+6 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MiniBlackCat01_efd1aed2-fe54-11e0-8661-f04da23e17c1.jpg",
+      "price": 1200
+    },
+    {
+      "id": 6107,
+      "category": "Tänze",
+      "name": "Zombie Tanz II [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4579-11463_-_Emotion_ChargdDance18_7b463196-fe6d-11e0-8661-f04da23e17c1.jpg",
+      "price": 2000
+    },
+    {
+      "id": 6110,
+      "category": "Tänze",
+      "name": "Zombie Tanz I [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4597-4586-Emotion_ChargdDance17_97219cac-fe6d-11e0-8661-f04da23e17c1.jpg",
+      "price": 2000
+    },
+    {
+      "id": 6120,
+      "category": "Rückseite",
+      "name": "Fantastische Gitarre (+4% Krit)(+10% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4317-StringIVInstrument_470b9870-ffe0-11e0-8661-f04da23e17c1.jpg",
+      "price": 7800
+    },
+    {
+      "id": 6212,
+      "category": "Kopf",
+      "name": "Traditioneller koreanischer Hut (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/details972_b07d99ca-0a26-11e1-8661-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 6221,
+      "category": "Kostüme",
+      "name": "Hanbok (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/details3674_fcf02084-0a26-11e1-8661-f04da23e17c1.jpg",
+      "price": 2800
+    },
+    {
+      "id": 6239,
+      "category": "Kostüme",
+      "name": "Karminrotes Seidenkostüm (+7% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_CrimsonSilk01_6fd70abe-0a21-11e1-8661-f04da23e17c1.png",
+      "price": 3900
+    },
+    {
+      "id": 6242,
+      "category": "Kopf",
+      "name": "Hasenknoten (+6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_BunnyBun01_78b65f74-0a1f-11e1-8661-f04da23e17c1_0d6d9434-d236-11e4-8540-f04da23e17c1_092a71f0-70b8-11e5-8540-f04da23e17c1.png",
+      "price": 3400
+    },
+    {
+      "id": 6263,
+      "category": "Kopf",
+      "name": "Traditioneller chinesischer Hut 2 (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/details3656_9265380c-0a27-11e1-8661-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 6266,
+      "category": "Kopf",
+      "name": "Traditioneller chinesischer Hut 1 (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/details3629_d22a772c-0a27-11e1-8661-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 6269,
+      "category": "Kostüme",
+      "name": "Traditionelles chinesisches Kostüm (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/details3631_1761f630-0a28-11e1-8661-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 6272,
+      "category": "Gesicht",
+      "name": "Chinesische Drachenmaske (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/details3657_0228c23e-0a29-11e1-8661-f04da23e17c1.jpg",
+      "price": 2200
+    },
+    {
+      "id": 6275,
+      "category": "Kopf",
+      "name": "Drachenhut (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/details3684_31eef718-0a29-11e1-8661-f04da23e17c1.jpg",
+      "price": 2200
+    },
+    {
+      "id": 6296,
+      "category": "Minihaus",
+      "name": "Dreifarbiges Reiskuchen Haus [+5 Slots][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/details4010_9f90147a-0a2c-11e1-8661-f04da23e17c1.jpg",
+      "price": 1000
+    },
+    {
+      "id": 6401,
+      "category": "Waffencover",
+      "name": "Weißes Schwert der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/6678-WhiteSwordofPurity_58691a7c-14ec-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6404,
+      "category": "Waffencover",
+      "name": "Weißes Zweihand-Schwert der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2524-WLovBastard_f81404ce-14ec-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6406,
+      "category": "Waffencover",
+      "name": "Weiße Axt der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4935-WLovAxe_5f5b81da-14ec-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6410,
+      "category": "Waffencover",
+      "name": "Weißer Streitkolben der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1021-WLovMace_48620dce-14eb-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6412,
+      "category": "Waffencover",
+      "name": "Weißer Bogen der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4747-WLovBow_3578e372-14eb-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6415,
+      "category": "Waffencover",
+      "name": "Weiße Armbrust der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1024-WLovCBow_0638e826-14ed-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6418,
+      "category": "Waffencover",
+      "name": "Weißer Stab der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9775-WLovStaff_5d01bff8-14ec-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6420,
+      "category": "Waffencover",
+      "name": "Weißes Zepter der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/9586-WLovWand_5ab9bbc4-14ec-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6423,
+      "category": "Waffencover",
+      "name": "Weiße Klauen der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2345-WLovClaw_3c3bb9f0-14eb-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6426,
+      "category": "Waffencover",
+      "name": "Weiße Doppelschwerter der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/7435-WLovDSword_fe0ced82-14ec-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6433,
+      "category": "Waffencover",
+      "name": "Weißer Hammer der Reinheit (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3623-WLovHammer_43baf2cc-14eb-11e1-8661-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 6439,
+      "category": "Permanente Reittier",
+      "name": "Säbelzahntiger (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4033-Sabertooth_e0b9584a-15c0-11e1-8661-f04da23e17c1.jpg_f16c45be-b409-11e3-927f-f04da23e1770.png",
+      "price": 6000
+    },
+    {
+      "id": 6500,
+      "category": "Rückseite",
+      "name": "Hasenpuschel (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1960-Hasenpuschel_b001cbe0-be74-11e0-ae11-000c294b363e_b367eb02-e41d-11e4-8540-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 6583,
+      "category": "Kostüme",
+      "name": "Rote Weihnachtskleidung (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5334-Cos_XMasR_ae401166-1b69-11e1-8661-f04da23e17c1.jpg",
+      "price": 2800
+    },
+    {
+      "id": 6591,
+      "category": "Kopf",
+      "name": "Glocken von Isya (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/8147-Hat_IshaBell00_488abee2-1b5b-11e1-8661-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 6605,
+      "category": "Kopf",
+      "name": "Hut der Weihnachtselfen (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/3470-Hat_Xmas00_6807736e-1b5b-11e1-8661-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 6613,
+      "category": "Kopf",
+      "name": "Himmelblauer Weihnachtshut (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2614-XMasHat03_1_e35e77a0-1b5c-11e1-8661-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 6631,
+      "category": "Begleiter",
+      "name": "Lebkuchenmann (+4 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4695-5792-MiniGingerBread01_64bb614a-1b68-11e1-8661-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 6655,
+      "category": "Kostüme",
+      "name": "Kostüm der Weihnachtselfen (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2608-Cos_Xmas04_a4ecdb38-1b5c-11e1-8661-f04da23e17c1.jpg",
+      "price": 2800
+    },
+    {
+      "id": 6681,
+      "category": "Minihaus",
+      "name": "Schneemann Haus (+5 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Schneemann_Haus_98b22f42-1f4b-11e1-8661-f04da23e17c1.jpg",
+      "price": 1000
+    },
+    {
+      "id": 6687,
+      "category": "Minihaus",
+      "name": "Lebkuchenhaus (+5 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4698-9297-GingerBreadHouse01_5eb8bf72-1c0d-11e1-8661-f04da23e17c1.jpg",
+      "price": 1000
+    },
+    {
+      "id": 6700,
+      "category": "Kopf",
+      "name": "Rote Weihnachtsmütze (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/7476-XMasHat01_1_badc0f44-1c25-11e1-8661-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 6706,
+      "category": "Kopf",
+      "name": "Schwarze Weihnachtsmütze (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Schwarze_f8132eac-1f4e-11e1-8661-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 6711,
+      "category": "Kostüme",
+      "name": "Weiße Weihnachtskleidung (+7% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_XMasW_def9aacc-1c24-11e1-8661-f04da23e17c1.jpg",
+      "price": 3900
+    },
+    {
+      "id": 6713,
+      "category": "Kostüme",
+      "name": "Himmelblaue Weihnachtskleidung (+7% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2616-Cos_XMasG_6c338d3c-1c24-11e1-8661-f04da23e17c1.jpg",
+      "price": 3900
+    },
+    {
+      "id": 6715,
+      "category": "Kostüme",
+      "name": "Schwarze Weihnachtskleidung (+7% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/282-Cos_XMasB_77663970-1c24-11e1-8661-f04da23e17c1.jpg",
+      "price": 3900
+    },
+    {
+      "id": 6784,
+      "category": "Gesicht",
+      "name": "Immergrüne Gläser (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Glas_Evergreen01_fcec9d50-272d-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 2800
+    },
+    {
+      "id": 6789,
+      "category": "Rücken",
+      "name": "Adventskranz (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_Wreath01_08e14700-272e-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 2200
+    },
+    {
+      "id": 6798,
+      "category": "Kostüme",
+      "name": "Schneemann Kostüm (+7% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_SnowMan01_804cf91c-272c-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 3900
+    },
+    {
+      "id": 6803,
+      "category": "Gesicht",
+      "name": "Rudolphs rote Nase (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Mask_RedNose01_4916f46c-272b-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 6805,
+      "category": "Minihaus",
+      "name": "Weihnachtsstiefel Haus (+5 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/H_SnowBoot01_4226b188-272b-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 1000
+    },
+    {
+      "id": 6815,
+      "category": "Kopf",
+      "name": "Schneemann Hut (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_SnowMan01_76e19ec8-272c-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 2200
+    },
+    {
+      "id": 6816,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Randy das Rentier (Geschwindigkeit 220)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/M_Reindeer01_93c8d9de-272c-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 2000
+    },
+    {
+      "id": 6884,
+      "category": "Glückskisten",
+      "name": "Glückskiste",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/BrownLucky_f2c9e498-903e-11e1-be41-f04da23e1770.png",
+      "price": 1600
+    },
+    {
+      "id": 6934,
+      "category": "Verbesserungspakete",
+      "name": "Alchemist 5",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Red02_cd21ae56-4b5b-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 8100
+    },
+    {
+      "id": 6936,
+      "category": "Verbesserungspakete",
+      "name": "Alchemist 4",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Red02_c94eb774-4b5b-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 5800
+    },
+    {
+      "id": 7151,
+      "category": "Kopf",
+      "name": "Roter Panda Hut (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_RedPanda01_32dd9fc8-5c93-11e1-a6e0-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 7182,
+      "category": "Waffencover",
+      "name": "Glücks-Axt (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Axt_2fa14804-ce8a-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7186,
+      "category": "Waffencover",
+      "name": "Glücks-Bogen (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/bogen_afc8005a-ce89-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7188,
+      "category": "Waffencover",
+      "name": "Glücks-Zweihandschwert (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2h_7b2cd140-ce89-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7192,
+      "category": "Waffencover",
+      "name": "Glücks-Armbrust (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Armbrust_db0ecd8c-eac9-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7194,
+      "category": "Waffencover",
+      "name": "Glücks-Klauen (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Klauen_21009de0-ce8a-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7198,
+      "category": "Waffencover",
+      "name": "Glücks-Hammer (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hammer_f3d3961a-ce89-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7199,
+      "category": "Waffencover",
+      "name": "Glücks-Streitkolben (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Kolben_e5419e1c-ce89-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7204,
+      "category": "Waffencover",
+      "name": "Glücks-Doppelschwerter (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Doppel_d37255d2-ce89-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7207,
+      "category": "Waffencover",
+      "name": "Glücks-Schwert (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/schwert_9e38de4a-ce89-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7210,
+      "category": "Waffencover",
+      "name": "Glücks-Stab (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/stab_c44a0e56-ce89-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7213,
+      "category": "Waffencover",
+      "name": "Glücks-Zepter (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Zepter_0387e7b4-ce8a-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 7254,
+      "category": "Kostüme",
+      "name": "Nomikos Kostüm (+8% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_Kaffoo01_84e81002-74ce-11e1-be41-f04da23e1770.jpg",
+      "price": 4500
+    },
+    {
+      "id": 7256,
+      "category": "Gesicht",
+      "name": "Venezianische Maske (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Mask_Dance01_3e0f14ea-74cf-11e1-be41-f04da23e1770.jpg",
+      "price": 2200
+    },
+    {
+      "id": 7258,
+      "category": "Rücken",
+      "name": "Feenflügel (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_Fairy01_f4e80840-74cd-11e1-be41-f04da23e1770.jpg",
+      "price": 2200
+    },
+    {
+      "id": 7341,
+      "category": "Rückseite",
+      "name": "Faun Schwanz (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Tail_Faun01_20b260ea-886c-11e1-be41-f04da23e1770.jpg",
+      "price": 1700
+    },
+    {
+      "id": 7548,
+      "category": "Rücksetzung",
+      "name": "Bindungsrücksetzungsrolle (Level 5)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/PutOnClear_e1a6b14c-b149-11e1-aa95-f04da23e17c1.jpg",
+      "price": 8400
+    },
+    {
+      "id": 7552,
+      "category": "Rücksetzung",
+      "name": "Bindungsrücksetzungsrolle (Level 4)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/PutOnClear_c31f7786-b149-11e1-aa95-f04da23e17c1.jpg",
+      "price": 6200
+    },
+    {
+      "id": 7704,
+      "category": "Rückseite",
+      "name": "Schwanz des Schattenfuchses (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/tail_6ad24268-b63d-11e1-aa95-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 7733,
+      "category": "Kostüme",
+      "name": "Schattenfuchs Kostüm (+6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/schattenfuchs_kosuem_ea964086-b63c-11e1-aa95-f04da23e17c1.jpg",
+      "price": 3400
+    },
+    {
+      "id": 7766,
+      "category": "Gesicht",
+      "name": "Maske des Schattenfuchses (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Maske_0fcb4c02-b63d-11e1-aa95-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 7825,
+      "category": "Rückseite",
+      "name": "Kitsunes Schweif (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Tail_Wolf01_0e14af7a-8d88-11e2-9460-f04da23e1770.jpg",
+      "price": 2200
+    },
+    {
+      "id": 7828,
+      "category": "Kostüme",
+      "name": "Waldfeen Kostüm (+6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_Meadow01_af41be86-9d39-11e2-9460-f04da23e1770.jpg",
+      "price": 3400
+    },
+    {
+      "id": 7982,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Verzauberter Otter [Geschwindigkeit 240][30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Otter_950445bc-b14d-11e1-aa95-f04da23e17c1.jpg",
+      "price": 2000
+    },
+    {
+      "id": 8048,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Schattendrache (Geschwindigkeit 280)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/M_ShadowDragon01_1_c023b69c-b60c-11e1-aa95-f04da23e17c1.jpg",
+      "price": 2700
+    },
+    {
+      "id": 8065,
+      "category": "Kostüme",
+      "name": "Kimono Paket (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/617-Kimono_Oberteil_70fba964-ba0b-11e1-aa95-f04da23e17c1.jpg",
+      "price": 500
+    },
+    {
+      "id": 8121,
+      "category": "Kostüme",
+      "name": "Tennis Kostüm (+9% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_Tennis_dd2cf3ee-bbbf-11e1-aa95-f04da23e17c1.jpg",
+      "price": 5000
+    },
+    {
+      "id": 8430,
+      "category": "Leveln",
+      "name": "EXP Boosterkarte (+50% Erfahrung)(7 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Exp2_c580772e-b16f-11e2-9460-f04da23e1770.jpg",
+      "price": 5950
+    },
+    {
+      "id": 8433,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Amulett der Macht [+20% Schaden und Verteidigung][1 Stunde][10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4616-CharmsOfMight_86a57d0e-db16-11e1-9460-f04da23e1770.JPG",
+      "price": 3200
+    },
+    {
+      "id": 8436,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Jägerlizenz (+50% Droprate)(7 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Jaegerlizenz_e815003c-dc7e-11e1-9460-f04da23e1770.jpg",
+      "price": 2100
+    },
+    {
+      "id": 8439,
+      "category": "Chat & Freunde",
+      "name": "Serverschrei Paket (5 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5743-Roar_b24b0fd6-db17-11e1-9460-f04da23e1770.jpg",
+      "price": 11500
+    },
+    {
+      "id": 8580,
+      "category": "Gesicht",
+      "name": "Käfer Brille (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Glas_Buggy01_6ff3c4b4-e6d1-11e1-9460-f04da23e1770.jpg",
+      "price": 2200
+    },
+    {
+      "id": 8593,
+      "category": "Begleiter",
+      "name": "Kleines Gewissen (+20 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MiniVoice00_c478fb10-ec69-11e1-9460-f04da23e1770.jpg",
+      "price": 2400
+    },
+    {
+      "id": 8655,
+      "category": "Permanente Reittier",
+      "name": "Schwarzer Pegasus (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/B_Pegasus_0ab9261a-fe6f-11e1-9460-f04da23e1770_8bf7cf2c-52ec-11e5-8540-f04da23e17c1.png",
+      "price": 6000
+    },
+    {
+      "id": 8843,
+      "category": "Kopf",
+      "name": "Hundeohren (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_DogEar00_e90f755e-12bf-11e2-9460-f04da23e1770.jpg",
+      "price": 1100
+    },
+    {
+      "id": 8863,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Nolat (Geschwindigkeit 260)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/M_FlyingLion01_84f1c0ba-74d9-11e1-be41-f04da23e1770_e61961ee-9e04-11e3-927f-f04da23e1770_ec204080-3b4c-11e5-8540-f04da23e17c1.jpg",
+      "price": 2400
+    },
+    {
+      "id": 8884,
+      "category": "Tänze",
+      "name": "Roumen Style [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Emotion_ChargdDance27_8512d498-1831-11e2-9460-f04da23e1770.jpg",
+      "price": 2000
+    },
+    {
+      "id": 8888,
+      "category": "Tänze",
+      "name": "Karamell Tanz [30 Tage]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Caramel_36d32cee-1479-11e2-9460-f04da23e1770.png",
+      "price": 2000
+    },
+    {
+      "id": 8936,
+      "category": "Begleiter",
+      "name": "Mini Steampunk Vogel (+18 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MiniBobu01_bb22c72c-1927-11e2-9460-f04da23e1770.jpg",
+      "price": 2200
+    },
+    {
+      "id": 9251,
+      "category": "Kopf",
+      "name": "Kleine Kuh (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_LittleCow00_d332a770-3e10-11e2-9460-f04da23e1770.jpg",
+      "price": 1700
+    },
+    {
+      "id": 9390,
+      "category": "Kostüme",
+      "name": "Dunkles Kaiserliches Kostüm (+6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_Gala01_d6d28d6c-5bc7-11e2-9460-f04da23e1770_37437316-b408-11e3-927f-f04da23e1770.jpg",
+      "price": 3400
+    },
+    {
+      "id": 9487,
+      "category": "Gesicht",
+      "name": "Schurkenhafter Bart (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Mask_Moustache01_e030e4c6-63ba-11e2-9460-f04da23e1770.jpg",
+      "price": 2200
+    },
+    {
+      "id": 9583,
+      "category": "Gesicht",
+      "name": "Jägerbrille (+3% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Glas_ZHunter01_c47bb80a-63bf-11e2-9460-f04da23e1770.jpg",
+      "price": 1700
+    },
+    {
+      "id": 10148,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Rotes Tandem (Geschwindigkeit 300)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/M_TandemBike01_fec5971a-84d5-11e2-9460-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 10160,
+      "category": "Lagererweiterung",
+      "name": "Eisenkiste (+2 Lagerkisten)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ironbox_912e7db0-85a8-11e2-9460-f04da23e1770_87b612b0-5793-11e5-8540-f04da23e17c1.jpg",
+      "price": 17500
+    },
+    {
+      "id": 10431,
+      "category": "Kopf",
+      "name": "Narren Hut (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Jester01_831a65c0-9851-11e2-9460-f04da23e1770.jpg",
+      "price": 2200
+    },
+    {
+      "id": 10551,
+      "category": "Rücksetzung",
+      "name": "Versiegelten Zauberplatz freischalten [1 Nutzung]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/EnchantSocketAdd_35a20028-47b8-11e8-8a5c-02000a1038af.jpg",
+      "price": 4500
+    },
+    {
+      "id": 10555,
+      "category": "Rücksetzung",
+      "name": "Zauberplatz zurücksetzen [1 Nutzung]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/EnchantSocketReload_c6a5a424-5086-11e3-9460-f04da23e1770_2600b0b6-5d94-11e3-9460-f04da23e1770.jpg",
+      "price": 1900
+    },
+    {
+      "id": 10596,
+      "category": "Tänze",
+      "name": "Tanzpaket 1",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/DP_1_b0ccdbf2-d289-11e2-9460-f04da23e1770.png",
+      "price": 8000
+    },
+    {
+      "id": 10665,
+      "category": "Gesicht",
+      "name": "iBrille 3000 mk1 (+3% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/iglasses_3000_mk1_49610a94-c927-11e2-9460-f04da23e1770.jpg",
+      "price": 800
+    },
+    {
+      "id": 10670,
+      "category": "Gesicht",
+      "name": "iBrille 3000 mk2 (+3% Zielgenauigkeit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/iglasses_3000_mk2_bcc74abe-c929-11e2-9460-f04da23e1770.jpg",
+      "price": 800
+    },
+    {
+      "id": 10765,
+      "category": "Kostüme",
+      "name": "Roter Sensei Anzug (+7% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_Circus00_82677f7c-cf5c-11e2-9460-f04da23e1770_c4646ddc-c096-11e3-927f-f04da23e1770.jpg",
+      "price": 3900
+    },
+    {
+      "id": 10771,
+      "category": "Tänze",
+      "name": "Tanzpaket 2",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/DP_2_885e9cd2-d298-11e2-9460-f04da23e1770.png",
+      "price": 8000
+    },
+    {
+      "id": 10774,
+      "category": "Tänze",
+      "name": "Tanzpaket 3",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/DP_3_9a835b96-d298-11e2-9460-f04da23e1770.png",
+      "price": 8000
+    },
+    {
+      "id": 10897,
+      "category": "Kostüme",
+      "name": "Gelbes Menian Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Menian_icon_59297916-efb0-11e2-9460-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 10958,
+      "category": "Kostüme",
+      "name": "Rotes Menian Kostüm (Permament)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Menian_Red_9e290836-f868-11e2-9460-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 10962,
+      "category": "Kostüme",
+      "name": "Blaues Menian Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Menian_Blue_b0a7dde4-f86c-11e2-9460-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 10980,
+      "category": "HP SP Booster",
+      "name": "LP Erweiterer [+50%][2 Stunden][10 Stück]",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/LP_EXT_511bcf30-fe9c-11e2-9460-f04da23e1770.png",
+      "price": 1250
+    },
+    {
+      "id": 11126,
+      "category": "Kopf",
+      "name": "Hochzeitsschleier (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Veil_72d3a6b4-1172-11e3-9460-f04da23e1770.png",
+      "price": 1100
+    },
+    {
+      "id": 11146,
+      "category": "Gesicht",
+      "name": "Schwarzer Rauschebart (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Beard_1d56bfc4-14aa-11e3-9460-f04da23e1770.png",
+      "price": 2200
+    },
+    {
+      "id": 11250,
+      "category": "Minihaus",
+      "name": "Popcorn Maschine Mini Haus (+5 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/H_Popcorn_649485ea-2767-11e3-9460-f04da23e1770.png",
+      "price": 1000
+    },
+    {
+      "id": 11371,
+      "category": "Rücken",
+      "name": "Karen Plüschrucksack (+3% Ausw.)(+2% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_Karen01_01df9162-3638-11e3-9460-f04da23e1770_6382be04-dff1-11e3-927f-f04da23e1770.jpg",
+      "price": 2000
+    },
+    {
+      "id": 11554,
+      "category": "Begleiter",
+      "name": "Baby Kitsune (+20 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MiniBabyFox01_92d02984-46d2-11e3-9460-f04da23e1770.jpg",
+      "price": 2400
+    },
+    {
+      "id": 11674,
+      "category": "Permanente Reittier",
+      "name": "Lebhafte Biene (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/M_KillerBee01_a47de4f8-e6d1-11e1-9460-f04da23e1770_e3c07d72-4884-11e3-9460-f04da23e1770.jpg",
+      "price": 6000
+    },
+    {
+      "id": 11738,
+      "category": "Lagererweiterung",
+      "name": "Großhändler Lizenz (+10 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/100-Gross_429c2866-db1a-11e1-9460-f04da23e1770_e9d259ca-4c3e-11e3-9460-f04da23e1770.jpg",
+      "price": 3920
+    },
+    {
+      "id": 11925,
+      "category": "Kostüme",
+      "name": "Rotes Weihnachtselfengewand (+6% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/item81818_f88dcdac-6961-11e2-9460-f04da23e1770_d1151b82-5b3b-11e3-9460-f04da23e1770.jpg",
+      "price": 3400
+    },
+    {
+      "id": 11929,
+      "category": "Kopf",
+      "name": "Rote Weihnachtselfenmütze (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Santa_Elven_Hat_Red_f746266c-5cfc-11e3-9460-f04da23e1770.jpg",
+      "price": 2800
+    },
+    {
+      "id": 11948,
+      "category": "Rückseite",
+      "name": "Polarfuchsschwanz (+2% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Tail_Fox01_eaaceba2-5d51-11e3-9460-f04da23e1770_a44e874a-5d9e-11e3-9460-f04da23e1770.jpg",
+      "price": 1100
+    },
+    {
+      "id": 12045,
+      "category": "Kopf",
+      "name": "Weiße Weihnachtsmütze (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/XMasHatW_bf26f4e2-5ef4-11e3-9460-f04da23e1770_0239ebec-61a0-11e3-9460-f04da23e1770.jpg",
+      "price": 1700
+    },
+    {
+      "id": 12049,
+      "category": "Rücken",
+      "name": "Nikolausbeutel (+5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/santas_bag_5215e7b2-672a-11e3-9460-f04da23e1770.jpg",
+      "price": 2800
+    },
+    {
+      "id": 12062,
+      "category": "Permanente Reittier",
+      "name": "Schneeball des Untergangs (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/M_SnowBall01_87d1a77c-6899-11e3-9460-f04da23e1770.jpg",
+      "price": 6000
+    },
+    {
+      "id": 12084,
+      "category": "Rücken",
+      "name": "Riesenzuckerstange (+6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_XStick01_296b45b6-689a-11e3-9460-f04da23e1770_8f52c890-6958-11e3-9460-f04da23e1770.jpg",
+      "price": 3400
+    },
+    {
+      "id": 12088,
+      "category": "Kopf",
+      "name": "Magischer Mistelzweig (+5% Zielgenauigkeit & Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Mistletoe01_46f10904-689a-11e3-9460-f04da23e1770.jpg",
+      "price": 2800
+    },
+    {
+      "id": 12106,
+      "category": "Rücken",
+      "name": "Eisflügel (+8% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_IceWing_048b2194-9e05-11e3-927f-f04da23e1770_e2a53a52-c090-11e3-927f-f04da23e1770.jpg",
+      "price": 4500
+    },
+    {
+      "id": 12124,
+      "category": "Leveln",
+      "name": "Atem der Wiederbelebung (20 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Revival_1b14c79c-7a08-11e3-9460-f04da23e1770.jpg",
+      "price": 4000
+    },
+    {
+      "id": 12205,
+      "category": "Gesicht",
+      "name": "Hipster Brille (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Untitled-1_de82e71c-97b4-11e3-9460-f04da23e1770.jpg",
+      "price": 2800
+    },
+    {
+      "id": 12211,
+      "category": "Rückseite",
+      "name": "Neunschwänziger Fuchs (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/legendaryfoxtail_e2b9193e-8425-11e3-9460-f04da23e1770.jpg",
+      "price": 1700
+    },
+    {
+      "id": 12239,
+      "category": "Begleiter",
+      "name": "Mini kostbarer Welpe (+15 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/dog_922d777c-84fb-11e3-9460-f04da23e1770.jpg",
+      "price": 1900
+    },
+    {
+      "id": 14022,
+      "category": "Kopf",
+      "name": "Traditonielle chinesische Perücke (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/10400_9795f794-8a90-11e3-9460-f04da23e1770.jpg",
+      "price": 500
+    },
+    {
+      "id": 14077,
+      "category": "Rücken",
+      "name": "Schutz Ornament (+6% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/icon1_122b19ec-9588-11e3-9460-f04da23e1770.jpg",
+      "price": 3400
+    },
+    {
+      "id": 14109,
+      "category": "Begleiter",
+      "name": "Mr. Muffin (+14 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/muffin_c4ddd29a-9b0b-11e3-9460-f04da23e1770.jpg",
+      "price": 1800
+    },
+    {
+      "id": 14305,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Tiger (Geschwindigkeit 280)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Tiger_d90a0306-2504-11e3-9460-f04da23e1770_09e32ea0-a45b-11e3-927f-f04da23e1770.jpg",
+      "price": 2700
+    },
+    {
+      "id": 14446,
+      "category": "Kostüme",
+      "name": "Anzug/Kleid der Reinheit (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_purityWRobe00_66da6310-bbd2-11e3-927f-f04da23e1770.jpg",
+      "price": 2200
+    },
+    {
+      "id": 14621,
+      "category": "Kostüme",
+      "name": "Rotes Menian Set (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/redmenian_3ef3ee0a-ed61-11e3-927f-f04da23e1770.jpg",
+      "price": 2800
+    },
+    {
+      "id": 14622,
+      "category": "Kostüme",
+      "name": "Blaues Menian Set (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/bluemenian_5036b7dc-ed62-11e3-927f-f04da23e1770.jpg",
+      "price": 2800
+    },
+    {
+      "id": 14623,
+      "category": "Kostüme",
+      "name": "Gelbes Menian Set (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/yellowmenian_cf2118e0-ed61-11e3-927f-f04da23e1770.jpg",
+      "price": 2800
+    },
+    {
+      "id": 14651,
+      "category": "Glückskisten",
+      "name": "Glückskiste der Herrlichkeit",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/OneDayGlory_48660bc4-f0a6-11e3-927f-f04da23e1770.jpg",
+      "price": 300
+    },
+    {
+      "id": 14725,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Turlooma die Schildkröte (Speed 280)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21484_dafbf1b8-011f-11e4-8310-f04da23e1770.jpg",
+      "price": 2700
+    },
+    {
+      "id": 14747,
+      "category": "Rücksetzung",
+      "name": "Hammer von Bijou (10 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/hammer10_a0476fb0-86cc-11e4-8540-f04da23e17c1.jpg",
+      "price": 15000
+    },
+    {
+      "id": 14756,
+      "category": "Leveln",
+      "name": "Exp Stop (1 Tag)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/EXPBlock_38f9e974-0908-11e4-8310-f04da23e1770.jpg",
+      "price": 150
+    },
+    {
+      "id": 14769,
+      "category": "Begleiter",
+      "name": "Kaiko der pinkfarbene Papagei (+25 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21513_2746fcbc-0912-11e4-8310-f04da23e1770.jpg",
+      "price": 2900
+    },
+    {
+      "id": 14791,
+      "category": "Tränke",
+      "name": "Lebens Tränke Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/potionbundle_f36a9446-0c2f-11e4-8310-f04da23e1770.jpg",
+      "price": 2600
+    },
+    {
+      "id": 14794,
+      "category": "Tränke",
+      "name": "Magie Tränke Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/spiritbundle_feda22c8-0c30-11e4-8310-f04da23e1770.jpg",
+      "price": 2600
+    },
+    {
+      "id": 14805,
+      "category": "Möbel",
+      "name": "Mittelalterliche Möbel Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/medieval_88de4a86-0ccb-11e4-8310-f04da23e1770.jpg",
+      "price": 800
+    },
+    {
+      "id": 14808,
+      "category": "Tänze",
+      "name": "Gruppentanz Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/groupdance_6159a324-0cea-11e4-8310-f04da23e1770.jpg",
+      "price": 4000
+    },
+    {
+      "id": 14811,
+      "category": "Tänze",
+      "name": "Unterhaltungtanz Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/tellme_356f3eac-0cec-11e4-8310-f04da23e1770.jpg",
+      "price": 4000
+    },
+    {
+      "id": 14814,
+      "category": "Tänze",
+      "name": "Zombie Tanz Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/zombie_aea275fa-0cec-11e4-8310-f04da23e1770.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14880,
+      "category": "Waffencover",
+      "name": "Schmetterling Schwert (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflySword_536ad368-1be1-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14883,
+      "category": "Waffencover",
+      "name": "Schmetterling Zweihandschwert (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyTwoHandSword_90d27b48-1be1-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14886,
+      "category": "Waffencover",
+      "name": "Schmetterling Axt (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyAxe_f3c52c58-1bde-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14889,
+      "category": "Waffencover",
+      "name": "Schmetterling Streitkolben (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyMace_af97b7e2-1be0-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14892,
+      "category": "Waffencover",
+      "name": "Schmetterling Hammer (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyHammer_61daec4a-1be0-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14895,
+      "category": "Waffencover",
+      "name": "Schmetterling Bogen (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyBow_35a11506-1bdf-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14898,
+      "category": "Waffencover",
+      "name": "Schmetterling Armbrust (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyCrossBow_d3f273e4-1bdf-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14901,
+      "category": "Waffencover",
+      "name": "Schmetterling Stab (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyStaff_f703c88c-1be0-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14904,
+      "category": "Waffencover",
+      "name": "Schmetterling Zepter (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyWand_cab272aa-1be1-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14907,
+      "category": "Waffencover",
+      "name": "Schmetterling Klauen (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyClaw_98133b88-1bdf-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14910,
+      "category": "Waffencover",
+      "name": "Schmetterling Doppelschwerter (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflyDoubleSword_134a3f7c-1be0-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14913,
+      "category": "Waffencover",
+      "name": "Sternen-Axt (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationAxe_66987960-1c7a-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14916,
+      "category": "Waffencover",
+      "name": "Sternen-Zweihandschwert (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationTwoHandSword_b530156a-1c7a-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14919,
+      "category": "Waffencover",
+      "name": "Sternen-Bogen (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationBow_d9773f12-1c7e-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14922,
+      "category": "Waffencover",
+      "name": "Sternen-Armbrust (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationCrossBow_0aced264-1c7f-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14925,
+      "category": "Waffencover",
+      "name": "Sternen-Klauen (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationClaw_487ad6c6-1c7f-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14928,
+      "category": "Waffencover",
+      "name": "Sternen-Doppelschwerter (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationDoubleSword_950b33f0-1c7f-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14931,
+      "category": "Waffencover",
+      "name": "Sternen-Hammer (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationHammer_cf355dda-1c7f-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14934,
+      "category": "Waffencover",
+      "name": "Sternen-Streitkolben (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationMace_17a68b7a-1c80-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14937,
+      "category": "Waffencover",
+      "name": "Sternen-Stab (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationStaff_4dc52ab8-1c80-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14940,
+      "category": "Waffencover",
+      "name": "Sternen-Schwert (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationOneHandSword_9fd22612-1c80-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14943,
+      "category": "Waffencover",
+      "name": "Sternen-Zepter (Haltbarkeit 5,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ConstellationWand_e3e2832e-1c80-11e4-b80f-f04da23e17c1.jpg",
+      "price": 3000
+    },
+    {
+      "id": 14962,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Schwert Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/swordset_7e4b92b0-1caf-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14963,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Zweihandschwert Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/2handedswordset_e21692dc-1cb3-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14964,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Axt Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/axeset_8e25bfbc-1cb4-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14965,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Streitkolben Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/maceset_d6f5fa60-1d66-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14966,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Hammer Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/hammerset_d2363b4c-1d67-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14967,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Bogen Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/bowset_9620b992-1d68-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14968,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Armbrust Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/xbowset_32932d8c-1d69-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14969,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Stab Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/staffset_ebf28fca-1d69-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14970,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Zepter Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/wandset_8c863aea-1d6a-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14971,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Klauen Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/clawsset_4db93578-1d6b-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 14972,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Doppelschwerter Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/doubleswordset_fbd1c29c-1d6b-11e4-b80f-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 15027,
+      "category": "Kopf",
+      "name": "Doktorhut (+3% Zielgenauigkeit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21492_77f922ca-21f4-11e4-b80f-f04da23e17c1.jpg",
+      "price": 800
+    },
+    {
+      "id": 15044,
+      "category": "Permanente Reittier",
+      "name": "Ducky die Ente (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Ducky_09db95a2-2465-11e4-b80f-f04da23e17c1.png",
+      "price": 6000
+    },
+    {
+      "id": 15057,
+      "category": "Leveln",
+      "name": "Exp Stop (7 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/EXPBlock_4457e9ce-0769-11e4-8310-f04da23e1770_c8d8d4b9-1290-11ea-aeb0-42010a9c0071.jpg",
+      "price": 900
+    },
+    {
+      "id": 15124,
+      "category": "Rücksetzung",
+      "name": "Magische Schriftrolle",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/class_change_48d195ac-5559-11e9-9d55-42010a9c005c.png",
+      "price": 15000
+    },
+    {
+      "id": 15208,
+      "category": "Kopf",
+      "name": "Reis Hut (+4% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21566_1b493efc-64d4-11e4-b80f-f04da23e17c1.jpg",
+      "price": 2200
+    },
+    {
+      "id": 15211,
+      "category": "Rücken",
+      "name": "Legendäre Zwillingsschwerter (+3% Zielen)(+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21570_105a0282-64d5-11e4-b80f-f04da23e17c1.jpg",
+      "price": 2400
+    },
+    {
+      "id": 15214,
+      "category": "Rücken",
+      "name": "Goldener Fächer (+4% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21574_6d2254ba-64d5-11e4-b80f-f04da23e17c1.jpg",
+      "price": 2200
+    },
+    {
+      "id": 15217,
+      "category": "Minihaus",
+      "name": "Gesegnete Pagode (+5 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21578_d8903082-64d5-11e4-b80f-f04da23e17c1.jpg",
+      "price": 1000
+    },
+    {
+      "id": 15387,
+      "category": "Gesicht",
+      "name": "Isya Tech Brille (+4% Zielen)(+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21633_4fe0fa90-7ec1-11e4-8540-f04da23e17c1.jpg",
+      "price": 2800
+    },
+    {
+      "id": 15418,
+      "category": "Kostüme",
+      "name": "Rotes Weihnachtselfengewand (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/item81818_f88dcdac-6961-11e2-9460-f04da23e1770_d1151b82-5b3b-11e3-9460-f04da23e1770_b5d37540-8136-11e4-8540-f04da23e17c1.jpg",
+      "price": 5000
+    },
+    {
+      "id": 15436,
+      "category": "Begleiter",
+      "name": "Mini Spybot (+20 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21645_01d88114-81e2-11e4-8540-f04da23e17c1.jpg",
+      "price": 2400
+    },
+    {
+      "id": 15530,
+      "category": "Kostüme",
+      "name": "Poinsettia Kostüm (+10% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21657_0bb7212a-8766-11e4-8540-f04da23e17c1.jpg",
+      "price": 5600
+    },
+    {
+      "id": 15532,
+      "category": "Rücken",
+      "name": "Kebing der Weihnacht (+4% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21661_39236ba6-8765-11e4-8540-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 15536,
+      "category": "Kopf",
+      "name": "Weihnachtsmütze (+4% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21665_c1599fd0-8766-11e4-8540-f04da23e17c1.jpg",
+      "price": 2200
+    },
+    {
+      "id": 15539,
+      "category": "Kopf",
+      "name": "Frosty der Pinguin (+3% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21669_0bdc114e-8764-11e4-8540-f04da23e17c1.jpg",
+      "price": 1700
+    },
+    {
+      "id": 15543,
+      "category": "Begleiter",
+      "name": "Schleim der Weihnacht (+20 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21673_a9440508-8765-11e4-8540-f04da23e17c1.jpg",
+      "price": 2400
+    },
+    {
+      "id": 15546,
+      "category": "Minihaus",
+      "name": "Karussel der Weihnacht (+5 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21681_92ace730-8768-11e4-8540-f04da23e17c1.jpg",
+      "price": 1000
+    },
+    {
+      "id": 15549,
+      "category": "Permanente Reittier",
+      "name": "Holzeisenbahn (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21685_22d3d1ca-8769-11e4-8540-f04da23e17c1.jpg",
+      "price": 6000
+    },
+    {
+      "id": 15598,
+      "category": "Waffencover Sets",
+      "name": "Stylisches Klingen Set",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/bladeset_0adef74c-a088-11e4-8540-f04da23e17c1.jpg",
+      "price": 10000
+    },
+    {
+      "id": 15611,
+      "category": "Pakete",
+      "name": "Cupidos Sehnsucht Kristall Paket",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Pack_3_17115150-a6db-11e4-8540-f04da23e17c1.png",
+      "price": 3600
+    },
+    {
+      "id": 15622,
+      "category": "Zeitlich begrenzte Reittiere",
+      "name": "Peek der Chinchilla (Geschwindigkeit 240)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21508_453226aa-2462-11e4-b80f-f04da23e17c1_dccf8a4e-a869-11e4-8540-f04da23e17c1.jpg",
+      "price": 2000
+    },
+    {
+      "id": 15664,
+      "category": "Permanente Reittier",
+      "name": "Artemis Mk I (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21653_1428d912-81e3-11e4-8540-f04da23e17c1_c269a9f4-c0f2-11e4-8540-f04da23e17c1.jpg",
+      "price": 6000
+    },
+    {
+      "id": 15717,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Windes (+5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Wind_e3a4eef2-bc25-11e4-8540-f04da23e17c1_edad37e6-d2d8-11e4-8540-f04da23e17c1.png",
+      "price": 2500
+    },
+    {
+      "id": 15753,
+      "category": "Rücken",
+      "name": "Eisflügel (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_IceWing_048b2194-9e05-11e3-927f-f04da23e1770_69c4ddae-c090-11e3-927f-f04da23e1770_b581caa2-ea8a-11e4-8540-f04da23e17c1.jpg",
+      "price": 5000
+    },
+    {
+      "id": 15757,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall der Erde (+5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Earth_b227bbd4-bc25-11e4-8540-f04da23e17c1_39d38146-ea8c-11e4-8540-f04da23e17c1.png",
+      "price": 2500
+    },
+    {
+      "id": 15771,
+      "category": "Kopf",
+      "name": "Pinke Kätzchen Haube (+4% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/21784_e08ea73e-ef20-11e4-8540-f04da23e17c1.jpg",
+      "price": 1100
+    },
+    {
+      "id": 15847,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Sturms (+5% Zielgenauigkeit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Lightning_c3c9e3da-bc25-11e4-8540-f04da23e17c1_2ec56552-1e45-11e5-8540-f04da23e17c1.png",
+      "price": 2500
+    },
+    {
+      "id": 15850,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Feuers (+5% phys. Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Fire_90a8dd44-bc25-11e4-8540-f04da23e17c1_b577bb78-1e44-11e5-8540-f04da23e17c1.png",
+      "price": 2500
+    },
+    {
+      "id": 15860,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Wassers (+5% mag. Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Water_d36a1206-bc25-11e4-8540-f04da23e17c1_cc1427e4-1f08-11e5-8540-f04da23e17c1.png",
+      "price": 2500
+    },
+    {
+      "id": 15881,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Schriftrolle der Teleportation",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/world_icon_4a6bcbb2-2673-11e5-8540-f04da23e17c1.png",
+      "price": 220
+    },
+    {
+      "id": 15887,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Eises (+5% mag. Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Ice_a2a3dc6a-bc25-11e4-8540-f04da23e17c1_5d63250a-2a36-11e5-8540-f04da23e17c1_b5701ea9-7692-11e7-8a5c-02000a1038af.png",
+      "price": 2500
+    },
+    {
+      "id": 16003,
+      "category": "Glückskisten",
+      "name": "Schild Glückskiste",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Shield_Luck_8bcc6210-40db-11e5-8540-f04da23e17c1.png",
+      "price": 1600
+    },
+    {
+      "id": 16075,
+      "category": "Verbesserungspakete",
+      "name": "Kristall von Bijou",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Crystal_Of_Bijou_s_907cf8a3-1626-11e8-8a5c-02000a1038af.png",
+      "price": 6000
+    },
+    {
+      "id": 16157,
+      "category": "Leveln",
+      "name": "EXP Boosterkarte (+100% Erfahrung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4636-EXPCard01_dcb9a3e2-be74-11e0-ae11-000c294b363e_fa2773f6-677a-11e5-8540-f04da23e17c1.jpg",
+      "price": 24300
+    },
+    {
+      "id": 16167,
+      "category": "Waffencover",
+      "name": "Waffencover Reperaturset (Haltbarkeit 25,000)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/kit_fa6a73d6-eaf9-11e2-9460-f04da23e1770_e4dedf0e-690d-11e5-8540-f04da23e17c1.jpg",
+      "price": 1500
+    },
+    {
+      "id": 16291,
+      "category": "Permanente Reittier",
+      "name": "Panda (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/5234-Panda01_74f6f0b4-1123-11e1-8661-f04da23e17c1_6843dae8-733b-11e5-9528-f04da23e1770.jpg",
+      "price": 6000
+    },
+    {
+      "id": 16350,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Experten Wissen (1 Tag)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/1755-Wissen1_965c2960-be74-11e0-ae11-000c294b363e_07377a40-bea7-11e5-9528-f04da23e1770.jpg",
+      "price": 910
+    },
+    {
+      "id": 16377,
+      "category": "Kopf",
+      "name": "Panda Maske (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Panda01_8fd1c8e8-9040-11e3-9460-f04da23e1770_5c17593a-bf5c-11e5-9528-f04da23e1770.jpg",
+      "price": 1700
+    },
+    {
+      "id": 16380,
+      "category": "Kostüme",
+      "name": "Panda Kostüm (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_PandaSuit01_f6991f08-9041-11e3-9460-f04da23e1770_81f1ce68-bf5e-11e5-9528-f04da23e1770.jpg",
+      "price": 2800
+    },
+    {
+      "id": 16383,
+      "category": "Rücken",
+      "name": "Panda Rucksack (+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_Panda01_7ae1cd0a-9340-11e2-9460-f04da23e1770_2264862e-bf5f-11e5-9528-f04da23e1770.jpg",
+      "price": 1700
+    },
+    {
+      "id": 16396,
+      "category": "Permanente Reittier",
+      "name": "Kleiner Rentierschlitten (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4697-6266-DeerSledSD01_0f525436-1b66-11e1-8661-f04da23e17c1_f3210020-bf74-11e5-9528-f04da23e1770.jpg",
+      "price": 6000
+    },
+    {
+      "id": 16405,
+      "category": "Permanente Reittier",
+      "name": "Schaf (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Sheep01_5c496f14-6dcc-11e1-be41-f04da23e1770_f081163a-bf78-11e5-9528-f04da23e1770.jpg",
+      "price": 6000
+    },
+    {
+      "id": 16449,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Wassers (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Water_d36a1206-bc25-11e4-8540-f04da23e17c1_cc1427e4-1f08-11e5-8540-f04da23e17c1_b77fe964-f68d-11e5-9528-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 16888,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Feuers (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Fire_90a8dd44-bc25-11e4-8540-f04da23e17c1_b577bb78-1e44-11e5-8540-f04da23e17c1_668d3b3e-499d-11e6-9528-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 16889,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Eises (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Ice_a2a3dc6a-bc25-11e4-8540-f04da23e17c1_5d63250a-2a36-11e5-8540-f04da23e17c1_acf9db68-499d-11e6-9528-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 16890,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall der Erde (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Earth_b227bbd4-bc25-11e4-8540-f04da23e17c1_39d38146-ea8c-11e4-8540-f04da23e17c1_1c73bbb8-499d-11e6-9528-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 16891,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Sturms (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Lightning_c3c9e3da-bc25-11e4-8540-f04da23e17c1_2ec56552-1e45-11e5-8540-f04da23e17c1_f0640b44-499d-11e6-9528-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 16892,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Kristall des Windes (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Wind_e3a4eef2-bc25-11e4-8540-f04da23e17c1_edad37e6-d2d8-11e4-8540-f04da23e17c1_bca8f458-499e-11e6-9528-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 16965,
+      "category": "Leveln",
+      "name": "EXP Boosterkarte (+100% Erfahrung)(7 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/4636-EXPCard01_dcb9a3e2-be74-11e0-ae11-000c294b363e_fa2773f6-677a-11e5-8540-f04da23e17c1_c72413be-5fc8-11e6-9528-f04da23e1770.jpg",
+      "price": 7050
+    },
+    {
+      "id": 17157,
+      "category": "Kopf",
+      "name": "Panda Maske (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Panda01_8fd1c8e8-9040-11e3-9460-f04da23e1770_5c17593a-bf5c-11e5-9528-f04da23e1770_898847dc-7e59-11e6-9528-f04da23e1770.jpg",
+      "price": 5000
+    },
+    {
+      "id": 17158,
+      "category": "Kostüme",
+      "name": "Panda Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_PandaSuit01_f6991f08-9041-11e3-9460-f04da23e1770_81f1ce68-bf5e-11e5-9528-f04da23e1770_e059ae0c-7e59-11e6-9528-f04da23e1770.jpg",
+      "price": 5000
+    },
+    {
+      "id": 17159,
+      "category": "Rücken",
+      "name": "Panda Rucksack (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_Panda01_7ae1cd0a-9340-11e2-9460-f04da23e1770_2264862e-bf5f-11e5-9528-f04da23e1770_391e2798-7e5a-11e6-9528-f04da23e1770.jpg",
+      "price": 5000
+    },
+    {
+      "id": 17235,
+      "category": "Rücken",
+      "name": "Sternenlicht Flügel (+5% Krit)(+5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/PI82xiY_ac2ef046-8b9d-11e6-9528-f04da23e1770.png",
+      "price": 4200
+    },
+    {
+      "id": 17238,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Sternenlicht Aura (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/nCwrK9y_49cf2010-8ba2-11e6-9528-f04da23e1770.png",
+      "price": 2500
+    },
+    {
+      "id": 17447,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Sternenlicht Aura (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/nCwrK9y_49cf2010-8ba2-11e6-9528-f04da23e1770_8f2de724-b620-11e6-8fdc-f04da23e1770.png",
+      "price": 5000
+    },
+    {
+      "id": 17627,
+      "category": "Kopf",
+      "name": "Panda Kopfhörer (+5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Bjn7u7S_12845cab-f775-11e6-8817-02000a1038af.png",
+      "price": 2800
+    },
+    {
+      "id": 17636,
+      "category": "Kopf",
+      "name": "Herz Kopfhörer (+5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/o10UMQE_83cf05df-f775-11e6-8817-02000a1038af.png",
+      "price": 1400
+    },
+    {
+      "id": 18014,
+      "category": "Kopf",
+      "name": "Panda Kopfhörer (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Bjn7u7S_5fe3f6ea-f77a-11e6-8817-02000a1038af_23b611e2-12f8-11e7-a285-02000a1038af.png",
+      "price": 5000
+    },
+    {
+      "id": 18035,
+      "category": "Tänze",
+      "name": "Tanz der Muse (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/fairwind_4a3d8af4-1555-11e7-a285-02000a1038af.png",
+      "price": 2500
+    },
+    {
+      "id": 18044,
+      "category": "Tänze",
+      "name": "Single Ladies (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/singleladies_83dd9282-1555-11e7-a285-02000a1038af.png",
+      "price": 2500
+    },
+    {
+      "id": 18053,
+      "category": "Tänze",
+      "name": "Tanz zur Flucht (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/criminal_c07fc90d-1555-11e7-a285-02000a1038af.png",
+      "price": 2500
+    },
+    {
+      "id": 18062,
+      "category": "Tänze",
+      "name": "Odem des Rhythmus (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/breath_2007708c-1556-11e7-a285-02000a1038af.png",
+      "price": 2500
+    },
+    {
+      "id": 19015,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Mitternachtsaura (+5% Krit)(+5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Aura_Mid01_1fdfd1e2-7061-11e7-8a5c-02000a1038af.png",
+      "price": 4200
+    },
+    {
+      "id": 20544,
+      "category": "Rücken",
+      "name": "Mystische Schneeflocke (+5% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/SnowDecisions00__c0d71a13-4bde-11e8-8a5c-02000a1038af.jpg",
+      "price": 2800
+    },
+    {
+      "id": 21308,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Mitternachtsaura (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Aura_Mid01_4d7c17a8-c0b1-11e8-8a5c-02000a1038af.png",
+      "price": 5000
+    },
+    {
+      "id": 21374,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Dämonische Flammenaura (+5% Krit)(+5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraHal_947acc2f-dc2f-11e8-b0f8-42010a9c0007.png",
+      "price": 4200
+    },
+    {
+      "id": 21629,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Isya Aurora Borealis (+5% Krit)(+5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/auraborealis_1_58deb11f-043f-11e9-8d2b-42010a9c0007.png",
+      "price": 4200
+    },
+    {
+      "id": 21634,
+      "category": "Rücken",
+      "name": "Magischer Weihnachtsrucksack (+5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/redbagxmas_6b052284-0442-11e9-8d2b-42010a9c0007.png",
+      "price": 2800
+    },
+    {
+      "id": 21637,
+      "category": "Rücken",
+      "name": "Magischer Elfenrucksack (+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gbag_icn_e43006f2-0444-11e9-8d2b-42010a9c0007.png",
+      "price": 2800
+    },
+    {
+      "id": 21641,
+      "category": "Rücken",
+      "name": "Festlicher Eisstern (+5% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/icystar_606363a7-044a-11e9-8d2b-42010a9c0007.png",
+      "price": 2800
+    },
+    {
+      "id": 21645,
+      "category": "Kostüme",
+      "name": "Nussknacker Kostüm (+5% Schaden)(+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/toysoldier_e6175f49-0450-11e9-8d2b-42010a9c0007.png",
+      "price": 5600
+    },
+    {
+      "id": 21649,
+      "category": "Kopf",
+      "name": "Nussknacker Hut (+5% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/toyhat_06bf6d7f-0453-11e9-8d2b-42010a9c0007.png",
+      "price": 2800
+    },
+    {
+      "id": 21653,
+      "category": "Kostüme",
+      "name": "Festliches Winterkostüm (+5% Schaden)(+5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/winterk_3d3a1c12-0459-11e9-8d2b-42010a9c0007.png",
+      "price": 4200
+    },
+    {
+      "id": 21657,
+      "category": "Kopf",
+      "name": "Festliches Winterdiadem (+5% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/diadem_fb332585-045a-11e9-8d2b-42010a9c0007.png",
+      "price": 2800
+    },
+    {
+      "id": 21661,
+      "category": "Minihaus",
+      "name": "Santa's magischer Schlitten (+5 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/xmashouse_2f92594d-045f-11e9-8d2b-42010a9c0007.png",
+      "price": 1000
+    },
+    {
+      "id": 21665,
+      "category": "Permanente Reittier",
+      "name": "Schwebender Weihnachtssessel (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/hover1_dc6e58d4-0460-11e9-8d2b-42010a9c0007.png",
+      "price": 6000
+    },
+    {
+      "id": 21694,
+      "category": "Kostüme",
+      "name": "Rotes Weihnachtselfengewand Päckchen (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/redelven_93b938fd-090b-11e9-8d2b-42010a9c0007.jpg",
+      "price": 10000
+    },
+    {
+      "id": 21697,
+      "category": "Kostüme",
+      "name": "Poinsettia Päckchen (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Poinsettia_c5574b67-0912-11e9-8d2b-42010a9c0007.jpg",
+      "price": 10000
+    },
+    {
+      "id": 21700,
+      "category": "Kostüme",
+      "name": "Himmelblaues Weihnachtskostüm Päckchen (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/skyblue_f5c17463-0913-11e9-8d2b-42010a9c0007.jpg",
+      "price": 10000
+    },
+    {
+      "id": 21703,
+      "category": "Kostüme",
+      "name": "Schwarzes Weihnachtskostüm Päckchen (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/bsanta_5d4b32fc-0916-11e9-8d2b-42010a9c0007.jpg",
+      "price": 10000
+    },
+    {
+      "id": 21706,
+      "category": "Kostüme",
+      "name": "Weißes Weihnachtskostüm Päckchen (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/wsanta_4e7717c0-0917-11e9-8d2b-42010a9c0007.jpg",
+      "price": 10000
+    },
+    {
+      "id": 21714,
+      "category": "Rücken",
+      "name": "Kebing der Weihnacht (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/mkebing_224bb4ef-0926-11e9-8d2b-42010a9c0007.jpg",
+      "price": 5000
+    },
+    {
+      "id": 21718,
+      "category": "Kopf",
+      "name": "Frosty der Pinguin (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/frosty_3f09ea61-0928-11e9-8d2b-42010a9c0007.jpg",
+      "price": 5000
+    },
+    {
+      "id": 21722,
+      "category": "Kopf",
+      "name": "Magischer Mistelzweig (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Mistletoe01_f1ed59f5-0929-11e9-8d2b-42010a9c0007.jpg",
+      "price": 5000
+    },
+    {
+      "id": 21930,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Isya Aurora Borealis (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/auraborealis_1__84f59731-7e40-11e9-9d55-42010a9c005c.png",
+      "price": 5000
+    },
+    {
+      "id": 22635,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Dämonische Flammenaura (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraHal_42447164-78d1-11ea-8b80-42010a9c003a.png",
+      "price": 5000
+    },
+    {
+      "id": 22979,
+      "category": "Gilde",
+      "name": "Kleine Gildenlager-Box (1 Tag)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/guildstorage_61902e09-0316-11eb-ae76-42010a9c0012.png",
+      "price": 150
+    },
+    {
+      "id": 22982,
+      "category": "Gilde",
+      "name": "Kleine Gildenlager-Box (7 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/guildstorage_3d62e5fd-0317-11eb-ae76-42010a9c0012.png",
+      "price": 950
+    },
+    {
+      "id": 22985,
+      "category": "Gilde",
+      "name": "Kleine Gildenlager-Box (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/guildstorage_baf56552-0316-11eb-ae76-42010a9c0012.png",
+      "price": 3450
+    },
+    {
+      "id": 22991,
+      "category": "Gilde",
+      "name": "Große Gildenlager-Box (1 Tag)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/guildstorage_b575d9eb-0317-11eb-ae76-42010a9c0012.png",
+      "price": 210
+    },
+    {
+      "id": 22994,
+      "category": "Gilde",
+      "name": "Große Gildenlager-Box (7 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/guildstorage_dedfd5c1-0317-11eb-ae76-42010a9c0012.png",
+      "price": 1320
+    },
+    {
+      "id": 22997,
+      "category": "Gilde",
+      "name": "Große Gildenlager-Box (30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/guildstorage_11be6138-0318-11eb-ae76-42010a9c0012.png",
+      "price": 4800
+    },
+    {
+      "id": 23017,
+      "category": "Kostüme",
+      "name": "Royales Winterkostüm (+5% Vert.)(+5% Ausw.)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Winter_outfit_1a07be3c-0df2-11eb-ae76-42010a9c0012.png",
+      "price": 4200
+    },
+    {
+      "id": 23183,
+      "category": "Chat & Freunde",
+      "name": "+5 Freundesliste-Plätze (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/FL5_864f3f2b-27e1-11eb-8e62-42010a9c002d.png",
+      "price": 1200
+    },
+    {
+      "id": 23186,
+      "category": "Chat & Freunde",
+      "name": "+10 Freundesliste-Plätze (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/FL10_8f9657fc-27e1-11eb-8e62-42010a9c002d.png",
+      "price": 2000
+    },
+    {
+      "id": 23189,
+      "category": "Chat & Freunde",
+      "name": "+25 Freundesliste-Plätze (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/FL25_98c0d35e-27e1-11eb-8e62-42010a9c002d.png",
+      "price": 3300
+    },
+    {
+      "id": 23192,
+      "category": "Chat & Freunde",
+      "name": "+50 Freundesliste-Plätze (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/FL50_a4fdfc38-27e1-11eb-8e62-42010a9c002d.png",
+      "price": 5500
+    },
+    {
+      "id": 23280,
+      "category": "Kopf",
+      "name": "Schwarze Weihnachtsmütze (+7% Vert.)(+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/blackhat_4aee959b-3885-11eb-8e62-42010a9c002d.jpg",
+      "price": 5600
+    },
+    {
+      "id": 23283,
+      "category": "Kopf",
+      "name": "Weiße Weihnachtsmütze (+7% Schaden)(+3% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/whitehat_04d6af36-3888-11eb-8e62-42010a9c002d.jpg",
+      "price": 5600
+    },
+    {
+      "id": 23292,
+      "category": "Kostüme",
+      "name": "Schwarzes Weihnachtskostüm (+7% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/blacksuit_abe7aa60-3888-11eb-8e62-42010a9c002d.jpg",
+      "price": 3900
+    },
+    {
+      "id": 23295,
+      "category": "Kostüme",
+      "name": "Weißes Weihnachtskostüm (+7% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/whitesuit_d7adfa4c-3888-11eb-8e62-42010a9c002d.jpg",
+      "price": 3900
+    },
+    {
+      "id": 23989,
+      "category": "Für Anfänger",
+      "name": "Anfängerpaket: Neuling",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/OP_721531fe-c2d6-11eb-a399-42010a9c0003.png",
+      "price": 1840
+    },
+    {
+      "id": 23992,
+      "category": "Für Anfänger",
+      "name": "Anfängerpaket: Einsteiger",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/OP_9786eb4a-c2d6-11eb-a399-42010a9c0003.png",
+      "price": 3220
+    },
+    {
+      "id": 23995,
+      "category": "Für Anfänger",
+      "name": "Anfängerpaket: 7 Tage Spaß",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/OP7_c6a50267-c2d6-11eb-a399-42010a9c0003.png",
+      "price": 7800
+    },
+    {
+      "id": 23998,
+      "category": "Für Anfänger",
+      "name": "Anfängerpaket: 7 Tage MEGA-Spaß",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/OP7_f00234ea-c2d6-11eb-a399-42010a9c0003.png",
+      "price": 9380
+    },
+    {
+      "id": 24253,
+      "category": "Schönheitscoupons",
+      "name": "Schönheitscoupon (Extravagant)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/91-Spray_BasisSchoenheitssalon_big_09962e52-d25d-11e0-af51-f04da23e17c1_a490ad04-da5f-11eb-a399-42010a9c0003.jpg",
+      "price": 6000
+    },
+    {
+      "id": 24428,
+      "category": "Verbesserungspakete",
+      "name": "Alchemist 6",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/alchemist_5b9a72f1-f9c6-11eb-8316-42010a9c0043.jpg",
+      "price": 9500
+    },
+    {
+      "id": 24625,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Aura der Finsternis (+5% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MicrosoftTeams-image_7_685e9553-3643-11ec-8316-42010a9c0043.png",
+      "price": 2500
+    },
+    {
+      "id": 24637,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Aura des Todes (+5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MicrosoftTeams-image_7_7612cfec-3646-11ec-8316-42010a9c0043.png",
+      "price": 2500
+    },
+    {
+      "id": 24923,
+      "category": "Kostüme",
+      "name": "Geschenkemacher-Outfit (+10% Schaden)(+10% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Presentmaker_icn_9ee786bb-5826-11ec-bd41-42010a9c006d.png",
+      "price": 11200
+    },
+    {
+      "id": 24939,
+      "category": "Rücken",
+      "name": "Beerenzweig (+10% Verteidigung)(+10% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_BerryBranch_icn_0271ab7f-5837-11ec-bd41-42010a9c006d.png",
+      "price": 8400
+    },
+    {
+      "id": 24943,
+      "category": "Rückseite",
+      "name": "Schweifglocke (+10% Schaden)(+10% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/BellTail_icn_136f5dad-583b-11ec-bd41-42010a9c006d.png",
+      "price": 8400
+    },
+    {
+      "id": 24947,
+      "category": "Permanente Reittier",
+      "name": "Schneehäsin Trix (Geschwindigkeit 200)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/M_SnowBunny_icn_bbe013e5-583c-11ec-bd41-42010a9c006d.png",
+      "price": 6000
+    },
+    {
+      "id": 24956,
+      "category": "Kopf",
+      "name": "Geschenkemacher-Hut (+8% Schaden)(+8% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/PresentMarker_hat_icn_c5d9d3c0-5840-11ec-bd41-42010a9c006d.png",
+      "price": 9000
+    },
+    {
+      "id": 25007,
+      "category": "Rücksetzung",
+      "name": "Bindungsrücksetzungsrolle (Level 6)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/PutOnClear_b3c9244b-5c1d-11ec-bd41-42010a9c006d.jpg",
+      "price": 9900
+    },
+    {
+      "id": 25093,
+      "category": "Kostüme",
+      "name": "Geschenkemacher-Outfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Presentmaker_icn_335570fb-62ff-11ec-bd41-42010a9c006d.png",
+      "price": 5000
+    },
+    {
+      "id": 25099,
+      "category": "Rücken",
+      "name": "Beerenzweig (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_BerryBranch_icn_58dd7a1c-6302-11ec-bd41-42010a9c006d.png",
+      "price": 5000
+    },
+    {
+      "id": 25100,
+      "category": "Rückseite",
+      "name": "Schweifglocke (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/BellTail_icn_8ea2f2ea-6302-11ec-bd41-42010a9c006d.png",
+      "price": 5000
+    },
+    {
+      "id": 25101,
+      "category": "Kopf",
+      "name": "Geschenkemacher-Hut (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/PresentMarker_hat_icn_f252c5cd-6302-11ec-bd41-42010a9c006d.png",
+      "price": 5000
+    },
+    {
+      "id": 26286,
+      "category": "Kostüme",
+      "name": "Nussknacker Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/toysoldier_icn_ad230ebc-6e5e-11ed-b453-42010a9c002c.png",
+      "price": 5000
+    },
+    {
+      "id": 26304,
+      "category": "Inventarerweiterung",
+      "name": "Void Inventar (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/voidinvent_icn_0482b2a4-7ac2-11ed-b453-42010a9c002c.png",
+      "price": 28999
+    },
+    {
+      "id": 26334,
+      "category": "Kostüme",
+      "name": "Gletscherkostüm (+9% Krit)(+5% Schaden)(+5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/glacialsuit_icn_73f623aa-7b0c-11ed-b453-42010a9c002c.png",
+      "price": 10600
+    },
+    {
+      "id": 26337,
+      "category": "Kostüme",
+      "name": "Aurorakostüm (+9% Krit)(+7% Ausweichen)(+5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/aurorasuit_icn_3254f4e2-7b18-11ed-b453-42010a9c002c.png",
+      "price": 9800
+    },
+    {
+      "id": 26341,
+      "category": "Kostüme",
+      "name": "Winterkranz-Kostüm (+9% Krit)(+9% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/winterwreathsuit_icn_cdc9116c-7ba9-11ed-b453-42010a9c002c.png",
+      "price": 10100
+    },
+    {
+      "id": 26345,
+      "category": "Kostüme",
+      "name": "Schneeflocken-Kostüm (+9% Krit)(+7% Zielen)(+5% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/snowflakesuit_icn_0895d899-7bac-11ed-b453-42010a9c002c.png",
+      "price": 9800
+    },
+    {
+      "id": 26349,
+      "category": "Kostüme",
+      "name": "Eissturm-Kostüm (+9% Krit)(+9% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/icestormattire_icn_50b236b4-7bbc-11ed-b453-42010a9c002c.png",
+      "price": 10100
+    },
+    {
+      "id": 26353,
+      "category": "Kostüme",
+      "name": "Schneesturm-Kostüm (+9% Krit)(+5% Schaden)(+5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/snowstormattire_icn_52156b6f-7bbd-11ed-b453-42010a9c002c.png",
+      "price": 10600
+    },
+    {
+      "id": 26357,
+      "category": "Kostüme",
+      "name": "Weißes Eis Kostüm (+9% Schaden)(+7% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/whiteiceattire_icn_bb3aaf65-7bbe-11ed-b453-42010a9c002c.png",
+      "price": 7000
+    },
+    {
+      "id": 27228,
+      "category": "Kopf",
+      "name": "Nussknacker Hut (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/toyhat_icn_38edbbcd-e438-11ed-911d-42010a9c002b.png",
+      "price": 5000
+    },
+    {
+      "id": 27732,
+      "category": "Kostüme",
+      "name": "Schneesturm-Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/snowstormattire_icn_f8795e72-4b37-11ee-a4a8-42010a9c0013.png",
+      "price": 5000
+    },
+    {
+      "id": 27733,
+      "category": "Kostüme",
+      "name": "Eissturm-Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/icestormattire_icn_96e6acb8-4b38-11ee-a4a8-42010a9c0013.png",
+      "price": 5000
+    },
+    {
+      "id": 27734,
+      "category": "Kostüme",
+      "name": "Schneeflocken-Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/snowflakesuit_icn_d8c785f4-4b38-11ee-a4a8-42010a9c0013.png",
+      "price": 5000
+    },
+    {
+      "id": 27741,
+      "category": "Kostüme",
+      "name": "Winterkranz-Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/winterwreathsuit_icn_189fe6c0-4b39-11ee-a4a8-42010a9c0013.png",
+      "price": 5000
+    },
+    {
+      "id": 27742,
+      "category": "Kostüme",
+      "name": "Aurorakostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/aurorasuit_icn_5809086e-4b39-11ee-a4a8-42010a9c0013.png",
+      "price": 5000
+    },
+    {
+      "id": 27743,
+      "category": "Kostüme",
+      "name": "Gletscherkostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/glacialsuit_icn_8fc51fac-4b39-11ee-a4a8-42010a9c0013.png",
+      "price": 5000
+    },
+    {
+      "id": 27922,
+      "category": "Rücksetzung",
+      "name": "Fragmente der Götter",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Fragment_icn_bc208557-718f-11ee-ace6-42010a9c0048.png",
+      "price": 400
+    },
+    {
+      "id": 27927,
+      "category": "Rücksetzung",
+      "name": "Fragmente der Götter (10 Stück)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Fragment_icn_b147e31a-71b1-11ee-ace6-42010a9c0048.png",
+      "price": 3600
+    },
+    {
+      "id": 28063,
+      "category": "Kostüme",
+      "name": "Wintertraum-Kostüm (+10% Schaden)(+10% Aim)(+5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Wdream_icn_2be49562-9d88-11ee-a876-42010a9c0013.png",
+      "price": 11200
+    },
+    {
+      "id": 28089,
+      "category": "Rücken",
+      "name": "Festlicher Eisstern (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/icystar_icn_f9d6f7c2-afb4-11ee-a876-42010a9c0013.png",
+      "price": 5000
+    },
+    {
+      "id": 28359,
+      "category": "Kostüme",
+      "name": "Royales Winterkostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Winter_outfit_icn_7e29a615-cff6-11ee-988e-42010a9c0006.png",
+      "price": 5000
+    },
+    {
+      "id": 28433,
+      "category": "Kostüme",
+      "name": "Panda Kostüm (+5% Schaden)(+5% Verteidigung)(+9% Crit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/pandasuit_icn_4de5e391-dd2f-11ee-aedb-42010a9c001c.jpg",
+      "price": 10600
+    },
+    {
+      "id": 28441,
+      "category": "Kopf",
+      "name": "Panda-Maske (+5% Schaden)(+5% Ausweichen)(+3% Crit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Panda_icn_ddcc2215-dd38-11ee-aedb-42010a9c001c.jpg",
+      "price": 5900
+    },
+    {
+      "id": 28485,
+      "category": "Kopf",
+      "name": "Teufelshörner (10% Verteidigung)(5% Crit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_DemonH00_icn_35464cc9-dfc0-11ee-aedb-42010a9c001c.jpg",
+      "price": 8400
+    },
+    {
+      "id": 29099,
+      "category": "Lager & Minihäuser",
+      "name": "Charakter-Slot-Erweiterung",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/AccExtnd_icn_b3d90af5-4a88-11ef-8514-42010a400004.png",
+      "price": 8400
+    },
+    {
+      "id": 29232,
+      "category": "Kostüme",
+      "name": "Weißes Eis Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/whiteiceattire_icn_7b85ad56-5a41-11ef-8514-42010a400004.png",
+      "price": 5000
+    },
+    {
+      "id": 29274,
+      "category": "Zauber [Amulette und Lizenzen]",
+      "name": "Verbessertes Amulett der Macht (+50%)(2 Stunden)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/EnhancedCharms_a415ff59-6508-11ef-8514-42010a400004.png",
+      "price": 5900
+    },
+    {
+      "id": 29837,
+      "category": "Kostüme",
+      "name": "Karmesinrotes Noel-Outfit (10% Schaden)(5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_2_icn_e8ac051d-b7ba-11ef-a27e-42010a40000c.png",
+      "price": 8400
+    },
+    {
+      "id": 29838,
+      "category": "Kostüme",
+      "name": "Frostiges Sternenlicht-Ensemble (5% Ausweichen)(5% Krit)(5% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_1_icn_fe2e3cf6-b7ba-11ef-a27e-42010a40000c.png",
+      "price": 7000
+    },
+    {
+      "id": 29839,
+      "category": "Kostüme",
+      "name": "Holly-Festtagskleidung (5% Zielen)(5% Krit)(5% Schaden)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_3_icn_1326a9e6-b7bb-11ef-a27e-42010a40000c.png",
+      "price": 7000
+    },
+    {
+      "id": 29840,
+      "category": "Minihaus",
+      "name": "Schneemann-Laterne (+10 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_House_1_icn_351fb3c3-b7bb-11ef-a27e-42010a40000c.png",
+      "price": 2000
+    },
+    {
+      "id": 29841,
+      "category": "Minihaus",
+      "name": "Lebkuchen-Zelt (+10 Slots)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_House_2_icn_49c7b4c1-b7bb-11ef-a27e-42010a40000c.png",
+      "price": 2000
+    },
+    {
+      "id": 29842,
+      "category": "Begleiter",
+      "name": "[Auto] Weihnachtsrentier (+35 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_4_icn_63066d86-b7bb-11ef-a27e-42010a40000c.png",
+      "price": 3900
+    },
+    {
+      "id": 29843,
+      "category": "Begleiter",
+      "name": "[Aufheben] Weihnachtsrentier (+35 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_4_icn_84c23878-b7bb-11ef-a27e-42010a40000c.png",
+      "price": 3900
+    },
+    {
+      "id": 29844,
+      "category": "Begleiter",
+      "name": "[Auto] Nerissa, die Nussknackerin (+35 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_1_icn_d902040c-b7bb-11ef-a27e-42010a40000c.png",
+      "price": 3900
+    },
+    {
+      "id": 29845,
+      "category": "Begleiter",
+      "name": "[Aufheben] Nerissa, die Nussknackerin (+35 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_1_icn_c9cf76fa-b7bb-11ef-a27e-42010a40000c.png",
+      "price": 3900
+    },
+    {
+      "id": 29846,
+      "category": "Begleiter",
+      "name": "[Auto] Kaida, die Nussknackerin (+35 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_2_icn_ee9fbcef-b7bb-11ef-a27e-42010a40000c.png",
+      "price": 3900
+    },
+    {
+      "id": 29847,
+      "category": "Begleiter",
+      "name": "[Aufheben] Kaida, die Nussknackerin (+35 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_2_icn_09960aa6-b7bc-11ef-a27e-42010a40000c.png",
+      "price": 3900
+    },
+    {
+      "id": 29848,
+      "category": "Begleiter",
+      "name": "[Auto] Santas kleiner Helfer (+35 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_3_icn_29727cc8-b7bc-11ef-a27e-42010a40000c.png",
+      "price": 3900
+    },
+    {
+      "id": 29849,
+      "category": "Begleiter",
+      "name": "[Aufheben] Santas kleiner Helfer (+35 Stats)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_3_icn_3eab8f33-b7bc-11ef-a27e-42010a40000c.png",
+      "price": 3900
+    },
+    {
+      "id": 29850,
+      "category": "Kostüme",
+      "name": "Fröhliches Strickset (10% Schaden)(5% Verteidigung)(8% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_4_icn_6e00b1e1-b7bc-11ef-a27e-42010a40000c.png",
+      "price": 12900
+    },
+    {
+      "id": 29851,
+      "category": "Kostüme",
+      "name": "Warmes Winterset (10% Verteidigung)(5% Schaden)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_5_icn_8c449360-b7bc-11ef-a27e-42010a40000c.png",
+      "price": 11200
+    },
+    {
+      "id": 29903,
+      "category": "Kostüme",
+      "name": "Karmesinrotes Noel-Outfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_2_icn_384834da-bc81-11ef-9a2a-42010a40000f.png",
+      "price": 5000
+    },
+    {
+      "id": 29904,
+      "category": "Kostüme",
+      "name": "Frostiges Sternenlicht-Ensemble (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_1_icn_d8941b45-bc82-11ef-9a2a-42010a40000f.png",
+      "price": 5000
+    },
+    {
+      "id": 29905,
+      "category": "Kostüme",
+      "name": "Holly-Festtagskleidung (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_3_icn_ba228818-bc83-11ef-9a2a-42010a40000f.png",
+      "price": 5000
+    },
+    {
+      "id": 29906,
+      "category": "Minihaus",
+      "name": "Schneemann-Laterne (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_House_1_icn_5a8a3562-bc89-11ef-9a2a-42010a40000f.png",
+      "price": 1000
+    },
+    {
+      "id": 29907,
+      "category": "Minihaus",
+      "name": "Lebkuchen-Zelt (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_House_2_icn_4502b97d-bc8a-11ef-9a2a-42010a40000f.png",
+      "price": 1000
+    },
+    {
+      "id": 29908,
+      "category": "Begleiter",
+      "name": "Weihnachtsrentier (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_4_icn_017fbc8d-bc8b-11ef-9a2a-42010a40000f.png",
+      "price": 1000
+    },
+    {
+      "id": 29909,
+      "category": "Begleiter",
+      "name": "Nerissa, die Nussknackerin (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_1_icn_ec32095c-bc8b-11ef-9a2a-42010a40000f.png",
+      "price": 1000
+    },
+    {
+      "id": 29910,
+      "category": "Begleiter",
+      "name": "Kaida, die Nussknackerin (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_2_icn_faac1bee-bc8c-11ef-9a2a-42010a40000f.png",
+      "price": 1000
+    },
+    {
+      "id": 29911,
+      "category": "Begleiter",
+      "name": "Santas kleiner Helfer (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_MiniPet_3_icn_c346d06e-bc8d-11ef-9a2a-42010a40000f.png",
+      "price": 1000
+    },
+    {
+      "id": 29912,
+      "category": "Kostüme",
+      "name": "Fröhliches Strickset (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_4_icn_09fd790a-bc85-11ef-9a2a-42010a40000f.png",
+      "price": 5000
+    },
+    {
+      "id": 29913,
+      "category": "Kostüme",
+      "name": "Warmes Winterset (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Xmas24_5_icn_ef9b7283-bc86-11ef-9a2a-42010a40000f.png",
+      "price": 5000
+    },
+    {
+      "id": 30078,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 1 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_353ec697-d25f-11ef-9a2a-42010a40000f.png",
+      "price": 14000
+    },
+    {
+      "id": 30081,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 2 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_84fae2d9-d260-11ef-9a2a-42010a40000f.png",
+      "price": 17500
+    },
+    {
+      "id": 30084,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 3 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_2d3c4b2f-d261-11ef-9a2a-42010a40000f.png",
+      "price": 11200
+    },
+    {
+      "id": 30087,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 4 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_0af77fa1-d262-11ef-9a2a-42010a40000f.png",
+      "price": 14000
+    },
+    {
+      "id": 30090,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 5 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_3a874921-d263-11ef-9a2a-42010a40000f.png",
+      "price": 11200
+    },
+    {
+      "id": 30093,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 6 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_a7890a39-d263-11ef-9a2a-42010a40000f.png",
+      "price": 17500
+    },
+    {
+      "id": 30096,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 7 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_8756ac74-d264-11ef-9a2a-42010a40000f.png",
+      "price": 14000
+    },
+    {
+      "id": 30099,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 8 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_387a8994-d267-11ef-9a2a-42010a40000f.png",
+      "price": 11200
+    },
+    {
+      "id": 30102,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 9 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_b67ddfb7-d267-11ef-9a2a-42010a40000f.png",
+      "price": 11200
+    },
+    {
+      "id": 30105,
+      "category": "Besondere Angebote - Montag",
+      "name": "GM Pack 10 (2025)(Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/gm_pack_icn_3a8a0ab9-d268-11ef-9a2a-42010a40000f.png",
+      "price": 11200
+    },
+    {
+      "id": 30253,
+      "category": "Kopf",
+      "name": "Pinke Krone (+7% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Crown_Pink_icn_d503f74f-e309-11ef-9a2a-42010a40000f.jpg",
+      "price": 3900
+    },
+    {
+      "id": 30254,
+      "category": "Kopf",
+      "name": "Rote Krone (+8% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Crown_Red_icn_8fcaa8fd-e30a-11ef-9a2a-42010a40000f.jpg",
+      "price": 4500
+    },
+    {
+      "id": 30396,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Aura des Fluchs des Dunklen Zauberers (5% Geschwindigkeit)(5% Schaden)(5% Kritisch)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraDarkW_1__icn_e04f52a7-25ae-11f0-87e1-42010a400013.png",
+      "price": 8400
+    },
+    {
+      "id": 30397,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Aura des Fluchs des Dunklen Zauberers (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraDarkW_1__icn_62c65f51-25af-11f0-87e1-42010a400013.png",
+      "price": 5000
+    },
+    {
+      "id": 30447,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Aura des Ozeanspaltenden (5% Geschwindigkeit)(5% Verteidigung)(5% Kritisch)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraWater_1__icn_4a9a7131-2a4d-11f0-87e1-42010a400013.png",
+      "price": 8400
+    },
+    {
+      "id": 30448,
+      "category": "Besondere Angebote - Dienstag",
+      "name": "Aura des Ozeanspaltenden (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/AuraWater_1__icn_9b496d91-2a54-11f0-87e1-42010a400013.png",
+      "price": 5000
+    },
+    {
+      "id": 30492,
+      "category": "Kostüme",
+      "name": "Wintertraum-Kostüm (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Wdream_icn_6513f382-30a5-11f0-87e1-42010a400013.png",
+      "price": 5000
+    },
+    {
+      "id": 30494,
+      "category": "Kopf",
+      "name": "Festliches Winterdiadem (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/diadem_icn_fb2ee8d5-30ab-11f0-87e1-42010a400013.png",
+      "price": 5000
+    },
+    {
+      "id": 31216,
+      "category": "Verbesserungspakete",
+      "name": "Alchemist 7",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/alchemist_icn_b022d921-c943-11f0-84d1-b65d716938f6.jpg",
+      "price": 10900
+    },
+    {
+      "id": 31273,
+      "category": "Gesicht",
+      "name": "Rudolphs Rote Nase (10% Schaden)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Mask_RedNose01_icn_0a3a9307-da7b-11f0-84d1-b65d716938f6.jpg",
+      "price": 8400
+    },
+    {
+      "id": 31274,
+      "category": "Kopf",
+      "name": "Rentiergeweih (10% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Reindeer01_icn_41c55ca9-da7c-11f0-84d1-b65d716938f6.jpg",
+      "price": 8400
+    },
+    {
+      "id": 31275,
+      "category": "Rücken",
+      "name": "Nikolausbeutel (5% Schaden)(5% Verteidigung)(10% Zielen)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/santas_bag_icn_2a6ef79e-da7d-11f0-84d1-b65d716938f6.jpg",
+      "price": 11200
+    },
+    {
+      "id": 31276,
+      "category": "Kopf",
+      "name": "Schneemann-Kappe (5% Schaden)(5% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Snowman00_icn_bc6b62fe-da7d-11f0-84d1-b65d716938f6.jpg",
+      "price": 8400
+    },
+    {
+      "id": 31277,
+      "category": "Kostüme",
+      "name": "Winterwunderland (10% Schaden)(5% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_2009Christmas00_icn_315f56c2-da7e-11f0-84d1-b65d716938f6.jpg",
+      "price": 11200
+    },
+    {
+      "id": 31278,
+      "category": "Kopf",
+      "name": "Glocken von Isya (5% Schaden)(5% Verteidigung)(10% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_IshaBell00_icn_2387a6a6-da80-11f0-84d1-b65d716938f6.jpg",
+      "price": 8400
+    },
+    {
+      "id": 31279,
+      "category": "Kostüme",
+      "name": "Gelassenheitsanzug (8% Schaden)(5% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_Sere_icn_65ef3334-da86-11f0-84d1-b65d716938f6.png",
+      "price": 10100
+    },
+    {
+      "id": 31280,
+      "category": "Gesicht",
+      "name": "Rudolphs Rote Nase (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Mask_RedNose01_icn_89b2720d-da86-11f0-84d1-b65d716938f6.jpg",
+      "price": 5000
+    },
+    {
+      "id": 31281,
+      "category": "Kopf",
+      "name": "Rentiergeweih (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Reindeer01_icn_17352fa4-da87-11f0-84d1-b65d716938f6.jpg",
+      "price": 5000
+    },
+    {
+      "id": 31282,
+      "category": "Rücken",
+      "name": "Nikolausbeutel (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/santas_bag_icn_3f019f2f-da87-11f0-84d1-b65d716938f6.jpg",
+      "price": 5000
+    },
+    {
+      "id": 31283,
+      "category": "Rücken",
+      "name": "Adventskranz (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_Wreath01_icn_a9fff2b5-da87-11f0-84d1-b65d716938f6.jpg",
+      "price": 5000
+    },
+    {
+      "id": 31284,
+      "category": "Kopf",
+      "name": "Schneemann-Kappe (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_Snowman00_icn_dbd7a1b3-da87-11f0-84d1-b65d716938f6.jpg",
+      "price": 5000
+    },
+    {
+      "id": 31285,
+      "category": "Kostüme",
+      "name": "Winterwunderland (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_2009Christmas00_icn_41ee62c8-da88-11f0-84d1-b65d716938f6.jpg",
+      "price": 5000
+    },
+    {
+      "id": 31286,
+      "category": "Kopf",
+      "name": "Glocken von Isya (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_IshaBell00_icn_06bb3609-da88-11f0-84d1-b65d716938f6.jpg",
+      "price": 5000
+    },
+    {
+      "id": 31287,
+      "category": "Kostüme",
+      "name": "Gelassenheitsanzug (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_Sere_icn_41921a41-da89-11f0-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31448,
+      "category": "Rücksetzung",
+      "name": "Bindungsrücksetzungsrolle (Level 7)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/PutOnClear_icn_8cd5ab77-0698-11f1-84d1-b65d716938f6.jpg",
+      "price": 10500
+    },
+    {
+      "id": 31575,
+      "category": "Kopf",
+      "name": "Roter Panda Hut (7% Schaden)(7% Crit)(5% Zielen)(5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_RedPanda01_icn_202bd463-2c39-11f1-84d1-b65d716938f6.jpg",
+      "price": 10600
+    },
+    {
+      "id": 31576,
+      "category": "Kopf",
+      "name": "Roter Panda Hut (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_RedPanda01_icn_3d5e27ce-2c38-11f1-84d1-b65d716938f6.jpg",
+      "price": 5000
+    },
+    {
+      "id": 31577,
+      "category": "Kostüme",
+      "name": "Lila Invasions-Badeanzug (12% Verteidigung)(9% Ausweichen)(6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_SwimPurp_icn_64732d18-2c2f-11f1-84d1-b65d716938f6.png",
+      "price": 12600
+    },
+    {
+      "id": 31578,
+      "category": "Kostüme",
+      "name": "Haiangriff-Badeanzug (12% Schaden)(9% Zielen)(6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_SwimShark_icn_9dc2b2cb-2c2f-11f1-84d1-b65d716938f6.png",
+      "price": 12600
+    },
+    {
+      "id": 31579,
+      "category": "Kostüme",
+      "name": "Blütenzauber-Badeanzug (6% Schaden)(6% Verteidigung)(9% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_SwimFlora_icn_cbba7b31-2c2f-11f1-84d1-b65d716938f6.png",
+      "price": 11800
+    },
+    {
+      "id": 31655,
+      "category": "Kostüme",
+      "name": "Lila Invasions-Badeanzug (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_SwimPurp_icn_ba28b48b-2cde-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31656,
+      "category": "Kostüme",
+      "name": "Haiangriff-Badeanzug (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_SwimShark_icn_dc927125-2cde-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31657,
+      "category": "Kostüme",
+      "name": "Blütenzauber-Badeanzug (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_SwimFlora_icn_fd007faa-2cde-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31692,
+      "category": "Kostüme",
+      "name": "Schmetterlings-Badeoutfit (5% Schaden)(7% Verteidigung)(5% Krit)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflySwim_icn_7f92caf7-2dac-11f1-84d1-b65d716938f6.png",
+      "price": 10900
+    },
+    {
+      "id": 31693,
+      "category": "Kostüme",
+      "name": "Sport-Badeoutfit (8% Schaden)(7% Krit)(5% Ausweichen)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/SportSwim_icn_db6e15ff-2dad-11f1-84d1-b65d716938f6.png",
+      "price": 11200
+    },
+    {
+      "id": 31694,
+      "category": "Kostüme",
+      "name": "Mecha-Badeoutfit (8% Verteidigung)(7% Krit)(5% Ausweichen)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MechSwim_icn_0e6b77c7-2dae-11f1-84d1-b65d716938f6.png",
+      "price": 11200
+    },
+    {
+      "id": 31699,
+      "category": "Kostüme",
+      "name": "Schmetterlings-Badeoutfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/ButterflySwim_icn_e948a8d9-2daf-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31700,
+      "category": "Kostüme",
+      "name": "Sport-Badeoutfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/SportSwim_icn_19f8df46-2db0-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31701,
+      "category": "Kostüme",
+      "name": "Mecha-Badeoutfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/MechSwim_icn_3f06e604-2db0-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31757,
+      "category": "Kostüme",
+      "name": "Kristallmond Shinobi (10% Verteidigung)(6% Krit)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/CrystalMoon_icn_c26614b1-2dc5-11f1-84d1-b65d716938f6.png",
+      "price": 10400
+    },
+    {
+      "id": 31758,
+      "category": "Kostüme",
+      "name": "Kristallmond Shinobi (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/CrystalMoon_icn_5183e096-2dc6-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31759,
+      "category": "Kostüme",
+      "name": "Kristallmond Shinobi (Permanent)(Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/CrystalMoon_icn_ebfcafd6-2dc6-11f1-84d1-b65d716938f6.png",
+      "price": 11999
+    },
+    {
+      "id": 31760,
+      "category": "Kostüme",
+      "name": "Blutroter Stern Shinobi (10% Schaden)(6% Krit)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/CrimsonStar_icn_20fb184d-2dc6-11f1-84d1-b65d716938f6.png",
+      "price": 10400
+    },
+    {
+      "id": 31761,
+      "category": "Kostüme",
+      "name": "Blutroter Stern Shinobi (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/CrimsonStar_icn_76a2119c-2dc6-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 31762,
+      "category": "Kostüme",
+      "name": "Blutroter Stern Shinobi (Permanent)(Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/CrimsonStar_icn_0f4c3100-2dc7-11f1-84d1-b65d716938f6.png",
+      "price": 11999
+    },
+    {
+      "id": 32256,
+      "category": "Kostüme",
+      "name": "Eisglöckchen-Outfit (10% Schaden)(5% Zielen)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Jingl_Cos_icn_e4f19d14-ee5c-11f1-84d1-b65d716938f6.png",
+      "price": 9800
+    },
+    {
+      "id": 32257,
+      "category": "Kostüme",
+      "name": "Eisglöckchen-Outfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Jingl_Cos_icn_8c7b65a2-ee5d-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 32258,
+      "category": "Kostüme",
+      "name": "Eisglöckchen-Outfit (Permanent)(Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Jingl_Cos_icn_b9f62a7a-ee5d-11f1-84d1-b65d716938f6.png",
+      "price": 11999
+    },
+    {
+      "id": 32259,
+      "category": "Kostüme",
+      "name": "Sternenfrost-Outfit (10% Verteidigung)(5% Zielen)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/StrFR_cos_icn_e840dc3f-ee5d-11f1-84d1-b65d716938f6.png",
+      "price": 9800
+    },
+    {
+      "id": 32260,
+      "category": "Kostüme",
+      "name": "Sternenfrost-Outfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/StrFR_cos_icn_15773260-ee5e-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 32261,
+      "category": "Kostüme",
+      "name": "Sternenfrost-Outfit (Permanent)(Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/StrFR_cos_icn_4047a28a-ee5e-11f1-84d1-b65d716938f6.png",
+      "price": 11999
+    },
+    {
+      "id": 32262,
+      "category": "Weihnachten",
+      "name": "Lebkuchen-Outfit (5% Schaden)(5% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Ging_cos_icn_751a9725-ee5e-11f1-84d1-b65d716938f6.png",
+      "price": 8400
+    },
+    {
+      "id": 32263,
+      "category": "Kostüme",
+      "name": "Lebkuchen-Outfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Ging_cos_icn_b565ddcc-ee5e-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 32264,
+      "category": "Kostüme",
+      "name": "Lebkuchen-Outfit (Permanent)(Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Ging_cos_icn_e0cbdc9b-ee5e-11f1-84d1-b65d716938f6.png",
+      "price": 11999
+    },
+    {
+      "id": 32265,
+      "category": "Kostüme",
+      "name": "Lamettastern-Outfit (5% Schaden)(5% Zielen)(5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Tnsl_cos_icn_094a6acd-ee5f-11f1-84d1-b65d716938f6.png",
+      "price": 5600
+    },
+    {
+      "id": 32266,
+      "category": "Kostüme",
+      "name": "Lamettastern-Outfit (Permanent)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Tnsl_cos_icn_2bdc87d0-ee5f-11f1-84d1-b65d716938f6.png",
+      "price": 5000
+    },
+    {
+      "id": 32267,
+      "category": "Kostüme",
+      "name": "Lamettastern-Outfit (Permanent)(Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Tnsl_cos_icn_552d5147-ee5f-11f1-84d1-b65d716938f6.png",
+      "price": 11999
+    },
+    {
+      "id": 32268,
+      "category": "Rücken",
+      "name": "Riesenzuckerstange (5% Schaden)(5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_XStick01_icn_793b549a-ee5f-11f1-84d1-b65d716938f6.jpg",
+      "price": 5600
+    },
+    {
+      "id": 32269,
+      "category": "Kostüme",
+      "name": "Schneemann Kostüm (5% Schaden)(5% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_SnowMan01_icn_99f03a94-ee5f-11f1-84d1-b65d716938f6.jpg",
+      "price": 8400
+    },
+    {
+      "id": 32270,
+      "category": "Kopf",
+      "name": "Scheemann Hut (5% Krit)(5% Zielen)(5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_SnowMan01_icn_bd109ea7-ee5f-11f1-84d1-b65d716938f6.jpg",
+      "price": 5600
+    },
+    {
+      "id": 32271,
+      "category": "Kostüme",
+      "name": "Snowboarder Kostüm (5% Schaden)(5% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Cos_Boader01_icn_f6ae6c5b-ee5f-11f1-84d1-b65d716938f6.jpg",
+      "price": 8400
+    },
+    {
+      "id": 32272,
+      "category": "Kopf",
+      "name": "Snowboarder Hut (5% Krit)(5% Zielen)(5% Ausweichen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_BoardX26_icn_1eecbef6-ee60-11f1-84d1-b65d716938f6.png",
+      "price": 5600
+    },
+    {
+      "id": 32273,
+      "category": "Gesicht",
+      "name": "Snowboarder Brille (5% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Glas_BoardX26_icn_4a796998-ee60-11f1-84d1-b65d716938f6.png",
+      "price": 5600
+    },
+    {
+      "id": 32274,
+      "category": "Rücken",
+      "name": "Fiesta Snowboard (5% Schaden)(5% Krit)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_SnowBoard01X26_icn_70e4c141-ee60-11f1-84d1-b65d716938f6.jpg",
+      "price": 7000
+    },
+    {
+      "id": 32275,
+      "category": "Rücken",
+      "name": "Idol Snowboard (5% Schaden)(5% Krit)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_SnowBoard02X26_icn_9fdfec3d-ee60-11f1-84d1-b65d716938f6.jpg",
+      "price": 7000
+    },
+    {
+      "id": 32276,
+      "category": "Rücken",
+      "name": "Regenbogen Snowboard (5% Schaden)(5% Krit)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_SnowBoard03X26_icn_cbc4b499-ee60-11f1-84d1-b65d716938f6.jpg",
+      "price": 7000
+    },
+    {
+      "id": 32277,
+      "category": "Rücken",
+      "name": "Kampfschnauzen Snowboard (5% Schaden)(5% Krit)(5% Zielen)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_SnowBoard04X26_icn_fd09fb72-ee60-11f1-84d1-b65d716938f6.jpg",
+      "price": 7000
+    },
+    {
+      "id": 32278,
+      "category": "Kopf",
+      "name": "Rentier-Antennen (5% Verteidigung)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Hat_AntlerX26_icn_35a1a246-ee61-11f1-84d1-b65d716938f6.jpg",
+      "price": 5600
+    },
+    {
+      "id": 32279,
+      "category": "Rücken",
+      "name": "Adventskranz (5% Zielen)(5% Ausweichen)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_WreathX26_icn_874a53c8-ee61-11f1-84d1-b65d716938f6.jpg",
+      "price": 5600
+    },
+    {
+      "id": 32280,
+      "category": "Gesicht",
+      "name": "Immergrüne Gläser (6% Schaden)(6% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Glas_EvergreenX26_icn_b7e520f2-ee61-11f1-84d1-b65d716938f6.jpg",
+      "price": 6700
+    },
+    {
+      "id": 32281,
+      "category": "Rücken",
+      "name": "Festlicher Eisstern (5% Schaden)(5% Verteidigung)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/IcyStarX26_icn_e52afd5f-ee61-11f1-84d1-b65d716938f6.png",
+      "price": 5600
+    },
+    {
+      "id": 32282,
+      "category": "Rücken",
+      "name": "Kebing der Weihnacht (6% Schaden)(5% Krit)(30 Tage)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/Back_Xmas14X26_icn_1618c2e5-ee62-11f1-84d1-b65d716938f6.jpg",
+      "price": 6200
+    },
+    {
+      "id": 32340,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Schwert Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterOneHandSword_a6248045-fa04-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32343,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Zweihandschwert Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterTwoHandSword_4cf3be96-fa05-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32345,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Axt Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterAxe_a34e01ff-fa05-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32346,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Streitkolben Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterMace_dfecf48f-fa05-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32348,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Hammer Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterHammer_1d2c236d-fa07-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32356,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Bogen Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterBow_6b6451dc-fa07-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32357,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Armbrust Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterCrossBow_b999ce70-fa07-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32358,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Stab Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterStaff_09b95d05-fa08-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32359,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Zepter Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterWand_43565bb6-fa08-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32360,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Klauen Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterClaw_6bac66e1-fa08-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32361,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Doppelschwerter Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterDoubleSword_a4fb8c39-fa08-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    },
+    {
+      "id": 32362,
+      "category": "Glückskisten",
+      "name": "Dämonenknochen-Klinge Glückskiste (Handelbar)",
+      "image": "https://assets.frontend.gamigo.com/itemshop-article/HunterBlade_ef35ee1f-fa08-11f1-84d1-b65d716938f6.jpg",
+      "price": 1200
+    }
+  ]
+}

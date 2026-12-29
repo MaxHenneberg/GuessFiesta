@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('all puzzle tabs work and unknown categories open Monster', async ({ page }) => {
   await page.goto('./?kategorie=unbekannt');
   const nav = page.getByRole('navigation', { name: 'Tagesrätsel' });
-  await expect(nav.getByRole('link')).toHaveText(['Monster', 'Gebiete', 'NPCs', 'Skill']);
+  await expect(nav.getByRole('link')).toHaveText(['Monster', 'Gebiete', 'NPCs', 'Skill', 'Taler']);
   await expect(nav.locator('[aria-current="page"]')).toHaveText('Monster');
   await expect(page.getByPlaceholder('Monstername')).toBeEnabled();
   await nav.getByRole('link', { name: 'Gebiete' }).click();
@@ -39,7 +39,7 @@ test('puzzle windows use desktop space while keeping the main controls in view',
 });
 
 test('the title bar opens the current puzzle instructions by keyboard', async ({ page }) => {
-  for (const [tab, rules] of [['Monster', '#monster-rules'], ['Gebiete', '#area-rules'], ['NPCs', '#npc-rules'], ['Skill', '#skill-rules']]) {
+  for (const [tab, rules] of [['Monster', '#monster-rules'], ['Gebiete', '#area-rules'], ['NPCs', '#npc-rules'], ['Skill', '#skill-rules'], ['Taler', '#taler-rules']]) {
     await page.goto('./?kategorie=' + (tab === 'NPCs' ? 'npc' : tab.toLowerCase()));
     await expect(page.getByRole('link', { name: tab, exact: true })).toHaveAttribute('aria-current', 'page');
     const help = page.getByRole('button', { name: 'Hinweise anzeigen' });

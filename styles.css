@@ -121,6 +121,7 @@ body::before {
 [data-tier="2"] { --light: #fff38d; --glow: #ffda36; --shade: #523204; }
 [data-tier="3"] { --light: #98ffca; --glow: #19f796; --shade: #064031; }
 [data-tier="4"] { --light: #adf5ff; --glow: #50cfff; --shade: #12387d; }
+[data-tier="5"] { --light: #f4cfff; --glow: #cf74ff; --shade: #46206b; }
 #streak:not(.earned) svg, [data-tier="0"] .streak-hero svg {
   filter: grayscale(1) brightness(1.4);
   opacity: .85;
@@ -195,7 +196,7 @@ html:has(#streak-dialog[open]) { overflow: hidden; }
 #streak-progress { color: var(--light); font-size: 1rem; font-weight: bold; }
 #streak-levels {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   list-style: none;
   gap: .25rem;
   margin: .75rem 0;
@@ -217,9 +218,14 @@ html:has(#streak-dialog[open]) { overflow: hidden; }
   background: linear-gradient(var(--shade), #080e26);
   box-shadow: inset 0 0 .4rem var(--glow), 0 0 .3rem var(--glow);
 }
-@media (max-width: 375px) {
+@media (max-width: 480px) {
   #streak-levels li { font-size: .75rem; }
   #streak-levels span { display: none; }
+}
+@media (max-width: 370px) {
+  #streak-levels { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #streak-levels li { grid-column: span 2; }
+  #streak-levels li:nth-child(n+4) { grid-column: span 3; }
 }
 #streak-week {
   display: grid;
@@ -454,7 +460,7 @@ h1 {
   transform-origin: left;
 }
 
-#monster-search, .variant-field select, #selected-variant, .share-fallback input {
+#monster-search, .variant-field select, #selected-variant, .share-fallback input, #taler-input {
   width: 100%;
   min-width: 0;
   min-height: 2.75rem;
@@ -1063,8 +1069,121 @@ summary.result-heading:hover, summary.result-heading:focus-visible { background:
   #npc-feedback { font-size: .9rem; }
   .npc-actions { justify-items: center; gap: .5rem; text-align: center; }
 }
+@media (max-width: 430px) {
+  .categories a { font-size: clamp(.78rem, 3.65vw, .95rem); }
+  .category-status { font-size: clamp(.625rem, 2.85vw, .73rem); }
+  .categories { gap: 2px; padding-inline: 3px; }
+}
 @media (max-width: 360px) {
-  .categories a { font-size: .83rem; }
-  .category-status { font-size: .65rem; }
   #npc-play { padding-inline: 9px; }
+}
+
+#taler-table {
+  padding: clamp(.85rem, 2.8vh, 2rem) var(--gutter) .8rem;
+  background: radial-gradient(ellipse at 50% 34%, #085266, transparent 70%);
+}
+#taler-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.4rem, 2.2vw, 2rem);
+  margin: 0 auto;
+  padding: 0;
+  max-width: 39rem;
+  text-align: center;
+  list-style: none;
+}
+#taler-cards li {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  min-height: clamp(9.5rem, 24vh, 14rem);
+  padding: .6rem;
+  border: 2px solid transparent;
+  border-radius: .75rem;
+  background: radial-gradient(ellipse at center, #33467a, #111839 90%) padding-box, var(--gold) border-box;
+  box-shadow: inset 0 0 0 3px #070d27, inset 0 0 0 4px #b29d6f, 0 5px 9px #0007;
+}
+#taler-cards .covered {
+  background: repeating-linear-gradient(45deg, #4468b132 0 2px, transparent 2px 9px) padding-box,
+    repeating-linear-gradient(-45deg, #4468b132 0 2px, transparent 2px 9px) padding-box,
+    linear-gradient(#1e3272, #0d1841) padding-box, var(--gold) border-box;
+}
+#taler-cards .covered::after {
+  content: '?';
+  display: grid;
+  place-items: center;
+  grid-area: 2 / 1;
+  width: 1.65em;
+  aspect-ratio: 1;
+  margin: .4rem;
+  border-radius: 50%;
+  border: .07em double #ccaf70;
+  background: radial-gradient(#354ea6, #0c193c);
+  box-shadow: 0 0 12px #080f2b, inset 0 0 0 .08em #070e2a, inset 0 0 0 .1em #ffe5a7;
+  font: bold clamp(1.7rem, 4vw, 2.6rem) Georgia, serif;
+  color: #ffdf78;
+}
+#taler-cards span { color: #ffe198; font-size: .85rem; font-weight: bold; }
+#taler-cards strong {
+  grid-area: 2 / 1;
+  min-width: 0;
+  max-width: 100%;
+  padding: .6rem 0;
+  line-height: 1.3;
+  hyphens: auto;
+}
+#taler-cards img {
+  display: block;
+  width: min(100%, 5rem);
+  margin: auto;
+  object-fit: contain;
+  aspect-ratio: 1;
+  border: 1px solid #e8c473;
+  border-radius: .42rem;
+  box-shadow: 0 0 14px #76cbff60;
+}
+#taler-cards small { color: var(--higher); font-weight: bold; font-variant-numeric: tabular-nums; }
+#taler-cards small:empty { min-height: 1.2em; }
+#taler-name { font-size: .92em; }
+#taler-date { text-align: center; margin-top: .8rem; color: var(--muted); font-size: .8rem; }
+#taler-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 8rem;
+  gap: .45rem .8rem;
+  max-width: 39rem;
+  margin: 1rem auto 0;
+}
+#taler-form label { grid-column: 1/-1; font-weight: bold; }
+#taler-form:has(#taler-next[hidden]) { grid-template-columns: minmax(0, 1fr) 8rem; }
+#taler-all-in {
+  color: #392204;
+  text-shadow: 0 1px #fff398;
+  background: linear-gradient(#fff7ad, #ffd85c 45%, #f8b634 55%, #ffda7c) padding-box, var(--gold) border-box;
+}
+#taler-error { color: var(--error); grid-column: 1/-1; }
+#taler-error:empty { display: none; }
+#taler-input[aria-invalid] { border-color: var(--error); }
+@media (prefers-reduced-motion: no-preference) {
+  #taler-cards li:not(.covered) { animation: reveal-card .34s ease-out; }
+  @keyframes reveal-card { from { transform: perspective(20rem) rotateY(-76deg); } }
+}
+@media (max-width: 600px) {
+  #taler-form, #taler-form:has(#taler-next[hidden]) { grid-template-columns: 1.5fr 1fr; gap: .55rem; }
+  #taler-form button { padding-inline: .5rem; }
+  #taler-input, #taler-next[hidden] + button { grid-column: 1/-1; }
+  #taler-cards li { min-height: 9rem; padding: .6rem .45rem; font-size: clamp(.82rem, 3.6vw, 1rem); }
+  #taler-cards span, #taler-cards small { font-size: .76rem; }
+  #taler-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #taler-cards li:first-child { grid-column: 1/-1; min-height: 0; }
+  #taler-cards li:first-child strong { padding: .3rem 0; }
+  #taler-cards li:first-child small:empty { display: none; }
+  #taler-cards:has(#taler-name:not(:empty)) { grid-template-columns: 2fr 3fr; }
+  #taler-cards .covered small:empty { min-height: 0; }
+}
+@media (max-width: 370px) {
+  #taler-table { padding-inline: .45rem; }
+  #taler-cards li { padding-inline: .4rem; }
+  #taler-cards span { font-size: .72rem; }
 }
