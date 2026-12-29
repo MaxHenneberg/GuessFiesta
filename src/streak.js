@@ -1,7 +1,7 @@
 import { validDate } from './result-link.js';
-import { categories } from './day-result.js';
+import { gameCategories as categories } from './day-result.js';
 
-export const flameNames = ['', 'Feuer', 'Gold', 'Emerald', 'Diamond'];
+export const flameNames = ['', 'Feuer', 'Gold', 'Emerald', 'Diamond', 'Amethyst'];
 export const dayLabel = n => n + (n === 1 ? ' Tag' : ' Tage');
 
 // Keep a canonical list so restoring a tab or finishing in another order

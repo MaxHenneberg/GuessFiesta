@@ -40,14 +40,19 @@ export function outcome(guesses, answer) {
   return guesses.length >= maxAttempts ? 'failed' : null;
 }
 
-let monsters, npcs, skills, areas;
-async function loadTable(name) {
-  const response = await fetch(new URL('../data/' + name + '.csv', import.meta.url));
+let monsters, npcs, skills, areas, shop;
+async function loadTable(name, extension = '.csv') {
+  const response = await fetch(new URL('../data/' + name + extension, import.meta.url));
   if (!response.ok) throw new Error('Daten konnten nicht geladen werden.');
   return response.text();
 }
 
 export async function loadPuzzle(category, date) {
+  if (category === 'taler') {
+    const { talerPuzzle } = await import('./taler.js');
+    shop ??= loadTable('taler', '.json').then(JSON.parse);
+    return talerPuzzle(await shop, date);
+  }
   if (category === 'npc') {
     const { dailyNpcs, parseNpcs } = await import('./npc.js');
     npcs ??= loadTable('npc').then(parseNpcs);

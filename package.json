@@ -4,12 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "crawl:taler": "node scripts/crawl-taler.mjs",
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test test/*.test.mjs",
     "test:integration": "npm run build && playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0"
+    "@playwright/test": "1.66.0",
+    "parse5": "^8.1.1"
   }
 }

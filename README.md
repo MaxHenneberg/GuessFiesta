@@ -6,11 +6,11 @@ Monster, Gebiete und Skills haben jeweils sechs Versuche. Ungültige und wiederh
 
 ## Tages-Serie
 
-Eine abgeschlossene Kategorie pro Berliner Kalendertag erhält die Serie. Ein Treffer, sechs verschiedene gültige Fehlversuche oder drei NPC-Platzierungen zählen gleich viel. Weitere Abschlüsse am selben Tag zählen nicht doppelt. Das Öffnen fremder Ergebnisse und angefangene Runden zählen nicht.
+Eine abgeschlossene Kategorie pro Berliner Kalendertag erhält die Serie. Ein Treffer, sechs verschiedene gültige Fehlversuche, drei NPC-Platzierungen oder ein All-In beim Taler-Poker zählen gleich viel. Weitere Abschlüsse am selben Tag zählen nicht doppelt. Das Öffnen fremder Ergebnisse und angefangene Runden zählen nicht.
 
 Die Flamme im Titel öffnet den Rekord und die letzten sieben Tage. Sie leuchtet, sobald der heutige Tag zählt. Nach jeweils sieben Spieltagen in einer Serie erhältst du einen Serienschutz (maximal einen). Er überbrückt automatisch den nächsten verpassten Tag, ohne den Zähler zu erhöhen. Weitere Lücken ohne Schutz beenden die Serie. Der Rekord bleibt erhalten.
 
-Jede weitere abgeschlossene Kategorie erhöht die Flammenstufe für diesen Tag. Die Reihenfolge spielt keine Rolle. Ohne Abschluss bleibt die Flamme grau. Ein Abschluss ergibt **Feuer**, zwei ergeben **Gold**, drei **Emerald** und alle vier **Diamond**. Die Wochenübersicht zeigt die jeweils erreichte Flamme. Um Mitternacht in Berlin beginnt die Flamme wieder in Grau.
+Jede weitere abgeschlossene Kategorie erhöht die Flammenstufe für diesen Tag. Die Reihenfolge spielt keine Rolle. Ohne Abschluss bleibt die Flamme grau. Ein Abschluss ergibt **Feuer**, zwei ergeben **Gold**, drei **Emerald**, vier **Diamond** und alle fünf **Amethyst**. Die Wochenübersicht zeigt die jeweils erreichte Flamme. Um Mitternacht in Berlin beginnt die Flamme wieder in Grau.
 
 Die Serie bleibt lokal in diesem Browser, getrennt nach Vorschau und Produktion. Pro Datum speichert die App unter dem Rundenschlüssel mit Kategorie `streak` eine `1` für einen Abschluss. Der Schlüssel `flame` enthält die abgeschlossenen Kategorien. Ältere Spielstände prüft die App anhand der heutigen Kataloge und der jeweiligen Tageslösung. Bleibt die genaue Stufe eines früheren Spieltags unbekannt, erscheint ein Häkchen. Nur angefangene ältere Tage erhalten eine `0`, damit sie nicht bei jedem Aufruf erneut geprüft werden. Beim Löschen der Websitedaten gehen auch die Serie und der Rekord verloren.
 
@@ -54,6 +54,14 @@ Der Bildhinweis zeigt das Wiki-Symbol des gesuchten Skills mit zunächst 4 × 4 
 
 Nach einer Aktualisierung von `Crawler/output/skills.csv` die Datei unverändert nach `data/skills.csv` kopieren und `node scripts/skill-images.mjs` ausführen. Das Skript liest aus jedem verlinkten Wiki-Abschnitt den Dateinamen für Rang 1 und prüft das Bild über die MediaWiki-API. Es schreibt ausschließlich Links nach `src/skill-images.js`. Bei den beiden klassenübergreifenden Skills verweisen beide Abschnitte auf dasselbe Bild. Im Spiel werden die Symbole für 166 aktive Skills direkt vom Fandom-CDN geladen. Die 12 aktiven Einträge ohne Link und nicht erreichbare Bilder erhalten den üblichen Platzhalter.
 
+## Taler-Poker
+
+Im fünften Reiter **Taler** (`?kategorie=taler`) schätzt du täglich den regulären Preis eines Artikels aus dem [deutschen Fiesta-Shop](https://de.gamigo.com/fiestaonline/de/itemshop). Du siehst zuerst nur die Kategorie. Nach deinem Tipp deckst du das Bild und nach dem nächsten Tipp den Namen auf. Du kannst deinen Tipp bei jeder neuen Karte ändern oder beibehalten. Mit **All-In** legst du dich in jeder der drei Runden fest. Dann siehst du alle Karten, deine abgegebenen Tipps, den regulären Preis und die Abweichung deines letzten Tipps. Der kleinste Abstand zum Preis gewinnt beim Vergleich mit Freunden.
+
+Mit `npm run crawl:taler` aktualisierst du `data/taler.json`. Die Startseite dient nur zum Einlesen des Menüs. Die Bereiche „Start“, „Item des Tages“, „Flash Sale“, „Angebot der Woche“ und „Besondere Angebote“ samt allen Unterkategorien sind ausgeschlossen. Das Skript ruft alle übrigen Kategorien und danach die zugehörigen Detailseiten nacheinander ab. Auf Sammelseiten zählen nur Artikel aus dem jeweiligen Kategoriebaum. Wenn der Shop einen Artikel mehrfach listet, bleibt pro Artikel-ID die letzte zulässige Kategorie in der Menüreihenfolge erhalten. So haben konkrete Unterkategorien Vorrang vor den Oberkategorien. Unterschiedliche IDs bleiben getrennt. Bei widersprüchlichen Listungen oder unerwartetem Preisformat bricht der Abruf ab. Der Build liest nur den Snapshot. Die Bilder werden erst beim Aufdecken vom Shop-CDN geladen.
+
+Stand 29.12.2026 ergaben 39 Kategorien mit 1.276 Listungen insgesamt 573 eindeutige Artikel. Alle berücksichtigten Kategorien einschließlich leerer Seiten stehen unter `counts`. Jeder angezeigte Preis wurde mit der Detailseite abgeglichen. Bei 130 Angeboten gilt der durchgestrichene reguläre Preis. Bei zwölf rabattierten Glückskisten veröffentlicht der Shop nur den Aktionspreis. Diese Artikel stehen ohne Preis unter `missingOriginalPrice` und nehmen am Spiel nicht teil. Es bleiben 561 Artikel mit regulären Preisen von 100 bis 28.999 Talern. Den Kategorienamen „Permanente Reittier“ zeigt die Oberfläche als „Permanente Reittiere“.
+
 ## Lokal starten
 
 Node.js 24 verwenden.
@@ -82,17 +90,19 @@ Die GitHub-Pages-Veröffentlichung verwendet das getestete Build-Artefakt. Die P
 
 ## Geteilte Ergebnisse
 
-Nach einer abgeschlossenen Runde lässt sich das Ergebnis direkt ansehen oder über Discord und X teilen. Die Übersicht zeigt für alle vier Kategorien das geteilte Ergebnis oder „Nicht geteilt“. Jede geteilte Kategorie lässt sich unabhängig aufklappen. Die Spielstände des Empfängers dienen ausschließlich zum Freischalten der Tipps für die jeweilige Kategorie.
+Nach einer abgeschlossenen Runde lässt sich das Ergebnis direkt ansehen oder über Discord und X teilen. Die Übersicht zeigt für alle fünf Kategorien das geteilte Ergebnis oder „Nicht geteilt“. Jede geteilte Kategorie lässt sich unabhängig aufklappen. Die Spielstände des Empfängers dienen ausschließlich zum Freischalten der Tipps für die jeweilige Kategorie.
 
 Alle neuen Ergebnislinks enthalten die Tages-Serie (`streak`) und die Flammenstufe (`tier`) beim Teilen. Die Linkkarte und die Ergebnisansicht zeigen diesen Stand auch später beim Öffnen. Die Werte stammen aus dem Browser und sind nicht verifiziert. Der persönliche Verlauf bleibt lokal. Alte Links ohne Serienangabe funktionieren weiterhin und blenden die Serie aus.
 
-Bei mehreren abgeschlossenen Kategorien oder einem NPC-Ergebnis enthält der Link zu `ergebnis/tag.html` den Stand dieses Tages beim Teilen. Er nutzt die kompakten v2-Muster und Tippkennungen sowie für NPCs nur die drei Abstände, ohne Namen oder Koordinaten. Die Kategorie, aus der geteilt wurde, bestimmt das Ziel von „Selbst spielen“.
+Bei mehreren abgeschlossenen Kategorien oder einem NPC- oder Taler-Ergebnis enthält der Link zu `ergebnis/tag.html` den Stand dieses Tages beim Teilen. Er nutzt die kompakten v2-Muster und Tippkennungen sowie für NPCs nur die drei Abstände, ohne Namen oder Koordinaten. Die Kategorie, aus der geteilt wurde, bestimmt das Ziel von „Selbst spielen“.
 
 Einzelne Ergebnislinks (v2) enthalten das Rätseldatum, den Ausgang, das rot-grüne Hinweismuster und eine kompakte Kennung pro Tipp. Erst wenn das gleiche Rätsel (Kategorie, Datum und Vorschau) in diesem Browser gelöst oder gescheitert ist, zeigt die Ergebnisseite die Tipps in Spielreihenfolge samt Varianten. Ohne lokalen Abschluss bleibt das Muster anonym. Das ist ein Spoilerschutz in der Oberfläche. Die Kennungen sind nicht verschlüsselt. Alte v1-Links enthalten keine Tippkennungen und zeigen weiterhin nur das Muster.
 
 Nach dem Abschluss kopiert **Discord-Link kopieren** die Adresse zum Einfügen in Discord. **Auf Twitter/X teilen** öffnet den vorausgefüllten Beitrag.
 
 Der Build erzeugt pro Kategorie die alte statische Ergebnisseite sowie je eine Variante pro Ausgang unter `ergebnis/`. So enthalten die Linkkarten auf GitHub Pages die Kategorie, den Punktestand und das GuessFiesta-Logo, ohne Tipps zu verraten.
+
+Für Ergebnisse mit Taler-Poker oder Flammenstufe Amethyst führt der Link direkt zur Tagesübersicht auf GitHub Pages. Geteilt werden nur die Runde des All-Ins und die absolute Abweichung. Für diese Links gilt die allgemeine Vorschau der Tagesübersicht.
 
 Der Fetch-Handler unter `worker/index.js` erzeugt die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter `/preview.png` zeigt die Flamme, die Tages-Serie und den Stand der vier Kategorien. Für alte Links ohne Serie bleibt das rot-grüne Raster erhalten. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 

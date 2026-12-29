@@ -40,7 +40,7 @@ test('the hero loads only the current puzzle emblem on entry, switch and reload'
 });
 
 test('all emblems stay inside the hero and clear the date, heading and description', async ({ page }) => {
-  for (const category of ['monster', 'gebiete', 'skill', 'npc']) {
+  for (const category of ['monster', 'gebiete', 'skill', 'npc', 'taler']) {
     await page.goto('./?kategorie=' + category);
     await page.locator('#category-emblem').evaluate(image => image.decode());
     for (const width of [320, 390, 580, 581, 768, 919, 920, 1440]) {
@@ -67,7 +67,7 @@ test('all emblems stay inside the hero and clear the date, heading and descripti
 
 test('emblems animate in place and stop when reduced motion is enabled, including live changes', async ({ page }) => {
   const icon = page.locator('#category-emblem');
-  for (const category of ['monster', 'gebiete', 'skill', 'npc']) {
+  for (const category of ['monster', 'gebiete', 'skill', 'npc', 'taler']) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./?kategorie=' + category);
 
