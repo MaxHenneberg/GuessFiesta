@@ -7,7 +7,7 @@ import { loadPuzzle, outcome, restoreGuesses, roundKey, storedGuesses, variantDe
 
 const shared = document.getElementById('shared-result');
 const invalid = document.getElementById('invalid-result');
-const day = readDay(new URL(location.href), document.body.dataset.category, categories);
+const day = readDay(new URL(location.href), document.body.dataset.category);
 shared.hidden = !day;
 invalid.hidden = Boolean(day);
 
