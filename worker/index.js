@@ -1,6 +1,6 @@
 import { gameSuffix, maxAttempts, resultCategories, resultLabel, shareCardRevision } from '../src/result-link.js';
 import { resultMarkup } from '../src/result-markup.js';
-import { categories, categoryLabel, dayCardRevision, readDay, steps } from '../src/day-result.js';
+import { gameCategories as categories, categoryLabel, dayCardRevision, readDay, steps } from '../src/day-result.js';
 import { dayLabel, flameNames } from '../src/streak.js';
 import { previewHeight, previewWidth, renderDayImage, renderPreviewImage } from './preview-image.js';
 
@@ -37,6 +37,10 @@ function overviewMetadata(url, day, page, home) {
   const title = 'GuessFiesta · ' + dayLabel(streak) + ' in Serie · ' + flameNames[tier];
   const description = categories.map(key => {
     const round = results.get(key);
+    if (round && key === 'taler') {
+      const score = round.difference ? round.difference.toLocaleString('de-DE') + ' Taler Abstand' : 'Volltreffer';
+      return 'Taler All-In in Runde ' + round.stage + ', ' + score;
+    }
     const score = !round ? 'nicht geteilt' : key === 'npc' ? steps(round.total)
       : round.solved ? round.rows.length + '/' + maxAttempts : 'nicht gelöst';
     return categoryLabel(key) + ' ' + score;

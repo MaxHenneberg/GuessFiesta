@@ -1,6 +1,6 @@
 import { brandColors, brandHeight, brandRuns, brandWidth } from './preview-brand.js';
-import { palette as dayPalette, sheet, sprites } from './day-art.js';
-import { categories } from '../src/day-result.js';
+import { palette as dayPalette, rowCenters, sheet, sprites } from './day-art.js';
+import { gameCategories } from '../src/day-result.js';
 
 export const previewWidth = 1200;
 export const previewHeight = 600;
@@ -126,10 +126,22 @@ export async function renderDayImage({ results, streak, tier }) {
   const digits = String(streak);
   [...digits].forEach((n, i) => draw('count' + n, 260 - digits.length * 36 + i * 72, 366));
   draw(streak === 1 ? 'day' : 'days', 80, 477);
-  for (const [i, key] of categories.entries()) {
+  for (const key of gameCategories) {
     const result = results.get(key);
-    const y = 111 + i * 126;
-    if (result && key === 'npc') {
+    const y = rowCenters[key];
+    if (result && key === 'taler') {
+      draw('allIn' + result.stage, 818, y - 38);
+      if (!result.difference) {
+        draw('exact', 818, y - 4);
+      } else {
+        let x = 1118;
+        for (const digit of [...result.difference.toLocaleString('de-DE')].reverse()) {
+          x -= sprites['amount' + digit][1];
+          draw('amount' + digit, x, y - 4);
+        }
+        draw('distance', x - 148, y - 4);
+      }
+    } else if (result && key === 'npc') {
       const total = String(result.total);
       const x = result.total === 1 ? 972 : 948;
       [...total].forEach((n, index) => draw('step' + n, x - 12 - (total.length - index) * 27, y - 22));

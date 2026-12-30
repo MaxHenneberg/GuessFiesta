@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { categories, categoryIds, listings, detailPrice, shop, uniqueItems } from '../scripts/crawl-taler.mjs';
 import { readAmount, restoreBets, talerPuzzle } from '../src/taler.js';
-import { dayLink, gameCategories, readDay } from '../src/day-result.js';
+import { dayLink, readDay } from '../src/day-result.js';
 
 const snapshot = JSON.parse(await readFile(new URL('../data/taler.json', import.meta.url), 'utf8'));
 
@@ -74,16 +74,19 @@ test('validate whole amounts and keep the first All-In as the final bet', () => 
   assert.deepEqual(restoreBets([bet], { id: 2 }), []);
 });
 
-test('Taler results bypass the four-category Worker and share only stage and absolute distance', () => {
+test('Taler results use the configured Worker, share only stage and absolute distance and support offline builds', () => {
   const date = '2026-12-29';
   const base = 'https://test.example/previews/pr-123/';
   const rounds = new Map([['npc', { distances: [0, 0, 1] }], ['taler', { stage: 2, difference: 13 }]]);
   const link = dayLink(base, date, 'taler', rounds, 'https://worker.test/', { current: 3, tier: 5 });
-  assert.ok(link.startsWith(base + 'ergebnis/tag.html?'));
-  const day = readDay(new URL(link), 'tag', gameCategories);
+  assert.ok(link.startsWith('https://worker.test/?p=123&tag='));
+  const day = readDay(new URL(link), 'tag');
+  const fallback = dayLink(base, date, 'taler', rounds, '', { current: 3, tier: 5 });
+  assert.ok(fallback.startsWith(base + 'ergebnis/tag.html?'));
+  assert.deepEqual(readDay(new URL(fallback), 'tag'), day);
   assert.deepEqual(day.results.get('taler'), rounds.get('taler'));
   assert.equal(day.tier, 5);
   for (const bad of ['0.13', '4.13', '1.-1', '1.1000000', '2.13&taler=3.0']) {
-    assert.equal(readDay(new URL(link.replace('2.13', bad)), 'tag', gameCategories), null);
+    assert.equal(readDay(new URL(link.replace('2.13', bad)), 'tag'), null);
   }
 });

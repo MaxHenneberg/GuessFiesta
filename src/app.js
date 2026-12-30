@@ -283,7 +283,7 @@ function updateResults() {
   if (!ready) return;
   const link = dayLink(new URL('../', import.meta.url), date, categoryKey, finished, shareEndpoint, streak.snapshot);
   fallbackLink.value = link;
-  const day = readDay(new URL(link), finished.size === 1 && !isNpc && !isTaler ? categoryKey : 'tag', tabs);
+  const day = readDay(new URL(link), finished.size === 1 && !isNpc && !isTaler ? categoryKey : 'tag');
   byId('share-twitter').href = dayIntent(day, link);
   byId('share-preview').href = link;
   byId('share-preview').textContent = finished.size === 1

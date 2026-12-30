@@ -9,6 +9,9 @@ const { answer } = talerPuzzle(data, date);
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(date + 'T12:00Z'));
+  // Exercise the standalone Pages fallback. discord.e2e.js covers the configured endpoint.
+  await page.route('**/src/result-config.js', route =>
+    route.fulfill({ contentType: 'text/javascript', body: 'export const shareEndpoint = "";' }));
   await page.route('https://assets.frontend.gamigo.com/**', route =>
     route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70"/>' }));
 });

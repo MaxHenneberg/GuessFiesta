@@ -56,7 +56,7 @@ test('daily shares give crawlers a spoiler-free card and send players to their o
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /og:title" content="GuessFiesta · 13 Tage in Serie · Diamond"/);
-    assert.match(html, /og:description" content="Monster 2\/6 · Gebiete nicht gelöst · NPCs 1 Schritt · Skill 2\/6"/);
+    assert.match(html, /og:description" content="Monster 2\/6 · Gebiete nicht gelöst · NPCs 1 Schritt · Skill 2\/6 · Taler nicht geteilt"/);
     assert.doesNotMatch(html, /http-equiv="refresh"|Secret|Answer/);
     const image = new URL(html.match(/og:image" content="([^"]+)"/)[1].replaceAll('&amp;', '&'));
     assert.deepEqual(readDay(image, 'tag'), readDay(new URL(link), 'tag'));
@@ -73,7 +73,7 @@ test('legacy links omit streaks and invalid snapshots never generate cards', asy
     const link = base + '?' + query;
     assert.equal(readDay(new URL(link), page).streak, undefined);
     for (const suffix of ['tier=1', 'streak=1', 'streak=0&tier=1', 'streak=-1&tier=1', 'streak=01&tier=1',
-      'streak=100000&tier=1', 'streak=3&tier=0', 'streak=2&tier=5', 'streak=2&tier=1&tier=1',
+      'streak=100000&tier=1', 'streak=3&tier=0', 'streak=2&tier=6', 'streak=2&tier=1&tier=1',
       'streak=1&streak=2&tier=1', 'streak=1.5&tier=1', 'streak=NaN&tier=1']) {
       const bad = new URL(link + '&' + suffix);
       assert.equal(readDay(bad, page), null);

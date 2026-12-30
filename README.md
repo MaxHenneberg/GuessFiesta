@@ -102,12 +102,16 @@ Nach dem Abschluss kopiert **Discord-Link kopieren** die Adresse zum Einfügen i
 
 Der Build erzeugt pro Kategorie die alte statische Ergebnisseite sowie je eine Variante pro Ausgang unter `ergebnis/`. So enthalten die Linkkarten auf GitHub Pages die Kategorie, den Punktestand und das GuessFiesta-Logo, ohne Tipps zu verraten.
 
-Für Ergebnisse mit Taler-Poker oder Flammenstufe Amethyst führt der Link direkt zur Tagesübersicht auf GitHub Pages. Geteilt werden nur die Runde des All-Ins und die absolute Abweichung. Für diese Links gilt die allgemeine Vorschau der Tagesübersicht.
+Bei Taler-Poker enthält die Vorschau die Runde des All-Ins und die absolute Abweichung oder einen Volltreffer. Artikelname, Preis und Tipp bleiben verborgen. Auch bei einer vollständigen Tagesübersicht mit Amethyst führt der Link über den Ergebnisdienst.
 
-Der Fetch-Handler unter `worker/index.js` erzeugt die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter `/preview.png` zeigt die Flamme, die Tages-Serie und den Stand der vier Kategorien. Für alte Links ohne Serie bleibt das rot-grüne Raster erhalten. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
+Der Fetch-Handler unter `worker/index.js` erzeugt die Linkkarten für Discord und Twitter/X. Das öffentliche PNG unter `/preview.png` zeigt die Flamme, die Tages-Serie und den Stand aller fünf Kategorien. Für alte Links ohne Serie bleibt das rot-grüne Raster erhalten. Bei mehr als 16 Versuchen zeigt das Bild die ersten 15 und den letzten Versuch. Die Ergebnisseite zeigt das vollständige Raster.
 
 Nach Änderungen an `favicon.png` mit installiertem Playwright-Chromium einmal `node scripts/build-preview-brand.mjs` ausführen. Das Skript erzeugt `worker/preview-brand.js` mit dem Icon und dem Schriftzug. Für neue Link- und Bildadressen danach `shareCardRevision` in `src/result-link.js` erhöhen. Bereits verschickte Links zum Ergebnisdienst funktionieren weiterhin.
 
 Nach Änderungen an Logo, Kategorie- oder Flammensymbolen mit `node scripts/build-day-card.mjs` die eingebetteten Grafiken in `worker/day-art.js` erneuern und `dayCardRevision` in `src/day-result.js` erhöhen.
+
+Der Integrationstest `test/discord.e2e.js` liest den kopierten Discord-Link über die Zwischenablage aus. Er prüft die Bot-Antwort, das eingebettete PNG und die Weiterleitung beim Öffnen, sowohl für Taler-Poker allein als auch für alle Spiele zusammen aus jedem Reiter. Neue Kategorien müssen in der Navigation, in `gameCategories`, im Testspielstand und auf der Karte übereinstimmen.
+
+Vor der Veröffentlichung einer PR-Vorschau oder der Hauptseite verlangt GitHub Actions einen gesetzten `RESULT_SHARE_ENDPOINT`. Mit `VERIFY_DISCORD_PREVIEW=true` ruft der Desktop-Test zusätzlich den öffentlichen Dienst für einen Einzel- und einen gemischten Link ab. Er vergleicht die dekodierten Bildpixel mit dem Worker aus dem geprüften Commit. So blockiert auch ein veralteter Ergebnisdienst die Veröffentlichung. Lokal lässt sich dieselbe Prüfung mit beiden Umgebungsvariablen und `npm run test:integration` ausführen.
 
 Für dynamische Karten zuerst den aktualisierten Worker veröffentlichen. Danach die GitHub-Actions-Repositoryvariable `RESULT_SHARE_ENDPOINT` auf dessen HTTPS-Adresse setzen und die Seite neu bauen. Ohne Konfiguration öffnen die Links direkt die statischen Pages-Seiten mit allgemeinen Linkkarten. Bei neuen Links und v2 leitet der Worker Browser auf die zugehörige Ergebnisseite auf GitHub Pages weiter, damit sie den lokalen Spielstand prüfen kann. Der optionale Parameter `p` wählt dabei die PR-Vorschau. Bestehende v1-Karten und -Ergebnisse funktionieren weiterhin direkt beim Worker.
