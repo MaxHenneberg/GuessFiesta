@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 272" width="320" height="272">
+  
+  <defs>
+    <linearGradient id="gold" x2=".32" y2="1">
+      <stop stop-color="#fffddd"/><stop offset=".35" stop-color="#ffee7c"/><stop offset=".6" stop-color="#eb8626"/><stop offset="1" stop-color="#ffe76c"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".6" y2="1">
+      <stop stop-color="#5abaff"/><stop offset=".36" stop-color="#334dc9"/><stop offset="1" stop-color="#07184d"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#5ad6ff"/><stop offset="1" stop-color="#179cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="30" patternUnits="userSpaceOnUse">
+      <path d="M12 0 24 15 12 30 0 15Z" stroke="#abd2ff" opacity=".4" fill="none"/>
+    </pattern>
+    <g id="card">
+      <rect x="-52" y="-80" width="104" height="160" rx="10" stroke="#0a1234" stroke-width="8" fill="#121d46"/>
+      <rect x="-52" y="-80" width="104" height="160" rx="10" stroke="url(#gold)" stroke-width="5" fill="url(#blue)"/>
+      <rect x="-45" y="-73" width="90" height="146" rx="7" stroke="#fff9bc" fill="url(#grid)"/>
+      <path d="M0-57 39 0 0 57 -39 0Z" fill="#0b1c64" stroke="#eed182" stroke-width="2"/>
+      <path d="M-35-69 -27-57 -35-45 -43-57Z M35 69 27 57 35 45 43 57Z" fill="#ffef9a"/>
+    </g>
+    <path id="spark" fill="white" d="M0-19 4-4 14 0 4 4 0 19 -4 4 -14 0 -4-4Z"/>
+  </defs>
+  <ellipse cx="160" cy="135" rx="156" ry="134" fill="url(#aura)"/>
+  <use href="#card" transform="translate(101 145) rotate(-30)"/>
+  <use href="#card" transform="translate(216 141) rotate(26)"/>
+  <use href="#card" transform="translate(158 114) rotate(-4)"/>
+  <g class="coin">
+    <g transform="translate(171 166) rotate(-12)">
+      <circle cy="7" r="67" fill="#a24d0c" stroke="#381c22" stroke-width="5"/>
+      <circle r="65" fill="url(#gold)" stroke="#fff3ae" stroke-width="3"/>
+      <circle r="58" fill="none" stroke="#b86920" stroke-width="4" stroke-dasharray="3 5"/>
+      <circle r="51" fill="#ce731c" stroke="#fff4a8" stroke-width="3"/>
+      <circle cy="3" r="46" fill="url(#gold)"/>
+      <path d="M-29-24H29V-6L21-14H8V21L18 29H-18L-8 21V-14H-21L-29-6Z" fill="#fff6ae" stroke="#a34c0c" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g class="stars">
+    <use href="#spark" x="65" y="51"/><use href="#spark" x="231" y="124"/>
+    <use href="#spark" transform="translate(277 73) scale(.6)"/>
+    <use href="#spark" transform="translate(103 201) scale(.8)"/>
+    <use href="#spark" transform="translate(86 35) scale(.45)"/>
+  </g>
+</svg>

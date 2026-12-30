@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 272" width="320" height="272">
+  
+  <defs>
+    <radialGradient id="aura">
+      <stop offset=".35" stop-color="#fce2ff"/>
+      <stop offset=".57" stop-color="#c682ff"/>
+      <stop offset=".8" stop-color="#9043f7" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#934cfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rays" gradientUnits="userSpaceOnUse" cx="160" cy="142" r="152">
+      <stop offset=".45" stop-color="#fff4d6"/>
+      <stop offset=".68" stop-color="#ffa5e1" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#b077ff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-15Q1-2 11 0Q1 2 0 15Q-1 2-11 0Q-1-2 0-15"/>
+    <g id="silhouette" transform="rotate(-6 163 182)">
+      <path d="M125 165C125 177 109 188 109 204C109 226 133 234 164 234
+        C195 234 218 222 218 201C218 185 202 175 202 162Z"/>
+      <path d="M82 130C82 100 104 83 126 71Q138 64 145 41Q147 34 153 40
+        C177 71 206 70 224 95C248 129 232 162 207 174
+        C176 189 132 185 107 172Q82 159 82 130Z"/>
+    </g>
+    <path id="question" d="M228 57C230 28 276 28 276 55C276 72 252 70 252 87"/>
+  </defs>
+
+  <ellipse cx="160" cy="139" rx="157" ry="131" fill="url(#aura)"/>
+  <path fill="url(#rays)" d="M160 142L4 149L7 115ZM160 142L19 87L39 66ZM160 142L56 30L86 16ZM160 142L103 10L119 7ZM160 142L134 5L167 8ZM160 142L207 3L234 21ZM160 142L270 20L293 50ZM160 142L306 69L320 95ZM160 142L316 114L317 145ZM160 142L313 164L306 184ZM160 142L303 206L271 228ZM160 142L251 245L236 249ZM160 142L74 245L54 233ZM160 142L25 217L7 181Z"/>
+  <g fill="none" stroke="#f8cfff">
+    <circle cx="160" cy="136" r="106" stroke-dasharray="65 14 114 27 119 110" opacity=".58"/>
+    <circle cx="160" cy="136" r="114" stroke-dasharray="5 6" opacity=".38"/>
+    <path d="M69 62Q97 25 147 20M269 103Q276 118 276 136M41 145Q39 126 45 108" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <ellipse class="shadow" cx="164" cy="233" rx="68" ry="10" fill="#190c32" opacity=".63"/>
+  <g fill="#ffefb0">
+    <use href="#star" transform="translate(69 74) scale(1.2)"/>
+    <use href="#star" transform="translate(248 168)"/>
+    <use href="#star" transform="translate(208 47) scale(.7)"/>
+    <use href="#star" transform="translate(42 163) scale(.6)"/>
+  </g>
+  <g fill="#110c20" stroke="#f6dcff" stroke-width="3" stroke-linejoin="round">
+    <g class="droplet">
+      <path d="M68 145C58 140 32 131 39 116C48 99 68 118 68 145Z"/>
+      <circle cx="97" cy="50" r="6"/>
+    </g>
+    <g class="droplet late">
+      <path d="M274 130C276 111 282 102 293 105C306 111 293 127 274 130Z"/>
+      <circle cx="283" cy="175" r="8"/>
+    </g>
+  </g>
+  <g class="slime" fill="#110c20">
+    <use href="#silhouette" stroke="#f6dcff" stroke-width="5" stroke-linejoin="round"/>
+    <use href="#silhouette"/>
+  </g>
+  <g transform="translate(11 -6) rotate(15 252 72)" fill="none" stroke-linecap="round">
+    <use href="#question" stroke="#381e54" stroke-width="23"/>
+    <use href="#question" stroke="#fff4de" stroke-width="14"/>
+    <circle cx="252" cy="109" r="8" fill="#fff4de" stroke="#381e54" stroke-width="4"/>
+  </g>
+</svg>
