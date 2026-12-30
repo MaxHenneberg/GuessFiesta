@@ -4,6 +4,8 @@ import { inflateSync } from 'node:zlib';
 import { createResultLink, maxSharedAttempts, readResultLink } from '../src/result-link.js';
 import { twitterIntent } from '../src/social-share.js';
 import worker from '../worker/index.js';
+import { rowCenters } from '../worker/day-art.js';
+import { gameCategories } from '../src/day-result.js';
 
 const base = 'https://maxhenneberg.github.io/GuessFiesta/previews/pr-2/';
 const endpoint = 'https://result.example.test/';
@@ -245,10 +247,30 @@ test('day PNG renders distinct streak counts, tiers and scores, keeping NPC labe
   const single = await readPreviewPixels(url + '0.1.0&streak=1&tier=1');
   const all = await readPreviewPixels(url + '18.18.18&monster=wf.a&gebiete=l000000.a.b.c.d.e.f&skill=wf.b&streak=99999&tier=4');
   for (const pixel of [single, all]) {
-    assert.deepEqual(pixel(1143, 363), pixel(1143, 453));
+    assert.deepEqual(pixel(1143, rowCenters.npc), pixel(1143, rowCenters.npc + 90));
     assert.deepEqual(pixel(262, 415), [255, 223, 87]);
   }
   assert.notDeepEqual(single(235, 260), all(235, 260));
   assert.notDeepEqual(single(130, 411), all(130, 411));
-  assert.notDeepEqual(single(1050, 114), all(1050, 114));
+  assert.notDeepEqual(single(1050, rowCenters.monster + 3), all(1050, rowCenters.monster + 3));
+});
+
+test('every game has a visible score row and Taler, All-In stage and Amethyst change the correct pixels', async () => {
+  assert.deepEqual(Object.keys(rowCenters), gameCategories);
+  for (const center of Object.values(rowCenters)) assert.ok(center > 46 && center < 554);
+  const url = endpoint + 'preview.png?tag=2026-04-06&von=taler&streak=11&taler=';
+  const exact = await readPreviewPixels(url + '1.0&tier=5');
+  const late = await readPreviewPixels(url + '3.0&tier=5');
+  const missed = await readPreviewPixels(url + '3.999999&tier=5');
+  const diamond = await readPreviewPixels(url + '3.999999&tier=4');
+  const countChanges = (a, b, x, y, width, height) => {
+    let changes = 0;
+    for (let i = x; i < x + width; i++) {
+      for (let j = y; j < y + height; j++) if (a(i, j).join() !== b(i, j).join()) changes++;
+    }
+    return changes;
+  };
+  assert.ok(countChanges(exact, late, 818, rowCenters.taler - 38, 300, 34) > 40);
+  assert.ok(countChanges(late, missed, 818, rowCenters.taler - 4, 300, 40) > 1000);
+  assert.ok(countChanges(missed, diamond, 100, 134, 320, 236) > 10000);
 });
